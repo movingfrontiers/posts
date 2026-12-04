@@ -156,18 +156,23 @@ def plot(fig):
     # key above the bars
     ytop = 1.22                                   # the key, with clear space before the first bar
     ax.set_xlim(0, 100); ax.set_ylim(ys[-1] - 0.6, 1.62); fig.canvas.draw()
-    inv = ax.transData.inverted()                 # the key starts at the left edge of the row labels
-    x0 = min(inv.transform((t.get_window_extent().x0, 0))[0] for t in ax.get_yticklabels())
-    t = ax.text(x0, ytop, KEY_LEAD, color=LABEL, fontfamily=CALIBRI, fontweight="bold", fontsize=44 * PX, ha="left",
-                va="center_baseline")
-    fig.canvas.draw(); x = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 3.2
-    for std, col, ink in STD:
-        ax.barh(ytop, 2.6, 0.42, left=x, color=col, lw=0, clip_on=False)
-        t = ax.text(x + 3.6, ytop, std, color=LABEL, fontfamily=CALIBRI, fontsize=44 * PX, ha="left",
-                    va="center_baseline")
-        fig.canvas.draw()
-        x = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 4.0
-    assert x - 4.0 <= 100, "the key must fit inside the plot width"
+    inv = ax.transData.inverted()
+    def key(k):
+        """Draw the key from the left edge of the bars, with gaps scaled by k; return its artists and right edge."""
+        arts = [ax.text(0, ytop, KEY_LEAD, color=LABEL, fontfamily=CALIBRI, fontweight="bold", fontsize=44 * PX,
+                        ha="left", va="center_baseline")]
+        x = arts[0].get_window_extent(fig.canvas.get_renderer()).transformed(inv).x1 + 3.2 * k
+        for std, col, ink in STD:
+            arts += list(ax.barh(ytop, 2.4, 0.42, left=x, color=col, lw=0, clip_on=False))
+            t = ax.text(x + 2.4 + 1.0 * k, ytop, std, color=LABEL, fontfamily=CALIBRI, fontsize=44 * PX, ha="left",
+                        va="center_baseline"); arts.append(t)
+            end = t.get_window_extent(fig.canvas.get_renderer()).transformed(inv).x1; x = end + 4.0 * k
+        return arts, end
+    for k in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4):   # tighten the gaps, never the font, until the key fits the bars
+        arts, end = key(k)
+        if end <= 100: break
+        for a in arts: a.remove()
+    assert end <= 100, "the key must fit inside the plot width"
     ax.set_xticks(range(0, 101, 20))
 
 compose(plot, "A high-income majority in Malaysia",
