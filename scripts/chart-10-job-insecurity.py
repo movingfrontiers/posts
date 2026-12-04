@@ -1,0 +1,163 @@
+# chart-10-job-insecurity
+# ---- house style (inlined) -------------------------------------------------
+import csv, os, sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
+from PIL import Image, ImageDraw, ImageFont, ImageChops
+
+W, H, M, DPI = 2160, 2160, 150, 200
+PX = 72 / DPI
+GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
+NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
+T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
+FD = "/usr/share/fonts/truetype/"
+F_REG, F_BOLD = FD + "liberation/LiberationSans-Regular.ttf", FD + "liberation/LiberationSans-Bold.ttf"
+F_CAL, F_CALB = FD + "crosextra/Carlito-Regular.ttf", FD + "crosextra/Carlito-Bold.ttf"
+for f in (F_REG, F_BOLD, F_CAL, F_CALB):
+    fm.fontManager.addfont(f)
+ARIAL, CALIBRI = "Liberation Sans", "Carlito"
+S_TICK, S_LABEL, S_VALUE, S_HEAD = 42 * PX, 46 * PX, 47 * PX, 54 * PX
+plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False})
+
+def style_axes(ax, yticks=False):
+    ax.grid(False)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(INK); ax.spines["bottom"].set_linewidth(1.6)
+    ax.tick_params(axis="x", direction="out", length=12, width=1.6, pad=10, colors=INK, labelsize=S_TICK)
+    ax.tick_params(axis="y", length=0, pad=10, colors=LABEL, labelsize=S_TICK)
+    if not yticks:
+        ax.set_yticks([])
+
+def zero_line(ax, x0=None, x1=None):
+    lo, hi = ax.get_xlim()
+    ax.plot([lo if x0 is None else x0, hi if x1 is None else x1], [0, 0], color=INK, lw=2.6,
+            dashes=(1, 1.6), zorder=1)
+    ax.set_xlim(lo, hi)
+
+def _wrap(d, text, font, width):
+    out = []
+    for para in text.split("\n"):
+        line = ""
+        for w in para.split(" "):
+            t = (line + " " + w).strip()
+            if d.textlength(t, font=font) <= width or not line:
+                line = t
+            else:
+                out.append(line); line = w
+        out.append(line)
+    return "\n".join(out)
+
+def _block(d, text, font, ls, y, fill, x=M, draw=True):
+    sp = (ls - 1) * font.size
+    b = d.multiline_textbbox((0, 0), text, font=font, spacing=sp)
+    if draw:
+        d.multiline_text((x - b[0], y - b[1]), text, font=font, spacing=sp, fill=fill)
+    return int(round(y + (b[3] - b[1])))
+
+def _ink(im):
+    return ImageChops.difference(im.convert("RGB"), Image.new("RGB", im.size, "white")).getbbox()
+
+def compose(plot_fn, title, unit, caption, out, expl=None):
+    canvas = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(canvas)
+    ft, fu, fe = ImageFont.truetype(F_BOLD, 92), ImageFont.truetype(F_REG, 54), ImageFont.truetype(F_REG, 42)
+    fc, fw = ImageFont.truetype(F_REG, 37), ImageFont.truetype(F_BOLD, 48)
+    cw = W - 2 * M
+    y = _block(d, _wrap(d, title, ft, cw), ft, 1.18, M, T_TITLE)
+    y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
+    if expl:
+        y = _block(d, _wrap(d, expl, fe, cw), fe, 1.42, y + GAP_UNIT_EXPL, T_SOFT)
+    mark = "Moving Frontiers"
+    mb = d.textbbox((0, 0), mark, font=fw)
+    cap = _wrap(d, caption, fc, cw - GAP_CAP_MARK - (mb[2] - mb[0]))
+    ch = _block(d, cap, fc, 1.42, 0, T_SOFT, draw=False)
+    cap_top = int(H - M - ch)
+    _block(d, cap, fc, 1.42, cap_top, T_SOFT)
+    d.text((int(W - M - mb[2]), int(H - M - mb[3])), mark, font=fw, fill=NAVY)
+    top, th = y + GAP_HEAD_PLOT, cap_top - GAP_PLOT_CAP - (y + GAP_HEAD_PLOT)
+    fw_in, fh_in = cw / DPI, th / DPI
+    tmp = out + ".tmp.png"
+    for _ in range(6):
+        fig = plt.figure(figsize=(fw_in, fh_in), dpi=DPI)
+        plot_fn(fig)
+        fig.savefig(tmp, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+        im = Image.open(tmp).convert("RGB"); b = _ink(im)
+        iw, ih = b[2] - b[0], b[3] - b[1]
+        if abs(iw - cw) <= 2 and 0 <= th - ih <= 8:
+            break
+        fw_in += (cw - iw) / DPI; fh_in += (th - 3 - ih) / DPI
+    b = (b[0], b[1], min(b[2], b[0] + cw), b[3])
+    canvas.paste(im.crop(b), (M, top)); os.remove(tmp)
+    canvas.save(out, dpi=(DPI, DPI))
+    verify(out, top, ih, cap_top)
+
+def verify(out, top, ih, cap_top):
+    b = _ink(Image.open(out))
+    assert b[0] == M and b[1] == M and b[3] == H - M and b[2] <= W - M, ("margins", b)
+    assert 0 <= cap_top - (top + ih) - GAP_PLOT_CAP <= 8, ("plot to caption gap", cap_top - top - ih)
+
+def write_csv(path, header, rows):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(header); w.writerows(rows)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# ---- end house style -------------------------------------------------------
+NAME = "chart-10-job-insecurity"
+# "To what degree are you worried about losing your job or not finding a job?" Percent of respondents.
+# World Values Survey, Wave 7 (2017 to 2022), as printed on the source chart. Where the source leaves the
+# smallest segment unlabelled (Viet Nam, the Philippines, Indonesia and Malaysia), "not at all" is taken as
+# the residual to 100, so every row sums to 100 by construction.
+#        economy, very much, a great deal, not much, not at all
+DATA = [("Pakistan", 62, 21, 10, 7), ("Viet Nam", 61, 27, 9, 3), ("Myanmar", 56, 17, 10, 17),
+        ("Philippines", 53, 36, 10, 1), ("Indonesia", 52, 33, 12, 3), ("Malaysia", 52, 30, 13, 5),
+        ("Maldives", 50, 18, 32, 0), ("Thailand", 35, 36, 11, 18), ("Japan", 34, 35, 21, 10),
+        ("Singapore", 30, 24, 31, 15), ("Bangladesh", 30, 29, 16, 25), ("China", 26, 37, 27, 10),
+        ("Mongolia", 23, 40, 23, 14), ("Iran", 23, 32, 15, 30), ("Korea", 21, 52, 21, 6)]
+ORANGE = "#EE8A45"
+CATS = [("Very much", RED, "white"), ("A great deal", ORANGE, INK), ("Not much", SKY, INK), ("Not at all", NAVY, "white")]
+MIN_LABEL = 6
+ROWS = sorted(DATA, key=lambda r: -(r[1] + r[2]))        # most worried first
+MYS = next(r for r in DATA if r[0] == "Malaysia")
+
+assert all(sum(r[1:]) == 100 for r in DATA), "every row totals 100"
+assert MYS[1] + MYS[2] == 82, "the post says 82 percent of Malaysians worry very much or a great deal"
+
+def plot(fig):
+    ax = fig.add_subplot(111); style_axes(ax, yticks=True)
+    y = np.arange(len(ROWS))[::-1]
+    for yi, r in zip(y, ROWS):
+        left = 0
+        for (name, col, ink), v in zip(CATS, r[1:]):
+            ax.barh(yi, v, 0.74, left=left, color=col, lw=0, zorder=3)
+            if v >= MIN_LABEL:
+                ax.text(left + v / 2, yi, f"{v}", color=ink, fontfamily=CALIBRI, fontweight="bold",
+                        fontsize=40 * PX, ha="center", va="center_baseline", zorder=4)
+            left += v
+        mys = r[0] == "Malaysia"
+        ax.text(109, yi, f"{r[1] + r[2]}", color=RED if mys else LABEL, fontfamily=CALIBRI, fontweight="bold",
+                fontsize=(50 if mys else 42) * PX, ha="center", va="center_baseline")
+    ax.text(109, len(ROWS) - 0.42, "Very much or\na great deal", color=LABEL, fontfamily=CALIBRI, fontweight="bold",
+            fontsize=36 * PX, ha="center", va="bottom", linespacing=1.05)
+    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in ROWS], fontsize=S_LABEL)
+    for t in ax.get_yticklabels():
+        if t.get_text() == "Malaysia": t.set_color(RED); t.set_fontweight("bold")
+    ax.set_xlim(0, 116); ax.set_ylim(-0.62, len(ROWS) + 0.9)
+    x = 0.0; ytop = len(ROWS) + 0.05
+    for name, col, ink in CATS:
+        ax.barh(ytop, 2.6, 0.5, left=x, color=col, lw=0, clip_on=False)
+        t = ax.text(x + 3.6, ytop, name, color=LABEL, fontfamily=CALIBRI, fontsize=42 * PX, ha="left", va="center_baseline")
+        fig.canvas.draw(); x = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 3.4
+    ax.set_xticks(range(0, 101, 20)); ax.spines["bottom"].set_bounds(0, 100)
+
+compose(plot, "Job worries run deep in Malaysia",
+        "Concern over losing or not finding work, percent of respondents",
+        "Source: World Values Survey, Wave 7 (2017 to 2022).\n"
+        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        os.path.join(HERE, NAME + ".png"))
+write_csv(os.path.join(HERE, NAME + ".csv"),
+          ["economy", "very much", "a great deal", "not much", "not at all", "very much or a great deal"],
+          [list(r) + [r[1] + r[2]] for r in ROWS])

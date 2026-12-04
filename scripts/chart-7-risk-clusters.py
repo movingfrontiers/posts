@@ -1,0 +1,165 @@
+# chart-7-risk-clusters
+# ---- house style (inlined) -------------------------------------------------
+import csv, os, sys
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib import font_manager as fm
+from PIL import Image, ImageDraw, ImageFont, ImageChops
+
+W, H, M, DPI = 2160, 2160, 150, 200
+PX = 72 / DPI
+GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
+NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
+T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
+FD = "/usr/share/fonts/truetype/"
+F_REG, F_BOLD = FD + "liberation/LiberationSans-Regular.ttf", FD + "liberation/LiberationSans-Bold.ttf"
+F_CAL, F_CALB = FD + "crosextra/Carlito-Regular.ttf", FD + "crosextra/Carlito-Bold.ttf"
+for f in (F_REG, F_BOLD, F_CAL, F_CALB):
+    fm.fontManager.addfont(f)
+ARIAL, CALIBRI = "Liberation Sans", "Carlito"
+S_TICK, S_LABEL, S_VALUE, S_HEAD = 42 * PX, 46 * PX, 47 * PX, 54 * PX
+plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False})
+
+def style_axes(ax, yticks=False):
+    ax.grid(False)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(INK); ax.spines["bottom"].set_linewidth(1.6)
+    ax.tick_params(axis="x", direction="out", length=12, width=1.6, pad=10, colors=INK, labelsize=S_TICK)
+    ax.tick_params(axis="y", length=0, pad=10, colors=LABEL, labelsize=S_TICK)
+    if not yticks:
+        ax.set_yticks([])
+
+def zero_line(ax, x0=None, x1=None):
+    lo, hi = ax.get_xlim()
+    ax.plot([lo if x0 is None else x0, hi if x1 is None else x1], [0, 0], color=INK, lw=2.6,
+            dashes=(1, 1.6), zorder=1)
+    ax.set_xlim(lo, hi)
+
+def _wrap(d, text, font, width):
+    out = []
+    for para in text.split("\n"):
+        line = ""
+        for w in para.split(" "):
+            t = (line + " " + w).strip()
+            if d.textlength(t, font=font) <= width or not line:
+                line = t
+            else:
+                out.append(line); line = w
+        out.append(line)
+    return "\n".join(out)
+
+def _block(d, text, font, ls, y, fill, x=M, draw=True):
+    sp = (ls - 1) * font.size
+    b = d.multiline_textbbox((0, 0), text, font=font, spacing=sp)
+    if draw:
+        d.multiline_text((x - b[0], y - b[1]), text, font=font, spacing=sp, fill=fill)
+    return int(round(y + (b[3] - b[1])))
+
+def _ink(im):
+    return ImageChops.difference(im.convert("RGB"), Image.new("RGB", im.size, "white")).getbbox()
+
+def compose(plot_fn, title, unit, caption, out, expl=None):
+    canvas = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(canvas)
+    ft, fu, fe = ImageFont.truetype(F_BOLD, 92), ImageFont.truetype(F_REG, 54), ImageFont.truetype(F_REG, 42)
+    fc, fw = ImageFont.truetype(F_REG, 37), ImageFont.truetype(F_BOLD, 48)
+    cw = W - 2 * M
+    y = _block(d, _wrap(d, title, ft, cw), ft, 1.18, M, T_TITLE)
+    y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
+    if expl:
+        y = _block(d, _wrap(d, expl, fe, cw), fe, 1.42, y + GAP_UNIT_EXPL, T_SOFT)
+    mark = "Moving Frontiers"
+    mb = d.textbbox((0, 0), mark, font=fw)
+    cap = _wrap(d, caption, fc, cw - GAP_CAP_MARK - (mb[2] - mb[0]))
+    ch = _block(d, cap, fc, 1.42, 0, T_SOFT, draw=False)
+    cap_top = int(H - M - ch)
+    _block(d, cap, fc, 1.42, cap_top, T_SOFT)
+    d.text((int(W - M - mb[2]), int(H - M - mb[3])), mark, font=fw, fill=NAVY)
+    top, th = y + GAP_HEAD_PLOT, cap_top - GAP_PLOT_CAP - (y + GAP_HEAD_PLOT)
+    fw_in, fh_in = cw / DPI, th / DPI
+    tmp = out + ".tmp.png"
+    for _ in range(6):
+        fig = plt.figure(figsize=(fw_in, fh_in), dpi=DPI)
+        plot_fn(fig)
+        fig.savefig(tmp, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+        im = Image.open(tmp).convert("RGB"); b = _ink(im)
+        iw, ih = b[2] - b[0], b[3] - b[1]
+        if abs(iw - cw) <= 2 and 0 <= th - ih <= 8:
+            break
+        fw_in += (cw - iw) / DPI; fh_in += (th - 3 - ih) / DPI
+    b = (b[0], b[1], min(b[2], b[0] + cw), b[3])
+    canvas.paste(im.crop(b), (M, top)); os.remove(tmp)
+    canvas.save(out, dpi=(DPI, DPI))
+    verify(out, top, ih, cap_top)
+
+def verify(out, top, ih, cap_top):
+    b = _ink(Image.open(out))
+    assert b[0] == M and b[1] == M and b[3] == H - M and b[2] <= W - M, ("margins", b)
+    assert 0 <= cap_top - (top + ih) - GAP_PLOT_CAP <= 8, ("plot to caption gap", cap_top - top - ih)
+
+def write_csv(path, header, rows):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(header); w.writerows(rows)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# ---- end house style -------------------------------------------------------
+from matplotlib.patches import Circle
+NAME = "chart-7-risk-clusters"
+# UNDP 2024 Regional Human Development Report for Asia and the Pacific. A schematic, not a plot of
+# data: three equal circles at the corners of an equilateral triangle, so every pair overlaps alike.
+# Neither the area of a circle nor the size of an overlap stands for a quantity.
+GOLD_INK = "#8A6612"       # house gold is too light for type and small marks on its own tint
+CLUSTERS = [               # name, fill, ink for heading and bullets, heading, items
+    ("Headwinds to growth and jobs", GOLD, GOLD_INK, "HEADWINDS\nTO GROWTH\nAND JOBS",
+     ["Depletion of hydrocarbon resources", "Demographic change", "Technological change",
+      "New patterns in globalisation", "Sovereign debt distress", "Cost-of-living crises"]),
+    ("Existential threats", RED, RED, "EXISTENTIAL\nTHREATS",
+     ["Climate change", "Biodiversity loss", "Pandemics", "Antimicrobial resistance",
+      "Artificial intelligence"]),
+    ("Growing governance risks", NAVY, NAVY, "GROWING\nGOVERNANCE\nRISKS",
+     ["Shrinking civic space", "Democratic backsliding", "Erosion of institutional norms",
+      "State capture and corruption", "Polarisation and inequality", "Mis- and disinformation"]),
+]
+D_OVER_R = 1.15            # distance between centres over the radius
+FILL_ALPHA = 0.20
+PITCH, DOT_R, TEXT_DX = 74, 11, 46      # list line pitch, bullet radius, bullet edge to text, px
+GAP_VENN_LIST = 64         # from the foot of the circles to the list beneath them, px
+_F = ImageFont.truetype(F_REG, 46)
+
+def plot(fig):
+    Wp, Hp = fig.get_size_inches() * DPI
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, Wp); ax.set_ylim(Hp, 0); ax.axis("off")
+    (hn, hc, hi, hh, hitems), (en, ec, ei, eh, eitems), (gn, gc, gi, gh, gitems) = CLUSTERS
+    xr = Wp - TEXT_DX - max(_F.getlength(s) for s in hitems)          # right-hand lists share this edge
+    y_bot = Hp - 26                                                    # centre of the last line
+    lists = [(hc, hi, hitems, xr, 22),
+             (ec, ei, eitems, 0, y_bot - (len(eitems) - 1) * PITCH),
+             (gc, gi, gitems, xr, y_bot - (len(gitems) - 1) * PITCH)]
+    for fill, ink, items, lx, y0 in lists:
+        for j, item in enumerate(items):
+            y = y0 + j * PITCH
+            ax.add_patch(Circle((lx + DOT_R, y), DOT_R, facecolor=ink, edgecolor="none", zorder=4))
+            ax.text(lx + TEXT_DX, y, item, color=LABEL, fontsize=S_LABEL, ha="left",
+                    va="center_baseline", zorder=4)
+    # circles: as large as the space above the bottom-left list allows
+    top_of_list = lists[1][4] - 26
+    R = (top_of_list - GAP_VENN_LIST) / (2 + D_OVER_R * np.sqrt(3) / 2)
+    Dp = D_OVER_R * R
+    cx = Dp / 2 + R + 30
+    centres = [(cx, R), (cx - Dp / 2, R + Dp * np.sqrt(3) / 2), (cx + Dp / 2, R + Dp * np.sqrt(3) / 2)]
+    offsets = [(0, -0.336), (-0.285, 0.088), (0.285, 0.088)]            # heading, in radii from the centre
+    for (name, fill, ink, head, _), (x, y), (ox, oy) in zip(CLUSTERS, centres, offsets):
+        ax.add_patch(Circle((x, y), R, facecolor=fill, alpha=FILL_ALPHA, edgecolor="none", zorder=2))
+        ax.text(x + ox * R, y + oy * R, head, color=ink, fontfamily=CALIBRI, fontweight="bold",
+                fontsize=S_HEAD, ha="center", va="center", linespacing=1.2, zorder=4)
+
+compose(plot, "Three clusters of risks drive turbulence",
+        "Risks shaping development prospects in Asia and the Pacific",
+        "Source: UNDP 2024 Regional Human Development Report for Asia and the Pacific.\n"
+        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        os.path.join(HERE, NAME + ".png"))
+write_csv(os.path.join(HERE, NAME + ".csv"), ["cluster", "item"],
+          [[name, item] for name, _, _, _, items in CLUSTERS for item in items])

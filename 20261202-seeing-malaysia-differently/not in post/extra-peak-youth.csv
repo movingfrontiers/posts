@@ -1,0 +1,100 @@
+year,age group,population (billion),status
+1950,Under 25,1.32,estimate
+1960,Under 25,1.71,estimate
+1970,Under 25,2.08,estimate
+1980,Under 25,2.45,estimate
+1990,Under 25,2.78,estimate
+2000,Under 25,2.98,estimate
+2010,Under 25,3.18,estimate
+2017,Under 25,3.25,estimate
+2020,Under 25,3.28,estimate
+2030,Under 25,3.31,projection
+2040,Under 25,3.25,projection
+2050,Under 25,3.26,projection
+2060,Under 25,3.2,projection
+2070,Under 25,3.12,projection
+2080,Under 25,3.03,projection
+2090,Under 25,2.95,projection
+2100,Under 25,2.87,projection
+1950,Under 15,0.86,estimate
+1960,Under 15,1.15,estimate
+1970,Under 15,1.38,estimate
+1980,Under 15,1.56,estimate
+1990,Under 15,1.8,estimate
+2000,Under 15,1.86,estimate
+2010,Under 15,1.95,estimate
+2017,Under 15,2.01,estimate
+2020,Under 15,2.04,estimate
+2030,Under 15,1.93,projection
+2040,Under 15,1.96,projection
+2050,Under 15,1.93,projection
+2060,Under 15,1.87,projection
+2070,Under 15,1.8,projection
+2080,Under 15,1.74,projection
+2090,Under 15,1.7,projection
+2100,Under 15,1.68,projection
+1950,Under 5,0.35,estimate
+1960,Under 5,0.48,estimate
+1970,Under 5,0.55,estimate
+1980,Under 5,0.58,estimate
+1990,Under 5,0.65,estimate
+2000,Under 5,0.63,estimate
+2010,Under 5,0.67,estimate
+2017,Under 5,0.7,estimate
+2020,Under 5,0.68,estimate
+2030,Under 5,0.67,projection
+2040,Under 5,0.67,projection
+2050,Under 5,0.66,projection
+2060,Under 5,0.64,projection
+2070,Under 5,0.62,projection
+2080,Under 5,0.59,projection
+2090,Under 5,0.57,projection
+2100,Under 5,0.55,projection
+1950,60 and over,0.2,estimate
+1960,60 and over,0.23,estimate
+1970,60 and over,0.29,estimate
+1980,60 and over,0.38,estimate
+1990,60 and over,0.48,estimate
+2000,60 and over,0.61,estimate
+2010,60 and over,0.77,estimate
+2020,60 and over,1.05,estimate
+2030,60 and over,1.4,projection
+2040,60 and over,1.78,projection
+2050,60 and over,2.1,projection
+2060,60 and over,2.38,projection
+2070,60 and over,2.59,projection
+2080,60 and over,2.79,projection
+2090,60 and over,2.9,projection
+2100,60 and over,3.0,projection
+1950,70 and over,0.08,estimate
+1960,70 and over,0.1,estimate
+1970,70 and over,0.13,estimate
+1980,70 and over,0.16,estimate
+1990,70 and over,0.21,estimate
+2000,70 and over,0.27,estimate
+2010,70 and over,0.35,estimate
+2020,70 and over,0.47,estimate
+2030,70 and over,0.67,projection
+2040,70 and over,0.93,projection
+2050,70 and over,1.18,projection
+2060,70 and over,1.39,projection
+2070,70 and over,1.55,projection
+2080,70 and over,1.69,projection
+2090,70 and over,1.82,projection
+2100,70 and over,1.89,projection
+1950,80 and over,0.02,estimate
+1960,80 and over,0.03,estimate
+1970,80 and over,0.04,estimate
+1980,80 and over,0.05,estimate
+1990,80 and over,0.07,estimate
+2000,80 and over,0.09,estimate
+2010,80 and over,0.13,estimate
+2020,80 and over,0.16,estimate
+2030,80 and over,0.23,projection
+2040,80 and over,0.34,projection
+2050,80 and over,0.46,projection
+2060,80 and over,0.58,projection
+2070,80 and over,0.7,projection
+2080,80 and over,0.77,projection
+2090,80 and over,0.88,projection
+2100,80 and over,0.94,projection
