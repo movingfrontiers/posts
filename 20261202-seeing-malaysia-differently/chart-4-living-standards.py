@@ -123,9 +123,11 @@ ECON = [("Malaysia", "i", 36.0, 34.46, 0.04, 2.32, 34.53, 63.11),
         ("Colombia", "i", 53.4, 11.47, 12.19, 28.70, 40.06, 19.05),
         ("Peru", "i", 34.6, 10.87, 8.20, 32.60, 49.36, 9.84),
         ("South Africa", "c", 64.7, 6.52, 26.29, 37.28, 25.68, 10.75)]
-AVG = [("Low-income average", 64.8, 29.0, 5.8, 0.4), ("Lower-middle average", 21.9, 58.4, 18.3, 1.5),
-       ("Upper-middle average", 3.8, 26.1, 52.2, 17.9), ("High-income average", 0.7, 1.2, 14.3, 83.8)]
-STD = [("Low", RED, "white"), ("Lower-middle", GOLD, INK), ("Upper-middle", SKY, INK), ("High income", NAVY, "white")]
+# the four country income groups (rows), as distinct from the four living standards (colors)
+AVG = [("Low-income countries", 64.8, 29.0, 5.8, 0.4), ("Lower-middle-income countries", 21.9, 58.4, 18.3, 1.5),
+       ("Upper-middle-income countries", 3.8, 26.1, 52.2, 17.9), ("High-income countries", 0.7, 1.2, 14.3, 83.8)]
+STD = [("Low", RED, "white"), ("Lower-middle", GOLD, INK), ("Upper-middle", SKY, INK), ("High", NAVY, "white")]
+KEY_LEAD = "Living standard:"
 MIN_LABEL = 6
 
 assert [e[0] for e in ECON] == [e[0] for e in sorted(ECON, key=lambda e: -e[3])], "rows are sorted by median welfare"
@@ -151,21 +153,28 @@ def plot(fig):
     for t in ax.get_yticklabels():
         if t.get_text() == "Malaysia": t.set_color(RED); t.set_fontweight("bold")
     # key above the bars
-    x = 0.0; ytop = 0.95
+    ytop = 0.95
+    ax.set_xlim(0, 100); ax.set_ylim(ys[-1] - 0.6, 1.45); fig.canvas.draw()
+    inv = ax.transData.inverted()                 # the key starts at the left edge of the row labels
+    x0 = min(inv.transform((t.get_window_extent().x0, 0))[0] for t in ax.get_yticklabels())
+    t = ax.text(x0, ytop, KEY_LEAD, color=LABEL, fontfamily=CALIBRI, fontweight="bold", fontsize=44 * PX, ha="left",
+                va="center_baseline")
+    fig.canvas.draw(); x = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 3.2
     for std, col, ink in STD:
         ax.barh(ytop, 2.6, 0.5, left=x, color=col, lw=0, clip_on=False)
         t = ax.text(x + 3.6, ytop, std, color=LABEL, fontfamily=CALIBRI, fontsize=44 * PX, ha="left",
                     va="center_baseline")
         fig.canvas.draw()
         x = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 4.0
-    ax.set_xlim(0, 100); ax.set_ylim(ys[-1] - 0.6, 1.45)
+    assert x - 4.0 <= 100, "the key must fit inside the plot width"
     ax.set_xticks(range(0, 101, 20))
 
 compose(plot, "A high-income majority in Malaysia",
-        "Share of population living at each income-group standard, 2025, percent",
+        "Share of population by living standard, 2025, percent",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
-        "Note: People are sorted by daily welfare against lines of $3.80, $9.21 and $26.86 (2021 PPP). Surveys "
-        "measure income, except in Thailand, China and South Africa, where they measure consumption.\n"
+        "Note: Colors show living standards, not country groups: people are sorted by daily welfare against lines of "
+        "$3.80, $9.21 and $26.86 (2021 PPP), which separate the standards typical of low, lower-middle, upper-middle "
+        "and high-income countries. The bottom four rows are population-weighted averages for those country groups.\n"
         "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
