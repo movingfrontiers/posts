@@ -107,6 +107,7 @@ def write_csv(path, header, rows):
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
 NAME = "chart-4-living-standards"
+W, H = 2160, 2592                      # portrait canvas, a fifth taller than square, for taller bars
 # Share of each population living at the standard typical of low, lower-middle, upper-middle and
 # high-income countries, 2025, percent. People are sorted by daily welfare against the typicality lines of
 # $3.80, $9.21 and $26.86 (2021 PPP). World Bank PIP 1000-bin lined-up distributions (March 2026 vintage)
@@ -123,9 +124,11 @@ ECON = [("Malaysia", "i", 36.0, 34.46, 0.04, 2.32, 34.53, 63.11),
         ("Colombia", "i", 53.4, 11.47, 12.19, 28.70, 40.06, 19.05),
         ("Peru", "i", 34.6, 10.87, 8.20, 32.60, 49.36, 9.84),
         ("South Africa", "c", 64.7, 6.52, 26.29, 37.28, 25.68, 10.75)]
-AVG = [("Low-income average", 64.8, 29.0, 5.8, 0.4), ("Lower-middle average", 21.9, 58.4, 18.3, 1.5),
-       ("Upper-middle average", 3.8, 26.1, 52.2, 17.9), ("High-income average", 0.7, 1.2, 14.3, 83.8)]
-STD = [("Low", RED, "white"), ("Lower-middle", GOLD, INK), ("Upper-middle", SKY, INK), ("High income", NAVY, "white")]
+# the four country income groups (rows), as distinct from the four living standards (colors)
+AVG = [("Low-income countries", 64.8, 29.0, 5.8, 0.4), ("Lower-middle-income countries", 21.9, 58.4, 18.3, 1.5),
+       ("Upper-middle-income countries", 3.8, 26.1, 52.2, 17.9), ("High-income countries", 0.7, 1.2, 14.3, 83.8)]
+STD = [("Low", RED, "white"), ("Lower-middle", GOLD, "white"), ("Upper-middle", SKY, "white"), ("High", NAVY, "white")]
+KEY_LEAD = "Living standard:"
 MIN_LABEL = 6
 
 assert [e[0] for e in ECON] == [e[0] for e in sorted(ECON, key=lambda e: -e[3])], "rows are sorted by median welfare"
@@ -144,28 +147,40 @@ def plot(fig):
             ax.barh(y, val, 0.72, left=left, color=col, lw=0, zorder=3)
             if val >= MIN_LABEL:
                 ax.text(left + val / 2, y, f"{val:.0f}", color=ink, fontfamily=CALIBRI, fontweight="bold",
-                        fontsize=42 * PX, ha="center", va="center_baseline", zorder=4)
+                        fontsize=54 * PX, ha="center", va="center_baseline", zorder=4)
             left += val
         ys.append(y); labs.append(name); y -= 1.0
     ax.set_yticks(ys); ax.set_yticklabels(labs, fontsize=S_LABEL)
     for t in ax.get_yticklabels():
         if t.get_text() == "Malaysia": t.set_color(RED); t.set_fontweight("bold")
     # key above the bars
-    x = 0.0; ytop = 0.95
-    for std, col, ink in STD:
-        ax.barh(ytop, 2.6, 0.5, left=x, color=col, lw=0, clip_on=False)
-        t = ax.text(x + 3.6, ytop, std, color=LABEL, fontfamily=CALIBRI, fontsize=44 * PX, ha="left",
-                    va="center_baseline")
-        fig.canvas.draw()
-        x = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 4.0
-    ax.set_xlim(0, 100); ax.set_ylim(ys[-1] - 0.6, 1.45)
+    ytop = 1.22                                   # the key, with clear space before the first bar
+    ax.set_xlim(0, 100); ax.set_ylim(ys[-1] - 0.6, 1.62); fig.canvas.draw()
+    inv = ax.transData.inverted()
+    def key(k):
+        """Draw the key from the left edge of the bars, with gaps scaled by k; return its artists and right edge."""
+        arts = [ax.text(0, ytop, KEY_LEAD, color=LABEL, fontfamily=CALIBRI, fontweight="bold", fontsize=44 * PX,
+                        ha="left", va="center_baseline")]
+        x = arts[0].get_window_extent(fig.canvas.get_renderer()).transformed(inv).x1 + 3.2 * k
+        for std, col, ink in STD:
+            arts += list(ax.barh(ytop, 2.4, 0.42, left=x, color=col, lw=0, clip_on=False))
+            t = ax.text(x + 2.4 + 1.0 * k, ytop, std, color=LABEL, fontfamily=CALIBRI, fontsize=44 * PX, ha="left",
+                        va="center_baseline"); arts.append(t)
+            end = t.get_window_extent(fig.canvas.get_renderer()).transformed(inv).x1; x = end + 4.0 * k
+        return arts, end
+    for k in (1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4):   # tighten the gaps, never the font, until the key fits the bars
+        arts, end = key(k)
+        if end <= 100: break
+        for a in arts: a.remove()
+    assert end <= 100, "the key must fit inside the plot width"
     ax.set_xticks(range(0, 101, 20))
 
 compose(plot, "A high-income majority in Malaysia",
-        "Share of population living at each income-group standard, 2025, percent",
+        "Share of population by living standard, 2025, percent",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
-        "Note: People are sorted by daily welfare against lines of $3.80, $9.21 and $26.86 (2021 PPP). Surveys "
-        "measure income, except in Thailand, China and South Africa, where they measure consumption.\n"
+        "Note: Colors show living standards, not country groups: people are sorted by daily welfare against lines of "
+        "$3.80, $9.21 and $26.86 (2021 PPP), which separate the standards typical of low, lower-middle, upper-middle "
+        "and high-income countries. The bottom four rows are population-weighted averages for those country groups.\n"
         "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
