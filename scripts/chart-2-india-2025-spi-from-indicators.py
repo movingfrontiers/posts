@@ -144,7 +144,7 @@ def plot(fig):
         mid = (g_top + g_bot) / 2
         ax.plot([50.5, 62, 62, 50.5], [g_top - h / 2, g_top - h / 2, g_bot + h / 2, g_bot + h / 2], **L)
         ax.plot([62, 65.5], [mid, mid], **L)
-        ax.text(56.2, mid, "simple\naverage", ha="center", va="center", linespacing=1.3, **T)
+        ax.text(56.2, mid, "average", ha="center", va="center", **T)
         ax.add_patch(plt.Rectangle((65.5, mid - 9.5), 20, 19, fc=col, ec="none", zorder=2))
         ax.text(66.7, mid + 6.9, nm.replace(" of ", " of\n"), fontsize=S_LABEL, fontweight="bold", color="white",
                 ha="left", va="top", linespacing=1.15, zorder=3)
@@ -159,7 +159,7 @@ def plot(fig):
     ax.text(91.2, y_mid + 14.4, "SPI", fontsize=S_LABEL, fontweight="bold", color="white", ha="left", va="top", zorder=3)
     ax.text(91.2, y_mid - 14.4, f"{SPI:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
             fontweight="bold", ha="left", va="bottom", zorder=3)
-    ax.text(100, y_mid - 19, "simple\naverage of\nthe three", va="top", ha="right", linespacing=1.3, **T)
+    ax.text(100, y_mid - 19, "average of\nthe three", va="top", ha="right", linespacing=1.3, **T)
     ax.text(0, y_end - 2.0, "weighted by principal\ncomponent analysis", va="top", ha="left", linespacing=1.3, **T)
 
 compose(plot, "India\u2019s 2025 Social Progress Index",
