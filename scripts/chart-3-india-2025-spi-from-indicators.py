@@ -112,7 +112,7 @@ NAME = "chart-3-india-2025-spi-from-indicators"
 # Social Progress Imperative, 2026 Global Social Progress Index. Indicators are combined into twelve components with
 # weights from principal component analysis; a dimension is the simple average of its four components; the index
 # is the simple average of the three dimensions. The indicator counts follow the 2026 framework.
-COMP = [("Nutrition and medical care", 70.08), ("Water and sanitation", 66.47), ("Housing", 76.37), ("Safety", 76.34), ("Basic education", 68.00), ("Information and communications", 63.36), ("Health", 48.95), ("Environmental quality", 38.56), ("Rights and voice", 52.39), ("Freedom and choice", 63.90), ("Inclusive society", 43.56), ("Advanced education", 37.48)]
+COMP = [("Nutrition and medical care", 70.08), ("Water and sanitation", 66.47), ("Housing", 76.37), ("Safety", 76.34), ("Basic education", 68.00), ("Information & comms", 63.36), ("Health", 48.95), ("Environmental quality", 38.56), ("Rights and voice", 52.39), ("Freedom and choice", 63.90), ("Inclusive society", 43.56), ("Advanced education", 37.48)]
 N_IND = [6, 4, 4, 5, 5, 4, 5, 4, 5, 5, 5, 5]          # indicators per component, 57 in all
 DIMS = [("Basic needs", GOLD), ("Foundations of wellbeing", NAVY), ("Opportunity", SKY)]
 D = [float(np.mean([c[1] for c in COMP[i * 4:i * 4 + 4]])) for i in range(3)]
@@ -120,7 +120,7 @@ SPI = float(np.mean(D))
 assert sum(N_IND) == 57
 def plot(fig):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(-8.5, 96); ax.axis("off")
-    for x, t in ((0, "57 indicators"), (17, "Twelve components"), (67, "Three dimensions"), (89.5, "The SPI")):
+    for x, t in ((0, "57 indicators"), (20, "Twelve components"), (67, "Three dimensions"), (90.2, "The SPI")):
         ax.text(x, 95.6, t, fontsize=S_LABEL, fontweight="bold", color=INK, ha="left", va="top")
     L = dict(color=INK, lw=1.6, solid_capstyle="butt", zorder=1)
     T = dict(fontsize=S_TICK, color=GREY_TXT)
@@ -136,28 +136,28 @@ def plot(fig):
             n = N_IND[g * 4 + k]
             for j in range(n):                                   # one small square per indicator
                 ax.add_patch(plt.Rectangle((j * (sq + sg), ym - 1.6), sq, 3.2, fc=col, ec="none", alpha=0.75, zorder=2))
-            ax.plot([n * (sq + sg) + 0.2, 17], [ym, ym], **L)
-            ax.add_patch(plt.Rectangle((17, y0), 40.5, h, fc=BAND, ec="none", zorder=2))
-            ax.text(17.9, ym, name, fontsize=S_TICK, color=INK, ha="left", va="center", zorder=3)
-            ax.text(56.5, ym - 0.15, f"{val:.1f}", fontsize=S_VALUE, color=NAVY, fontfamily=CALIBRI,
+            ax.plot([n * (sq + sg) + 0.2, 20], [ym, ym], **L)
+            ax.add_patch(plt.Rectangle((20, y0), 35.5, h, fc=BAND, ec="none", zorder=2))
+            ax.text(21.0, ym, name, fontsize=S_TICK, color=INK, ha="left", va="center", zorder=3)
+            ax.text(54.6, ym - 0.15, f"{val:.1f}", fontsize=S_VALUE, color=NAVY, fontfamily=CALIBRI,
                     fontweight="bold", ha="right", va="center", zorder=3)
         mid = (g_top + g_bot) / 2
-        ax.plot([57.5, 66, 66, 57.5], [g_top - h / 2, g_top - h / 2, g_bot + h / 2, g_bot + h / 2], **L)
-        ax.plot([66, 67], [mid, mid], **L)
-        ax.text(61.6, mid, "simple\naverage", ha="center", va="center", linespacing=1.3, **T)
+        ax.plot([55.5, 64.3, 64.3, 55.5], [g_top - h / 2, g_top - h / 2, g_bot + h / 2, g_bot + h / 2], **L)
+        ax.plot([64.3, 67], [mid, mid], **L)
+        ax.text(59.8, mid, "simple\naverage", ha="center", va="center", linespacing=1.3, **T)
         ax.add_patch(plt.Rectangle((67, mid - 9.5), 20, 19, fc=col, ec="none", zorder=2))
         ax.text(68.2, mid + 6.9, nm.replace(" of ", " of\n"), fontsize=S_LABEL, fontweight="bold", color="white",
                 ha="left", va="top", linespacing=1.15, zorder=3)
         ax.text(68.2, mid - 6.9, f"{D[g]:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
                 fontweight="bold", ha="left", va="bottom", zorder=3)
-        ax.plot([87, 88.2], [mid, mid], **L)
+        ax.plot([87, 88.6], [mid, mid], **L)
         if g == 0: y_hi = mid
         if g == 2: y_lo = mid; y_end = g_bot
         if g == 1: y_mid = mid
-    ax.plot([88.2, 88.2], [y_lo, y_hi], **L); ax.plot([88.2, 89.5], [y_mid, y_mid], **L)
-    ax.add_patch(plt.Rectangle((89.5, y_mid - 17), 10.5, 34, fc=INK, ec="none", zorder=2))
-    ax.text(90.6, y_mid + 14.4, "SPI", fontsize=S_LABEL, fontweight="bold", color="white", ha="left", va="top", zorder=3)
-    ax.text(90.6, y_mid - 14.4, f"{SPI:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
+    ax.plot([88.6, 88.6], [y_lo, y_hi], **L); ax.plot([88.6, 90.2], [y_mid, y_mid], **L)
+    ax.add_patch(plt.Rectangle((90.2, y_mid - 17), 9.8, 34, fc=INK, ec="none", zorder=2))
+    ax.text(91.2, y_mid + 14.4, "SPI", fontsize=S_LABEL, fontweight="bold", color="white", ha="left", va="top", zorder=3)
+    ax.text(91.2, y_mid - 14.4, f"{SPI:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
             fontweight="bold", ha="left", va="bottom", zorder=3)
     ax.text(100, y_mid - 19, "simple\naverage of\nthe three", va="top", ha="right", linespacing=1.3, **T)
     ax.text(0, y_end - 2.0, "weighted by principal\ncomponent analysis", va="top", ha="left", linespacing=1.3, **T)
