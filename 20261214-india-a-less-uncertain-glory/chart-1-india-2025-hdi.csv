@@ -1,0 +1,9 @@
+item,India 2025,floor,cap,index
+Life expectancy at birth (years),72.48,20,85,0.8074
+Expected years of schooling,13.021,0,18,0.7234
+Mean years of schooling,7.327,0,15,0.4885
+"GNI per capita (2021 PPP $, in logs)",10332,100,75000,0.7006
+Health index,,,,0.8074
+Education index,,,,0.6059
+Income index,,,,0.7006
+HDI (geometric mean),,,,0.6998

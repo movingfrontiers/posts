@@ -1,0 +1,194 @@
+iso3,economy,income group 2023,region,HDI 2025,population 2023 (millions)
+AFG,Afghanistan,L,South Asia,0.502,41.455
+ALB,Albania,UM,Europe and Central Asia,0.864,2.412
+DZA,Algeria,UM,Middle East and North Africa,0.775,46.164
+AND,Andorra,H,Europe and Central Asia,0.923,0.081
+AGO,Angola,LM,Sub-Saharan Africa,0.624,36.75
+ATG,Antigua and Barbuda,H,Latin America and Caribbean,0.857,0.093
+ARG,Argentina,UM,Latin America and Caribbean,0.861,45.538
+ARM,Armenia,UM,Europe and Central Asia,0.811,2.964
+AUS,Australia,H,East Asia and Pacific,0.961,26.66
+AUT,Austria,H,Europe and Central Asia,0.926,9.132
+AZE,Azerbaijan,UM,Europe and Central Asia,0.798,10.154
+BHS,Bahamas,H,Latin America and Caribbean,0.848,0.399
+BHR,Bahrain,H,Middle East and North Africa,0.911,1.577
+BGD,Bangladesh,LM,South Asia,0.681,171.467
+BRB,Barbados,H,Latin America and Caribbean,0.794,0.282
+BLR,Belarus,UM,Europe and Central Asia,0.836,9.178
+BEL,Belgium,H,Europe and Central Asia,0.956,11.78
+BLZ,Belize,UM,Latin America and Caribbean,0.721,0.411
+BEN,Benin,LM,Sub-Saharan Africa,0.516,14.111
+BTN,Bhutan,LM,South Asia,0.71,0.786
+BOL,Bolivia (Plurinational State of),LM,Latin America and Caribbean,0.742,12.244
+BIH,Bosnia and Herzegovina,UM,Europe and Central Asia,0.822,3.185
+BWA,Botswana,UM,Sub-Saharan Africa,0.733,2.48
+BRA,Brazil,UM,Latin America and Caribbean,0.798,211.141
+BRN,Brunei Darussalam,H,East Asia and Pacific,0.892,0.459
+BGR,Bulgaria,H,Europe and Central Asia,0.848,6.447
+BFA,Burkina Faso,L,Sub-Saharan Africa,0.464,23.026
+BDI,Burundi,L,Sub-Saharan Africa,0.443,13.689
+CPV,Cabo Verde,LM,Sub-Saharan Africa,0.703,0.522
+KHM,Cambodia,LM,East Asia and Pacific,0.629,17.424
+CMR,Cameroon,LM,Sub-Saharan Africa,0.595,28.373
+CAN,Canada,H,North America,0.938,40.049
+CAF,Central African Republic,L,Sub-Saharan Africa,0.432,5.152
+TCD,Chad,L,Sub-Saharan Africa,0.435,19.319
+CHL,Chile,H,Latin America and Caribbean,0.897,19.659
+CHN,China,UM,East Asia and Pacific,0.813,1410.71
+COL,Colombia,UM,Latin America and Caribbean,0.798,52.321
+COM,Comoros,LM,Sub-Saharan Africa,0.621,0.85
+COG,Congo,LM,Sub-Saharan Africa,0.655,6.183
+COD,Congo (Democratic Republic of the),L,Sub-Saharan Africa,0.534,105.79
+CRI,Costa Rica,UM,Latin America and Caribbean,0.838,5.106
+HRV,Croatia,H,Europe and Central Asia,0.893,3.86
+CUB,Cuba,UM,Latin America and Caribbean,0.761,11.02
+CYP,Cyprus,H,Europe and Central Asia,0.935,1.345
+CZE,Czechia,H,Europe and Central Asia,0.91,10.864
+CIV,Côte d'Ivoire,LM,Sub-Saharan Africa,0.59,31.166
+DNK,Denmark,H,Europe and Central Asia,0.964,5.947
+DJI,Djibouti,LM,Middle East and North Africa,0.521,1.153
+DMA,Dominica,UM,Latin America and Caribbean,0.769,0.067
+DOM,Dominican Republic,UM,Latin America and Caribbean,0.789,11.331
+ECU,Ecuador,UM,Latin America and Caribbean,0.784,17.98
+EGY,Egypt,LM,Middle East and North Africa,0.741,114.536
+SLV,El Salvador,UM,Latin America and Caribbean,0.681,6.31
+GNQ,Equatorial Guinea,UM,Sub-Saharan Africa,0.668,1.848
+ERI,Eritrea,L,Sub-Saharan Africa,0.51,3.47
+EST,Estonia,H,Europe and Central Asia,0.904,1.37
+SWZ,Eswatini (Kingdom of),LM,Sub-Saharan Africa,0.686,1.231
+ETH,Ethiopia,L,Sub-Saharan Africa,0.533,128.692
+FJI,Fiji,UM,East Asia and Pacific,0.764,0.924
+FIN,Finland,H,Europe and Central Asia,0.95,5.584
+FRA,France,H,Europe and Central Asia,0.924,68.372
+GAB,Gabon,UM,Sub-Saharan Africa,0.746,2.485
+GMB,Gambia,L,Sub-Saharan Africa,0.543,2.698
+GEO,Georgia,UM,Europe and Central Asia,0.854,3.715
+DEU,Germany,H,Europe and Central Asia,0.963,83.287
+GHA,Ghana,LM,Sub-Saharan Africa,0.64,33.788
+GRC,Greece,H,Europe and Central Asia,0.917,10.407
+GRD,Grenada,UM,Latin America and Caribbean,0.813,0.117
+GTM,Guatemala,UM,Latin America and Caribbean,0.666,18.125
+GIN,Guinea,LM,Sub-Saharan Africa,0.513,14.405
+GNB,Guinea-Bissau,L,Sub-Saharan Africa,0.526,2.153
+GUY,Guyana,H,Latin America and Caribbean,0.778,0.826
+HTI,Haiti,LM,Latin America and Caribbean,0.554,11.637
+HND,Honduras,LM,Latin America and Caribbean,0.632,10.645
+HKG,"Hong Kong, China (SAR)",H,East Asia and Pacific,0.97,7.536
+HUN,Hungary,H,Europe and Central Asia,0.878,9.592
+ISL,Iceland,H,Europe and Central Asia,0.975,0.386
+IND,India,LM,South Asia,0.7,1438.07
+IDN,Indonesia,UM,East Asia and Pacific,0.756,281.19
+IRN,Iran (Islamic Republic of),UM,Middle East and North Africa,0.804,90.609
+IRQ,Iraq,UM,Middle East and North Africa,0.696,45.074
+IRL,Ireland,H,Europe and Central Asia,0.956,5.312
+ISR,Israel,H,Middle East and North Africa,0.912,9.849
+ITA,Italy,H,Europe and Central Asia,0.921,58.984
+JAM,Jamaica,UM,Latin America and Caribbean,0.73,2.84
+JPN,Japan,H,East Asia and Pacific,0.93,124.517
+JOR,Jordan,LM,Middle East and North Africa,0.76,11.439
+KAZ,Kazakhstan,UM,Europe and Central Asia,0.863,20.33
+KEN,Kenya,LM,Sub-Saharan Africa,0.635,55.339
+KIR,Kiribati,LM,East Asia and Pacific,0.672,0.133
+KOR,Korea (Republic of),H,East Asia and Pacific,0.948,51.713
+KWT,Kuwait,H,Middle East and North Africa,0.857,4.853
+KGZ,Kyrgyzstan,LM,Europe and Central Asia,0.745,7.1
+LAO,Lao People's Democratic Republic,LM,East Asia and Pacific,0.616,7.665
+LVA,Latvia,H,Europe and Central Asia,0.887,1.884
+LBN,Lebanon,LM,Middle East and North Africa,0.739,5.773
+LSO,Lesotho,LM,Sub-Saharan Africa,0.56,2.311
+LBR,Liberia,L,Sub-Saharan Africa,0.522,5.493
+LBY,Libya,UM,Middle East and North Africa,0.722,7.306
+LIE,Liechtenstein,H,Europe and Central Asia,0.937,0.04
+LTU,Lithuania,H,Europe and Central Asia,0.895,2.872
+LUX,Luxembourg,H,Europe and Central Asia,0.938,0.666
+MDG,Madagascar,L,Sub-Saharan Africa,0.48,31.196
+MWI,Malawi,L,Sub-Saharan Africa,0.516,21.104
+MYS,Malaysia,UM,East Asia and Pacific,0.819,35.126
+MDV,Maldives,UM,South Asia,0.78,0.526
+MLI,Mali,L,Sub-Saharan Africa,0.427,23.769
+MLT,Malta,H,Middle East and North Africa,0.936,0.553
+MHL,Marshall Islands,UM,East Asia and Pacific,0.72,0.039
+MRT,Mauritania,LM,Sub-Saharan Africa,0.578,5.022
+MUS,Mauritius,UM,Sub-Saharan Africa,0.822,1.249
+MEX,Mexico,UM,Latin America and Caribbean,0.802,129.74
+FSM,Micronesia (Federated States of),LM,East Asia and Pacific,0.619,0.113
+MDA,Moldova (Republic of),UM,Europe and Central Asia,0.81,2.458
+MNG,Mongolia,UM,East Asia and Pacific,0.771,3.481
+MNE,Montenegro,UM,Europe and Central Asia,0.872,0.624
+MAR,Morocco,LM,Middle East and North Africa,0.722,37.713
+MOZ,Mozambique,L,Sub-Saharan Africa,0.503,33.635
+MMR,Myanmar,LM,East Asia and Pacific,0.614,54.134
+NAM,Namibia,UM,Sub-Saharan Africa,0.738,2.963
+NRU,Nauru,H,East Asia and Pacific,0.693,0.012
+NPL,Nepal,LM,South Asia,0.633,29.695
+NLD,Netherlands,H,Europe and Central Asia,0.96,17.877
+NZL,New Zealand,H,East Asia and Pacific,0.941,5.2
+NIC,Nicaragua,LM,Latin America and Caribbean,0.691,6.824
+NER,Niger,L,Sub-Saharan Africa,0.466,26.16
+NGA,Nigeria,LM,Sub-Saharan Africa,0.568,227.883
+MKD,North Macedonia,UM,Europe and Central Asia,0.826,1.828
+NOR,Norway,H,Europe and Central Asia,0.973,5.52
+OMN,Oman,H,Middle East and North Africa,0.858,5.049
+PAK,Pakistan,LM,South Asia,0.56,247.504
+PLW,Palau,H,East Asia and Pacific,0.818,0.018
+PSE,"Palestine, State of",LM,Middle East and North Africa,0.688,5.166
+PAN,Panama,H,Latin America and Caribbean,0.842,4.459
+PNG,Papua New Guinea,LM,East Asia and Pacific,0.59,10.39
+PRY,Paraguay,UM,Latin America and Caribbean,0.767,6.844
+PER,Peru,UM,Latin America and Caribbean,0.802,33.846
+PHL,Philippines,LM,East Asia and Pacific,0.723,114.891
+POL,Poland,H,Europe and Central Asia,0.918,36.687
+PRT,Portugal,H,Europe and Central Asia,0.892,10.578
+QAT,Qatar,H,Middle East and North Africa,0.898,2.656
+ROU,Romania,H,Europe and Central Asia,0.847,19.061
+RUS,Russian Federation,H,Europe and Central Asia,0.853,143.826
+RWA,Rwanda,L,Sub-Saharan Africa,0.593,13.954
+KNA,Saint Kitts and Nevis,H,Latin America and Caribbean,0.844,0.047
+LCA,Saint Lucia,UM,Latin America and Caribbean,0.753,0.179
+VCT,Saint Vincent and the Grenadines,UM,Latin America and Caribbean,0.807,0.101
+WSM,Samoa,LM,East Asia and Pacific,0.73,0.217
+SMR,San Marino,H,Europe and Central Asia,0.893,0.034
+STP,Sao Tome and Principe,LM,Sub-Saharan Africa,0.642,0.231
+SAU,Saudi Arabia,H,Middle East and North Africa,0.922,33.703
+SEN,Senegal,LM,Sub-Saharan Africa,0.543,18.078
+SRB,Serbia,UM,Europe and Central Asia,0.842,6.623
+SYC,Seychelles,H,Sub-Saharan Africa,0.851,0.12
+SLE,Sierra Leone,L,Sub-Saharan Africa,0.503,8.461
+SGP,Singapore,H,East Asia and Pacific,0.949,5.918
+SVK,Slovakia,H,Europe and Central Asia,0.889,5.427
+SVN,Slovenia,H,Europe and Central Asia,0.936,2.12
+SLB,Solomon Islands,LM,East Asia and Pacific,0.598,0.8
+SOM,Somalia,L,Sub-Saharan Africa,0.416,18.359
+ZAF,South Africa,UM,Sub-Saharan Africa,0.727,63.212
+SSD,South Sudan,L,Sub-Saharan Africa,0.41,11.483
+ESP,Spain,H,Europe and Central Asia,0.926,48.353
+LKA,Sri Lanka,LM,South Asia,0.779,22.037
+SDN,Sudan,L,Sub-Saharan Africa,0.489,50.043
+SUR,Suriname,UM,Latin America and Caribbean,0.734,0.629
+SWE,Sweden,H,Europe and Central Asia,0.962,10.537
+CHE,Switzerland,H,Europe and Central Asia,0.971,8.889
+SYR,Syrian Arab Republic,L,Middle East and North Africa,0.563,23.595
+TJK,Tajikistan,LM,Europe and Central Asia,0.735,10.39
+TZA,Tanzania (United Republic of),LM,Sub-Saharan Africa,0.57,66.618
+THA,Thailand,UM,East Asia and Pacific,0.796,71.702
+TLS,Timor-Leste,LM,East Asia and Pacific,0.664,1.384
+TGO,Togo,L,Sub-Saharan Africa,0.582,8.224
+TON,Tonga,UM,East Asia and Pacific,0.775,0.105
+TTO,Trinidad and Tobago,H,Latin America and Caribbean,0.816,1.368
+TUN,Tunisia,LM,Middle East and North Africa,0.746,12.2
+TKM,Turkmenistan,UM,Europe and Central Asia,0.761,7.364
+TUV,Tuvalu,UM,East Asia and Pacific,0.695,0.01
+TUR,Türkiye,UM,Europe and Central Asia,0.864,85.326
+UGA,Uganda,L,Sub-Saharan Africa,0.585,48.657
+UKR,Ukraine,UM,Europe and Central Asia,0.807,37.733
+ARE,United Arab Emirates,H,Middle East and North Africa,0.95,10.484
+GBR,United Kingdom,H,Europe and Central Asia,0.948,68.526
+USA,United States,H,North America,0.94,336.755
+URY,Uruguay,H,Latin America and Caribbean,0.859,3.388
+UZB,Uzbekistan,LM,Europe and Central Asia,0.766,35.652
+VUT,Vanuatu,LM,East Asia and Pacific,0.617,0.32
+VEN,Venezuela,,Latin America and Caribbean,0.719,28.406
+VNM,Viet Nam,LM,East Asia and Pacific,0.769,100.352
+YEM,Yemen,L,Middle East and North Africa,0.487,39.391
+ZMB,Zambia,LM,Sub-Saharan Africa,0.6,20.724
+ZWE,Zimbabwe,LM,Sub-Saharan Africa,0.626,16.341
