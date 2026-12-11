@@ -1,4 +1,4 @@
-# Chart 3: From 57 indicators to one index, India's 2025 Social Progress Index
+# Chart 3: India's 2025 Social Progress Index, from the 57 indicators up
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -118,23 +118,14 @@ DIMS = [("Basic needs", GOLD), ("Foundations of wellbeing", NAVY), ("Opportunity
 D = [float(np.mean([c[1] for c in COMP[i * 4:i * 4 + 4]])) for i in range(3)]
 SPI = float(np.mean(D))
 assert sum(N_IND) == 57
-STEPS = ["Indicators to components: weights set by principal component analysis",
-         "Components to dimensions: simple average",
-         "Dimensions to index: simple average"]
-
-def badge(ax, x, y, n):
-    ax.plot(x, y, "o", ms=S_TICK * 1.3, color=INK, zorder=6, clip_on=False)
-    ax.text(x, y - 0.12, str(n), fontsize=S_TICK * 0.8, fontweight="bold", color="white", ha="center", va="center", zorder=7)
-
 def plot(fig):
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(-17.5, 96); ax.axis("off")
-    for x, t in ((0, "57 indicators"), (21, "12 components"), (64.5, "3 dimensions"), (88.8, "The SPI")):
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(-8.5, 96); ax.axis("off")
+    for x, t in ((0, "57 indicators"), (17, "Twelve components"), (67, "Three dimensions"), (89.5, "The SPI")):
         ax.text(x, 95.6, t, fontsize=S_LABEL, fontweight="bold", color=INK, ha="left", va="top")
-    for x, n in ((18.3, 1), (62.2, 2), (86.3, 3)):
-        badge(ax, x, 94.0, n)
-    L = dict(color=INK, lw=2.6, solid_capstyle="butt", zorder=1)
-    h, gap, top = 6.1, 0.9, 89.0
-    sq, sg = 1.9, 0.52
+    L = dict(color=INK, lw=1.6, solid_capstyle="butt", zorder=1)
+    T = dict(fontsize=S_TICK, color=GREY_TXT)
+    h, gap, top = 6.1, 0.9, 90.0
+    sq, sg = 1.5, 0.4
     for g in range(3):
         g_top = top - g * (4 * h + 3 * gap + 3.4)
         g_bot = g_top - (4 * h + 3 * gap)
@@ -144,35 +135,34 @@ def plot(fig):
             y1 = g_top - k * (h + gap); y0 = y1 - h; ym = (y0 + y1) / 2
             n = N_IND[g * 4 + k]
             for j in range(n):                                   # one small square per indicator
-                ax.add_patch(plt.Rectangle((j * (sq + sg), ym - 1.75), sq, 3.5, fc=col, ec="none", alpha=0.75, zorder=2))
-            ax.plot([n * (sq + sg) + 0.2, 21], [ym, ym], **L)
-            ax.add_patch(plt.Rectangle((21, y0), 39, h, fc=BAND, ec="none", zorder=2))
-            ax.text(22.0, ym, name, fontsize=S_TICK, color=INK, ha="left", va="center", zorder=3)
-            ax.text(59.0, ym - 0.15, f"{val:.1f}", fontsize=S_VALUE, color=NAVY, fontfamily=CALIBRI,
+                ax.add_patch(plt.Rectangle((j * (sq + sg), ym - 1.6), sq, 3.2, fc=col, ec="none", alpha=0.75, zorder=2))
+            ax.plot([n * (sq + sg) + 0.2, 17], [ym, ym], **L)
+            ax.add_patch(plt.Rectangle((17, y0), 40.5, h, fc=BAND, ec="none", zorder=2))
+            ax.text(17.9, ym, name, fontsize=S_TICK, color=INK, ha="left", va="center", zorder=3)
+            ax.text(56.5, ym - 0.15, f"{val:.1f}", fontsize=S_VALUE, color=NAVY, fontfamily=CALIBRI,
                     fontweight="bold", ha="right", va="center", zorder=3)
         mid = (g_top + g_bot) / 2
-        ax.plot([60, 62.2, 62.2, 60], [g_top - h / 2, g_top - h / 2, g_bot + h / 2, g_bot + h / 2], **L)
-        ax.plot([62.2, 64.5], [mid, mid], **L)
-        ax.add_patch(plt.Rectangle((64.5, mid - 9.5), 20, 19, fc=col, ec="none", zorder=2))
-        ax.text(65.7, mid + 7.2, nm.replace(" of ", " of\n"), fontsize=S_LABEL, fontweight="bold", color="white",
+        ax.plot([57.5, 66, 66, 57.5], [g_top - h / 2, g_top - h / 2, g_bot + h / 2, g_bot + h / 2], **L)
+        ax.plot([66, 67], [mid, mid], **L)
+        ax.text(61.6, mid, "simple\naverage", ha="center", va="center", linespacing=1.3, **T)
+        ax.add_patch(plt.Rectangle((67, mid - 9.5), 20, 19, fc=col, ec="none", zorder=2))
+        ax.text(68.2, mid + 6.9, nm.replace(" of ", " of\n"), fontsize=S_LABEL, fontweight="bold", color="white",
                 ha="left", va="top", linespacing=1.15, zorder=3)
-        ax.text(65.7, mid - 7.2, f"{D[g]:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
+        ax.text(68.2, mid - 6.9, f"{D[g]:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
                 fontweight="bold", ha="left", va="bottom", zorder=3)
-        ax.plot([84.5, 86.3], [mid, mid], **L)
+        ax.plot([87, 88.2], [mid, mid], **L)
         if g == 0: y_hi = mid
-        if g == 2: y_lo = mid
+        if g == 2: y_lo = mid; y_end = g_bot
         if g == 1: y_mid = mid
-    ax.plot([86.3, 86.3], [y_lo, y_hi], **L); ax.plot([86.3, 88.8], [y_mid, y_mid], **L)
-    ax.add_patch(plt.Rectangle((88.8, y_mid - 17), 11.2, 34, fc=INK, ec="none", zorder=2))
-    ax.text(89.8, y_mid + 14.4, "SPI", fontsize=S_LABEL, fontweight="bold", color="white", ha="left", va="top", zorder=3)
-    ax.text(89.8, y_mid - 14.4, f"{SPI:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
+    ax.plot([88.2, 88.2], [y_lo, y_hi], **L); ax.plot([88.2, 89.5], [y_mid, y_mid], **L)
+    ax.add_patch(plt.Rectangle((89.5, y_mid - 17), 10.5, 34, fc=INK, ec="none", zorder=2))
+    ax.text(90.6, y_mid + 14.4, "SPI", fontsize=S_LABEL, fontweight="bold", color="white", ha="left", va="top", zorder=3)
+    ax.text(90.6, y_mid - 14.4, f"{SPI:.1f}", fontsize=S_HEAD * 1.25, color="white", fontfamily=CALIBRI,
             fontweight="bold", ha="left", va="bottom", zorder=3)
-    for i, t in enumerate(STEPS):
-        y = -4.2 - i * 5.9
-        badge(ax, 1.6, y, i + 1)
-        ax.text(4.4, y, t, fontsize=S_TICK, color=INK, ha="left", va="center")
+    ax.text(100, y_mid - 19, "simple\naverage of\nthe three", va="top", ha="right", linespacing=1.3, **T)
+    ax.text(0, y_end - 2.0, "weighted by principal\ncomponent analysis", va="top", ha="left", linespacing=1.3, **T)
 
-compose(plot, "From 57 indicators to one index: India\u2019s 2025 Social Progress Index",
+compose(plot, "India\u2019s 2025 Social Progress Index",
         "",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nNote: Each small square is one indicator. Scores run from 0 to 100.\nRead more: movingfrontiers.substack.com/india-a-less-uncertain-glory",
         os.path.join(HERE, NAME + ".png"))
