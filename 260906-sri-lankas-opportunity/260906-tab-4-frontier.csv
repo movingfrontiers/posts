@@ -1,0 +1,12 @@
+statistic,value
+"σᵤ, standard deviation of inefficiency",1.409
+"σᵥ, standard deviation of noise",0.496
+γ = σᵤ² / (σᵤ² + σᵥ²),0.890
+Likelihood-ratio test of σᵤ = 0,397.1***
+Log-likelihood,−3929.1
+Observations,"2,882"
+Economies,125
+Sri Lanka: efficiency,0.214
+Sri Lanka: rank (of 125),114
+Sri Lanka: percentile,9th
+"Mean efficiency, all economies",0.405
