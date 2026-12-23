@@ -1,0 +1,12 @@
+variable,n,mean,sd,min,max
+"Net FDI inflows, % GDP",3097,3.461,4.335,-5.087,30.034
+"Log GDP, current US$",3097,24.901,2.034,19.785,31.009
+"Log GDP per capita, PPP",3097,9.428,1.124,6.826,11.912
+"Real GDP growth, %",3097,3.681,4.723,-36.657,86.827
+"Trade openness, % GDP",3097,76.401,35.743,0.027,220.407
+"Inflation, CPI, %",3097,7.084,17.919,-16.86,557.202
+Log surrounding market potential,3097,23.215,0.556,21.636,24.76
+Government effectiveness (WGI),3097,-0.041,0.943,-2.203,2.322
+War-intensity conflict (0/1),3097,0.037,0.19,0.0,1.0
+Log battle-related deaths (1+),3097,1.138,2.5,0.0,12.039
+Years since last armed conflict,3097,20.033,13.101,0.0,30.0

@@ -1,0 +1,6 @@
+sample,sri_lanka_coef,stars,clustered_se,p_value,n,r2
+"Full period, 1996 to 2024",-1.847,***,0.204,0.0,3097,0.148
+"War period, 1996 to 2009",-2.27,***,0.29,0.0,1268,0.229
+"Post-war, 2010 to 2024",-1.058,***,0.335,0.002,1829,0.131
+"Post-war, pre-default, 2010 to 2021",-1.065,***,0.333,0.0017,1470,0.127
+"Post-war, with conflict controls",-1.067,***,0.382,0.0061,1829,0.131
