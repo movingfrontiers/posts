@@ -123,7 +123,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "260725-fig-2-population-in-billions-by-income-group"
+NAME = "260725-fig-2-pop-billions"
 # economy: {year: (income group, population in millions)}; None marks years outside the classification
 DATA={
  'Afghanistan':{1990:('L',12.04566),2000:('L',20.130327),2010:('L',28.284089),2020:('L',39.068979),2030:('L',50.03940142934865),2040:('L',63.34786977757834),2050:('L',76.88513362319883)},
