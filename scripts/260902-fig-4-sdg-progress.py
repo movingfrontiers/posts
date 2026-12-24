@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1350, 150, 200
+W, H, M, DPI = 2160, 1540, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -150,11 +150,10 @@ def plot(fig):
         b = a - 180 * v / TOT; c, ink = FILL[name]
         ax.add_patch(Wedge((cx, 2), R, b, a, width=R - r0, facecolor=c, edgecolor="white", lw=5)); m = np.radians((a + b) / 2)
         T(ax, cx + (R + r0) / 2 * np.cos(m), 2 + (R + r0) / 2 * np.sin(m), f"{v}%", ink, 66 * PX, va="center_baseline"); a = b
-    x = 2 * R + 90; y = R - 40
-    T(ax, x, y, "Status of the targets", INK, S_VALUE, "left")
+    x = 2 * R + 64; TWO = {"On track or target met": "On track or\ntarget met", "Moderate progress": "Moderate\nprogress", "Marginal progress": "Marginal\nprogress"}
     for i, (name, _) in enumerate(ROWS):
-        yy = y - 92 - i * 84; ax.add_patch(plt.Rectangle((x, yy - 17), 34, 34, facecolor=FILL[name][0], edgecolor="none"))
-        T(ax, x + 52, yy, name, LABEL, S_VALUE, "left", "center_baseline", bold=False)
+        yy = R - 62 - i * 128; ax.add_patch(plt.Rectangle((x, yy - 17), 34, 34, facecolor=FILL[name][0], edgecolor="none"))
+        T(ax, x + 52, yy, TWO.get(name, name), LABEL, S_VALUE, "left", bold=False, linespacing=1.0)
 
 compose(plot, "Only 18% of the SDG agenda is on track", "Sustainable Development Goal targets by status, world, 2025",
         "Source: United Nations, The Sustainable Development Goals Report 2025.\n"

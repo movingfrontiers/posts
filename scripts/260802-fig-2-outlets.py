@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2700, 150, 200
+W, H, M, DPI = 2160, 2650, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -32,7 +32,8 @@ for f in (F_REG, F_BOLD, F_CAL, F_CALB):
     fm.fontManager.addfont(f)
 ARIAL, CALIBRI = (fm.FontProperties(fname=f).get_name() for f in (F_REG, F_CAL))
 S_TICK, S_LABEL, S_VALUE, S_HEAD = 42 * PX, 46 * PX, 47 * PX, 54 * PX
-plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False})
+plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False,
+                     "text.parse_math": False})
 
 def style_axes(ax, yticks=False):
     ax.grid(False)
@@ -123,16 +124,17 @@ def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=Tru
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
                    ha=ha, va=va, **k)
 
-def key(ax, items, y=1.04, size=42, step=44, x0=0.0):
-    """One row of colour keys above the plot, laid out in pixels. Items are (label, colour, mark); mark is s, o, l, d or D."""
+def key(ax, items, y=1.04, size=42, step=44, x0=0.0, up=None):
+    """One row of colour keys above the plot, laid out in pixels (up: pixels above the axes). Items are (label, colour, mark); mark is s, o, l, t, d or D."""
     fig = ax.figure; fig.canvas.draw(); box = ax.get_window_extent(); r = fig.canvas.get_renderer()
+    y = y if up is None else 1 + up / box.height
     x = x0 * box.width; tr = ax.transAxes; X = lambda p: p / box.width
     for lab, col, mark in items:
         if mark == "s":
             ax.add_patch(plt.Rectangle((X(x), y - 13 / box.height), X(26), 26 / box.height, transform=tr, facecolor=col,
                                        edgecolor="none", clip_on=False)); x += 37
-        elif mark in "ld":
-            ax.plot([X(x), X(x + 62)], [y, y], transform=tr, color=col, lw=5, clip_on=False, solid_capstyle="butt",
+        elif mark in "ltd":
+            ax.plot([X(x), X(x + 62)], [y, y], transform=tr, color=col, lw=2 if mark == "t" else 5, clip_on=False, solid_capstyle="butt",
                     dashes=(1.6, 1.0) if mark == "d" else (None, None)); x += 76
         else:
             ax.plot(X(x + 13), y, mark, transform=tr, mfc=col, mec=INK if mark == "D" else "none", ms=9, clip_on=False); x += 37

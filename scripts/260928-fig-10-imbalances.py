@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2160, 150, 200
+W, H, M, DPI = 2160, 2270, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -137,6 +137,23 @@ def spread(vals, gap):
             break
     return p
 
+def key(ax, items, y=1.04, size=42, step=44, x0=0.0, up=None):
+    """One row of colour keys above the plot, laid out in pixels (up: pixels above the axes). Items are (label, colour, mark); mark is s, o, l, t, d or D."""
+    fig = ax.figure; fig.canvas.draw(); box = ax.get_window_extent(); r = fig.canvas.get_renderer()
+    y = y if up is None else 1 + up / box.height
+    x = x0 * box.width; tr = ax.transAxes; X = lambda p: p / box.width
+    for lab, col, mark in items:
+        if mark == "s":
+            ax.add_patch(plt.Rectangle((X(x), y - 13 / box.height), X(26), 26 / box.height, transform=tr, facecolor=col,
+                                       edgecolor="none", clip_on=False)); x += 37
+        elif mark in "ltd":
+            ax.plot([X(x), X(x + 62)], [y, y], transform=tr, color=col, lw=2 if mark == "t" else 5, clip_on=False, solid_capstyle="butt",
+                    dashes=(1.6, 1.0) if mark == "d" else (None, None)); x += 76
+        else:
+            ax.plot(X(x + 13), y, mark, transform=tr, mfc=col, mec=INK if mark == "D" else "none", ms=9, clip_on=False); x += 37
+        t = ax.text(X(x), y, lab, transform=tr, color=LABEL, fontfamily=CALIBRI, fontsize=size * PX, ha="left", va="center_baseline")
+        x = t.get_window_extent(r).x1 - box.x0 + step
+
 def save_csv(text):
     """Write the embedded data next to the figure."""
     with open(os.path.join(HERE, NAME + ".csv"), "w", encoding="utf-8", newline="\n") as f:
@@ -186,13 +203,13 @@ def frame(ax, lo, hi, ticks, y_note):
 def ends(ax, items, gap, x=2031.6):
     items = sorted(items, key=lambda t: -t[0])
     for (v, s, c), y in zip(items, spread([t[0] for t in items], gap)): T(ax, x, y, s, c, ha="left", linespacing=1.0)
-SER = [("china", "China", RED, RED), ("other_east_asia", "Other\nEast Asia", GOLD, "#8A6612"), ("germany_netherlands", "Germany and\nNetherlands", SKY, "#3E6FA8"), ("rest_of_world", "Rest of the\nworld", "#C4C8CF", "#777777"), ("us", "United States", NAVY, NAVY)]
+SER = [("china", "China", RED), ("other_east_asia", "Other East Asia", GOLD), ("germany_netherlands", "Germany and Netherlands", SKY), ("rest_of_world", "Rest of the world", "#C4C8CF"), ("us", "United States", NAVY)]
 
 def plot(fig):
-    ax = fig.add_subplot(111); frame(ax, -1.7, 2.3, [-1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 2.27); up, dn = np.zeros(len(X)), np.zeros(len(X)); end = []
-    for c, lab, col, tc in SER:
-        v = D[c]; b = np.where(v >= 0, up, dn); ax.bar(X, v, 0.76, bottom=b, color=col, lw=0, zorder=3); end.append((b[-1] + v[-1] / 2, lab, tc)); up, dn = np.where(v >= 0, up + v, up), np.where(v < 0, dn + v, dn)
-    zero_line(ax); ax.set_xlim(1999.4, 2031.6); ends(ax, end, 0.4, 2032.1)
+    ax = fig.add_subplot(111); frame(ax, -1.7, 2.3, [-1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 2.27); up, dn = np.zeros(len(X)), np.zeros(len(X))
+    for c, _, col in SER:
+        v = D[c]; b = np.where(v >= 0, up, dn); ax.bar(X, v, 0.76, bottom=b, color=col, lw=0, zorder=3); up, dn = np.where(v >= 0, up + v, up), np.where(v < 0, dn + v, dn)
+    zero_line(ax); ax.set_xlim(1999.4, 2031.6); key(ax, [(lab, col, "s") for _, lab, col in SER], up=56)
 
 compose(plot, "China's surplus is one side of a global imbalance centred on the United States", "Current account balances, percent of world GDP, 2000 to 2031",
         "Source: IMF, World Economic Outlook, April 2026.\n"

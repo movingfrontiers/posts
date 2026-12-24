@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1800, 150, 200
+W, H, M, DPI = 2160, 1870, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -31,7 +31,8 @@ for f in (F_REG, F_BOLD, F_CAL, F_CALB):
     fm.fontManager.addfont(f)
 ARIAL, CALIBRI = (fm.FontProperties(fname=f).get_name() for f in (F_REG, F_CAL))
 S_TICK, S_LABEL, S_VALUE, S_HEAD = 42 * PX, 46 * PX, 47 * PX, 54 * PX
-plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False})
+plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False,
+                     "text.parse_math": False})
 
 def style_axes(ax, yticks=False):
     ax.grid(False)
@@ -220,8 +221,8 @@ def panel(ax, title, series, fmt, ylim, notes, peaks=()):
     ax.text(0, 1.04, title, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="bottom")
 DARK = "#8A6612"                             # a darker gold, for type on white
 def plot(fig):
-    a, b = fig.subplots(1, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, wspace=0.30))
-    N = [("m", 1987, -22, 0), ("m", 1992, 30, 22), ("m", 2025, 0, 26), ("m", 2050, 22, 0)]
+    a, b = fig.subplots(1, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, wspace=0.11))
+    N = [("m", 1987, 1, -26), ("m", 1992, 30, 22), ("m", 2025, 0, 26), ("m", 2050, -1, -26)]
     panel(a, "Number of economies", {"m": ("middle_income_economies", 1, GOLD, DARK)}, lambda v: f"{v:.0f}", 145, N, [("m", 1992)])
     panel(b, "Percent of classified economies", {"m": ("middle_income_share_of_classified_percent", 1, GOLD, DARK)}, lambda v: f"{v:.0f}%", 71,
           N, [("m", 1992)])

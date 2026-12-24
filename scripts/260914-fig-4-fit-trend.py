@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1980, 150, 200
+W, H, M, DPI = 2160, 2360, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -125,6 +125,23 @@ def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=Tru
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
                    ha=ha, va=va, **k)
 
+def key(ax, items, y=1.04, size=42, step=44, x0=0.0, up=None):
+    """One row of colour keys above the plot, laid out in pixels (up: pixels above the axes). Items are (label, colour, mark); mark is s, o, l, t, d or D."""
+    fig = ax.figure; fig.canvas.draw(); box = ax.get_window_extent(); r = fig.canvas.get_renderer()
+    y = y if up is None else 1 + up / box.height
+    x = x0 * box.width; tr = ax.transAxes; X = lambda p: p / box.width
+    for lab, col, mark in items:
+        if mark == "s":
+            ax.add_patch(plt.Rectangle((X(x), y - 13 / box.height), X(26), 26 / box.height, transform=tr, facecolor=col,
+                                       edgecolor="none", clip_on=False)); x += 37
+        elif mark in "ltd":
+            ax.plot([X(x), X(x + 62)], [y, y], transform=tr, color=col, lw=2 if mark == "t" else 5, clip_on=False, solid_capstyle="butt",
+                    dashes=(1.6, 1.0) if mark == "d" else (None, None)); x += 76
+        else:
+            ax.plot(X(x + 13), y, mark, transform=tr, mfc=col, mec=INK if mark == "D" else "none", ms=9, clip_on=False); x += 37
+        t = ax.text(X(x), y, lab, transform=tr, color=LABEL, fontfamily=CALIBRI, fontsize=size * PX, ha="left", va="center_baseline")
+        x = t.get_window_extent(r).x1 - box.x0 + step
+
 def save_csv(text):
     """Write the embedded data next to the figure."""
     with open(os.path.join(HERE, NAME + ".csv"), "w", encoding="utf-8", newline="\n") as f:
@@ -171,7 +188,7 @@ year,status,poorer,matches,richer,population_classified_m
 2026,nowcast,0.32041210603688486,0.5427316943015416,0.13685619966157359,8280.15836740192
 """
 ROWS = [r for r in csv.DictReader(CSV.splitlines()) if int(r["year"]) <= 2025]; X = [int(r["year"]) for r in ROWS]
-SER = [("matches", "Label fits", NAVY, NAVY), ("poorer", "Poorer than\nthe label", RED, RED), ("richer", "Richer than\nthe label", GOLD, "#8A6612")]
+SER = [("matches", "Label fits", NAVY, NAVY), ("poorer", "Poorer than the label", RED, RED), ("richer", "Richer than the label", GOLD, "#8A6612")]
 EVENTS = [(1997, "China to LM", "right"), (1998, "China back to L", "center"), (1999, "China to LM", "left"), (2007, "India to LM", "left"), (2010, "China to UM", "left")]
 
 def plot(fig):
@@ -185,9 +202,9 @@ def plot(fig):
         a, b = v[0], v[X.index(2010)]; low = c == "poorer"
         T(ax, 1990.5, a + (-3.2 if low else 3.2), f"{a:.0f}%", tc, ha="left", va="top" if low else "bottom")
         T(ax, 2010.7, b + (-3 if c == "richer" else 3), f"{b:.0f}%", tc, ha="left", va="top" if c == "richer" else "bottom")
-    for (c, lab, col, tc), p in zip(SER, (ends["matches"], ends["poorer"] + 3.2, ends["richer"] - 5.6)):
-        T(ax, 2025.9, p, f"{ends[c]:.0f}% {lab}" if c == "matches" else f"{ends[c]:.0f}% {lab}", tc, ha="left", linespacing=1.0)
+        T(ax, 2025.9, ends[c], f"{ends[c]:.0f}%", tc, ha="left")
     ax.set_xlim(1989.6, 2025.4); ax.set_ylim(0, 100); ax.set_yticks(range(0, 101, 20)); ax.set_xticks(range(1990, 2026, 5))
+    key(ax, [(lab, col, "l") for _, lab, col, _ in SER], up=62)
 
 compose(plot, "Label fit changes as populous nations are reclassified", "Percent of the world population, by fit of the income label, 1990 to 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
