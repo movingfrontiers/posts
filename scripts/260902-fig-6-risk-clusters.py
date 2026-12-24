@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1980, 150, 200
+W, H, M, DPI = 2160, 1780, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -134,36 +134,32 @@ CLUSTERS = [               # name, fill, ink for heading and bullets, heading, i
 ]
 D_OVER_R = 1.15            # distance between centres over the radius
 FILL_ALPHA = 0.20
-PITCH, DOT_R, TEXT_DX = 74, 11, 46      # list line pitch, bullet radius, bullet edge to text, px
-GAP_VENN_LIST = 64         # from the foot of the circles to the list beneath them, px
-_F = ImageFont.truetype(F_REG, 46)
+S_LIST, PITCH, DOT_R, TEXT_DX = 40, 60, 10, 38      # list type, line pitch, bullet radius, bullet edge to text, px
+WRAP = {"Depletion of hydrocarbon resources": "Depletion of hydrocarbon\nresources"}
+_F = ImageFont.truetype(F_REG, S_LIST)
 
 def plot(fig):
+    """The circles stand in the middle at the size of the plot's height, with the list of each cluster beside its circle."""
     Wp, Hp = fig.get_size_inches() * DPI
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, Wp); ax.set_ylim(Hp, 0); ax.axis("off")
     (hn, hc, hi, hh, hitems), (en, ec, ei, eh, eitems), (gn, gc, gi, gh, gitems) = CLUSTERS
-    xr = Wp - TEXT_DX - max(_F.getlength(s) for s in hitems)          # right-hand lists share this edge
-    y_bot = Hp - 26                                                    # centre of the last line
-    lists = [(hc, hi, hitems, xr, 22),
-             (ec, ei, eitems, 0, y_bot - (len(eitems) - 1) * PITCH),
-             (gc, gi, gitems, xr, y_bot - (len(gitems) - 1) * PITCH)]
-    for fill, ink, items, lx, y0 in lists:
-        for j, item in enumerate(items):
+    lines = lambda items: [(t, k == 0) for s in items for k, t in enumerate(WRAP.get(s, s).split("\n"))]     # text, starts an item
+    wide = lambda items: TEXT_DX + max(_F.getlength(t) for t, _ in lines(items))
+    xl, xr = 0, Wp - max(wide(hitems), wide(gitems))                   # the right-hand lists share an edge
+    room = (wide(eitems) + 34, xr - 34); R = (room[1] - room[0]) / (2 + D_OVER_R); Dp = D_OVER_R * R
+    cx, top = sum(room) / 2, (Hp - R * (2 + D_OVER_R * np.sqrt(3) / 2)) / 2
+    centres = [(cx, top + R), (cx - Dp / 2, top + R + Dp * np.sqrt(3) / 2), (cx + Dp / 2, top + R + Dp * np.sqrt(3) / 2)]
+    n = len(lines(gitems)); y_left = centres[1][1] - (len(eitems) - 1) * PITCH / 2
+    for ink, items, lx, y0 in [(hi, hitems, xr, 20), (ei, eitems, xl, y_left), (gi, gitems, xr, Hp - 24 - (n - 1) * PITCH)]:
+        for j, (t, first) in enumerate(lines(items)):
             y = y0 + j * PITCH
-            ax.add_patch(Circle((lx + DOT_R, y), DOT_R, facecolor=ink, edgecolor="none", zorder=4))
-            ax.text(lx + TEXT_DX, y, item, color=LABEL, fontsize=S_LABEL, ha="left",
-                    va="center_baseline", zorder=4)
-    # circles: as large as the space above the bottom-left list allows
-    top_of_list = lists[1][4] - 26
-    R = (top_of_list - GAP_VENN_LIST) / (2 + D_OVER_R * np.sqrt(3) / 2)
-    Dp = D_OVER_R * R
-    cx = Dp / 2 + R + 30
-    centres = [(cx, R), (cx - Dp / 2, R + Dp * np.sqrt(3) / 2), (cx + Dp / 2, R + Dp * np.sqrt(3) / 2)]
+            if first: ax.add_patch(Circle((lx + DOT_R, y), DOT_R, facecolor=ink, edgecolor="none", zorder=4))
+            ax.text(lx + TEXT_DX, y, t, color=LABEL, fontsize=S_LIST * PX, ha="left", va="center_baseline", zorder=4)
     offsets = [(0, -0.336), (-0.285, 0.088), (0.285, 0.088)]            # heading, in radii from the centre
     for (name, fill, ink, head, _), (x, y), (ox, oy) in zip(CLUSTERS, centres, offsets):
         ax.add_patch(Circle((x, y), R, facecolor=fill, alpha=FILL_ALPHA, edgecolor="none", zorder=2))
         ax.text(x + ox * R, y + oy * R, head, color=ink, fontfamily=CALIBRI, fontweight="bold",
-                fontsize=S_HEAD, ha="center", va="center", linespacing=1.2, zorder=4)
+                fontsize=46 * PX, ha="center", va="center", linespacing=1.15, zorder=4)
 
 compose(plot, "Three clusters of risks are driving turbulence",
         "Risks shaping development prospects in Asia and the Pacific",
