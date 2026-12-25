@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1890, 150, 200
+W, H, M, DPI = 2160, 1781, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -246,7 +246,7 @@ def plot(fig):
     panel(b, "Percent of classified economies", S("income_share_of_classified_percent"), lambda v: f"{v:.0f}%", 71, N + [("m", 1987, 1, -24)])
     key(a, [("Low income", RED, "l"), ("Middle income", GOLD, "l"), ("High income", NAVY, "l")], up=130)
 
-compose(plot, "How many economies sit in each income group", "Economies in each broad income group",
+compose(plot, "How many economies per income group", "Economies in each broad income group",
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: Projections extend each economy's median growth in GNI per capita over the decade to 2025, with thresholds rising 1.244 percent a "
         "year. The number of classified economies rises from 166 in 1987 to 218 in 2025.\n"

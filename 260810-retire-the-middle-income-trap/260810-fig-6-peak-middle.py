@@ -1,4 +1,4 @@
-# Figure 6: The world has reached Peak Middle Income
+# Figure 6: The world reached Peak Middle Income
 #
 # Frozen vintage, nothing is read from disk or the network. Sources and method are in the comment lines of the data below.
 # ---- house style (inlined) -------------------------------------------------
@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1900, 150, 200
+W, H, M, DPI = 2160, 1791, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -227,7 +227,7 @@ def plot(fig):
     panel(b, "Percent of world population", {"m": ("middle_income_share_of_world_percent", 1, GOLD, DARK)}, lambda v: f"{v:.0f}%", 95,
           [("m", 1987, 1, -26), ("m", 2016, -14, 26), ("m", 2025, 20, 6), ("m", 2050, -1, -28)], [("m", 2016)])
 
-compose(plot, "The world has reached Peak Middle Income", "Population of lower-middle- and upper-middle-income countries combined",
+compose(plot, "The world reached Peak Middle Income", "Population of lower-middle- and upper-middle-income countries combined",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
         "Note: Projections extend each economy's median growth in GNI per capita over the decade to 2025, with thresholds rising 1.244 percent a "
         "year. The line steps when large economies are reclassified.\n"
