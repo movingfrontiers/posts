@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2250, 150, 200
+W, H, M, DPI = 2160, 2400, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -174,7 +174,7 @@ REG = {"Latin America & Caribbean": "Latin America\nand Caribbean", "Asia and th
        "sub-Saharan Africa": "Sub-Saharan\nAfrica"}
 
 def plot(fig):
-    axes = fig.subplots(2, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, hspace=0.50, wspace=0.08))
+    axes = fig.subplots(2, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, hspace=0.386, wspace=0.08))
     for k, (ax, (name, head, lim, ticks)) in enumerate(zip(axes.flat, PANELS)):
         style_axes(ax, yticks=True); rows = [r for r in ROWS if r["indicator"] == name]; pad = (lim[1] - lim[0]) * 0.048
         for y, r in zip(range(3, -1, -1), rows):
@@ -189,7 +189,7 @@ def plot(fig):
         ax.text(0, 1 + 26 * px, head, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="baseline")
     key(axes[0, 0], [("Earlier year", SKY, "o"), ("Later year", NAVY, "o")], up=130)
 
-compose(plot, "The world has made substantial long-term progress", "Education from 1990 to the latest year, health from 1980 to 2022",
+compose(plot, "The world has made long-term progress", "Education from 1990 to the latest year, health from 1980 to 2022",
         "Source: World Bank, World Development Indicators.\n"
         "Note: Literacy covers people aged 15 and above. Tertiary completion covers people aged 25 and above with at least a short-cycle programme, "
         "bachelor's and higher degrees included. The latest year differs by economy.\n"

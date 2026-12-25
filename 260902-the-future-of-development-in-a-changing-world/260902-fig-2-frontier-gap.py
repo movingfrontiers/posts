@@ -368,13 +368,13 @@ def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     ax.fill_between([1820, 2022], 0, 40, color=BAND, lw=0, zorder=0)
     ax.plot([1820, 2022], [40, 40], color=INK, lw=2.6, dashes=(1, 1.6), zorder=1)
-    ax.plot([1820, 2022], [100, 100], color=NAVY, lw=5.5, zorder=3); T(ax, 2026, 100, "Western offshoots", NAVY, ha="left")
+    ax.plot([1820, 2022], [100, 100], color=NAVY, lw=3.6, zorder=3); T(ax, 2026, 100, "Western offshoots", NAVY, ha="left")
     for k, (lab, c) in REG.items():
-        x, y = zip(*S[k]); ax.plot(x, y, color=c, lw=5, solid_capstyle="round", solid_joinstyle="round", zorder=3)
+        x, y = zip(*S[k]); ax.plot(x, y, color=c, lw=3.2, solid_capstyle="round", solid_joinstyle="round", zorder=3)
         T(ax, 2026, PLACE.get(k, y[-1]), lab, c, ha="left", linespacing=0.95)
     ax.set_xlim(1820, 2022); ax.set_ylim(0, 104); ax.set_xticks([1820, 1850, 1900, 1950, 2000]); ax.set_yticks(range(0, 101, 20))
 
-compose(plot, "90% of the global population live in regions below 40% of frontier per capita income",
+compose(plot, "90% of the global population live in regions below 40% of frontier income",
         "GDP per capita, percent of the Western offshoots, 1820 to 2022",
         "Source: Bolt and van Zanden, Maddison Project Database 2023.\n"
         "Note: The Western offshoots are the United States, Canada, Australia and New Zealand. The 90 percent refers to 2022: Western Europe and the "

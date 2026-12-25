@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2130, 150, 200
+W, H, M, DPI = 2160, 2303, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -424,10 +424,10 @@ def strip(fig, ax, scale, title):
     ax.text(0, 1.02, title, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="bottom")
 
 def plot(fig):
-    strip(fig, fig.add_axes([0, 0.55, 1, 0.40]), "linear", "Linear scale: equal widths are equal dollars")
-    strip(fig, fig.add_axes([0, 0.03, 1, 0.40]), "log", "Log scale: equal widths are equal ratios")
+    strip(fig, fig.add_axes([0, 0.5405, 1, 0.42]), "linear", "Linear scale: equal widths are equal dollars")
+    strip(fig, fig.add_axes([0, 0.024, 1, 0.42]), "log", "Log scale: equal widths are equal ratios")
 
-compose(plot, "Most countries remain far from the frontier",
+compose(plot, "Most countries remain far from frontier",
         "GNI per capita in 2025 against the income thresholds, sized by population",
         "Source: World Bank income classifications and World Development Indicators.\n"
         "Note: Atlas method, current US dollars. The high-income group has no upper bound; both scales end at Bermuda ($139,370 in 2024), the highest "

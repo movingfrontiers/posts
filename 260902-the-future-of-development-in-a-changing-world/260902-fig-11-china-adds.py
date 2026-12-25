@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2090, 150, 200
+W, H, M, DPI = 2160, 1981, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -176,11 +176,11 @@ assert round(V["korea"][-1]) == 33, "about a third of a Korea a year: one Korea 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     for k, lab, c, dy in SER:
-        ax.plot(X, V[k], color=c, lw=5.5, solid_capstyle="round", solid_joinstyle="round", zorder=3); ax.plot(X[-1], V[k][-1], "o", color=c, ms=13, zorder=4)
+        ax.plot(X, V[k], color=c, lw=3.4, solid_capstyle="round", solid_joinstyle="round", zorder=3); ax.plot(X[-1], V[k][-1], "o", color=c, ms=11, zorder=4)
         T(ax, X[-1] + 0.6, V[k][-1] + dy, f"{lab} {V[k][-1]:.0f}%", c, ha="left")
     ax.set_xlim(1989.6, 2025.4); ax.set_ylim(0, 100); ax.set_xticks([1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]); ax.set_yticks(range(0, 101, 25))
 
-compose(plot, "China's slower growth still adds a current Korea to the global economy every three years",
+compose(plot, "China's slower growth still adds a Korea to the global economy every three years",
         "China's yearly increase in GDP, percent of the size of each economy",
         "Source: World Bank, World Development Indicators.\n"
         "Note: Current US dollars, three-year centred averages, so the lines reflect output, inflation and the exchange rate together. Each economy is "
