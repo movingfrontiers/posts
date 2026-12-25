@@ -1,4 +1,4 @@
-# Figure 7: The 2025 classification thresholds in logs
+# Figure 7: The 2025 thresholds in logs
 #
 # Frozen vintage, nothing is read from disk or the network. World Bank OGHIST thresholds (FY27) and WDI, 13 July 2026: for each income
 # group the lowest, most populous and highest classified member with reported data.
@@ -170,7 +170,7 @@ def plot(fig):
     ax.set_xlim(125, 185000); ax.set_ylim(-0.45, 3.85); t = [200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]
     ax.set_xticks(t); ax.set_xticklabels([f"{v:,}" for v in t]); ax.minorticks_off()
 
-compose(plot, "The 2025 classification thresholds in logs", "GNI per capita, US dollars (Atlas method), log scale",
+compose(plot, "The 2025 thresholds in logs", "GNI per capita, US dollars (Atlas method), log scale",
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: The lines are at $1,175, $4,635 and $14,375. For each group the figure names the lowest, the most populous and the highest member with "
         "reported data; China is both the most populous and the highest in its group. Bermuda's value is for 2024.\n"

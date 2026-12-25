@@ -1,4 +1,4 @@
-# Figure 6: The 2025 classification thresholds in dollars
+# Figure 6: The 2025 thresholds in dollars
 #
 # Frozen vintage, nothing is read from disk or the network. World Bank OGHIST thresholds (FY27) and WDI, 13 July 2026: for each income
 # group the lowest, most populous and highest classified member with reported data.
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2500, 150, 200
+W, H, M, DPI = 2160, 2274, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -169,7 +169,7 @@ def plot(fig):
             T(ax, hi + 1600, y - 0.17, ", ".join(f"{n} ${v:,.0f}" for n, v in MEM[g]), LABEL, 44 * PX, "left", "center", bold=False)
     ax.set_xlim(0, 159000); ax.set_ylim(-0.6, 3.95); ax.set_xticks(range(0, 150001, 25000)); ax.set_xticklabels([f"{v:,}" for v in range(0, 150001, 25000)])
 
-compose(plot, "The 2025 classification thresholds in dollars", "GNI per capita, US dollars (Atlas method), linear scale",
+compose(plot, "The 2025 thresholds in dollars", "GNI per capita, US dollars (Atlas method), linear scale",
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: The lines are at $1,175, $4,635 and $14,375. For each group the figure names the lowest, the most populous and the highest member with "
         "reported data; China is both the most populous and the highest in its group. Bermuda's value is for 2024.\n"
