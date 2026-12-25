@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2233, 150, 200
+W, H, M, DPI = 2160, 2126, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -288,7 +288,7 @@ welfare,density_L,density_LM,density_UM,density_H
 """
 import matplotlib.patheffects as pe
 ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([float(r["welfare"]) for r in ROWS]); LINES = [3.7998, 9.2132, 26.861]
-GROUPS = [("L", "LOW", RED), ("LM", "LOWER\nMIDDLE", ORANGE), ("UM", "UPPER\nMIDDLE", GREEN), ("H", "HIGH", NAVY)]
+GROUPS = [("L", "Low\nincome", RED), ("LM", "Lower-\nmiddle", ORANGE), ("UM", "Upper-\nmiddle", GREEN), ("H", "High\nincome", NAVY)]
 
 def curves(ax, D, lo_x, hi_x):
     """The four group curves; the highest one at each level of welfare is drawn heavier."""
@@ -303,12 +303,10 @@ def tags(ax, foot, ys, top):
         ax.plot([z, z], [foot, top], color=INK, lw=2.6, dashes=(1, 1.6), zorder=4)
         T(ax, z, y, f"${z:.2f}", INK, zorder=5, bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=INK, lw=1.6))
 
-def strip(ax, lo_x, hi_x, y0, y1):
+def names(ax, lo_x, hi_x, y):
+    """The group names in their own colours, each over the stretch where that group is the most typical."""
     edges = [lo_x] + LINES + [hi_x]
-    for k, (g, n, c) in enumerate(GROUPS):
-        ax.fill_between([edges[k], edges[k + 1]], y0, y1, color=c, lw=0, zorder=2)
-        T(ax, np.sqrt(edges[k] * edges[k + 1]), (y0 + y1) / 2, n, "white", 41 * PX, linespacing=0.92, zorder=4)
-    for z in LINES: ax.plot([z, z], [y0, y1], color="white", lw=4, zorder=3.5)
+    for k, (g, n, c) in enumerate(GROUPS): T(ax, np.sqrt(edges[k] * edges[k + 1]), y, n, "#B8860B" if c == ORANGE else c, 46 * PX, va="center", linespacing=0.95, zorder=4)
 
 def log_axis(ax):
     ax.set_xscale("log"); ax.set_xlim(0.3, 600); t = [0.5, 1, 2, 5, 10, 20, 50, 100, 300]; ax.set_xticks(t); ax.set_xticklabels([f"{v:g}" for v in t]); ax.minorticks_off()
@@ -316,9 +314,8 @@ AXT = dict(fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=INK, lab
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax); D = {g: np.array([float(r["density_" + g]) for r in ROWS]) for g, _, _ in GROUPS}
-    curves(ax, D, 0.3, 600); strip(ax, 0.3, 600, 0.86, 0.96); tags(ax, 0, (0.79,) * 3, 0.86)
-    T(ax, 0.3, 0.97, "Most typical living standard at each level of welfare", LABEL, 50 * PX, "left", "bottom", bold=False)
-    log_axis(ax); ax.set_ylim(0, 0.98); ax.set_xlabel("Dollars per person per day, 2021 PPP, log scale", **AXT)
+    curves(ax, D, 0.3, 600); names(ax, 0.3, 600, 0.89); tags(ax, 0, (0.775,) * 3, 0.84)
+    log_axis(ax); ax.set_ylim(0, 0.94); ax.set_xlabel("Dollars per person per day, 2021 PPP, log scale", **AXT)
 
 compose(plot, "Where the typicality lines come from", "Distribution of daily welfare of the people living in each income group, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
