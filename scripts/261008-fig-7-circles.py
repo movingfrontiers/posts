@@ -120,17 +120,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "261008-fig-7-circles"
 from matplotlib.patches import Circle
 #         radius, fill, text colour, circle, height of the text, form of trust, start of its line (x, y)
-RINGS = [(1.00, "#DCE3F1", NAVY, "The economy\na central bank steers", 0.82, "Credibility", 0.70, 0.45), (0.67, SKY, "white", "The financial system\na central bank guards", 0.49, "Confidence", 0.50, 0.08), (0.335, NAVY, "white", "The institution\na central\nbank is", 0.05, "Legitimacy", 0.06, -0.24)]
+RINGS = [(1.00, "#DCE3F1", NAVY, "The economy\na central bank steers", 0.82, "Credibility", 0.70, 0.45), (0.67, SKY, "white", "The financial system\na central bank guards", 0.456, "Confidence", 0.50, 0.08), (0.335, NAVY, "white", "The institution\na central\nbank is", 0.05, "Legitimacy", 0.06, -0.24)]
 
 def plot(fig):
     ax = fig.add_axes([0, 0, 1, 1]); w, h = fig.get_size_inches(); ax.axis("off"); ax.set_ylim(-1.01, 1.01); ax.set_xlim(-1.01, -1.01 + 2.02 * w / h)
     for z, (r, c, tc, s, y, *_) in enumerate(RINGS):
         ax.add_patch(Circle((0, 0), r, facecolor=c, edgecolor="white", lw=4, zorder=z)); ax.text(0, y, s, color=tc, ha="center", va="center", fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, linespacing=1.12, zorder=5)
     for r, c, tc, s, _, trust, x, y in RINGS:
-        edge = (r * r - y * y) ** 0.5; ax.plot([edge, 1.10], [y, y], color=INK, lw=2.4, zorder=4); ax.plot([x, edge], [y, y], color=tc, lw=2.4, zorder=4); ax.plot(x, y, "o", ms=13, color=tc, zorder=6)
-        ax.text(1.15, y, trust, ha="left", va="center_baseline", fontfamily=ARIAL, fontweight="bold", fontsize=66 * PX, color=NAVY)
+        edge = (r * r - y * y) ** 0.5; ax.plot([edge, 1.10], [y, y], color=INK, lw=2.4, zorder=4); ax.plot([x, edge], [y, y], color="white", lw=2.4, zorder=4); ax.plot(x, y, "o", ms=13, color="white", zorder=6)
+        ax.text(1.15, y, trust, ha="left", va="center_baseline", fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=NAVY)
 
-compose(plot, "Three circles where AI meets the central bank", "Each circle is a place where trust can be earned or lost",
+compose(plot, "Where AI meets the central bank", "Each circle is a place where trust can be earned or lost",
         "Source: Author's illustration.\n"
         "Read more: movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
         os.path.join(HERE, NAME + ".png"))
