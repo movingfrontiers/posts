@@ -181,7 +181,7 @@ compose(plot, "Pooled regression results, four specifications", "Dependent varia
         "Note: Pooled OLS with year fixed effects; standard errors, clustered by country, in parentheses. FDI is winsorised at the 1st and 99th "
         "percentiles. The Sri Lanka coefficient is the shortfall against the cross-country benchmark, in percentage points of GDP. *** p < 0.01, ** p < "
         "0.05, * p < 0.10.\n"
-        "Read more: movingfrontiers.substack.com/sri-lankas-opportunity",
+        "movingfrontiers.substack.com/sri-lankas-opportunity",
         os.path.join(HERE, NAME + ".png"))
 head = ["variable"] + [f"{k}_{s}" for k in ("coef", "se", "stars") for s in (1, 2, 3, 4)]
 rows = [[c[0].split("\n")[0]] + [v[k] if v else "" for k in range(3) for v in c[1:]] for c in COEF]

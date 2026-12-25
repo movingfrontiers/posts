@@ -159,7 +159,7 @@ def plot(fig):
 
 compose(plot, "People are feeling highly job insecure", "Concern over losing or not finding work, percent of respondents",
         "Source: World Values Survey, Wave 7 (2017 to 2022).\n"
-        "Read more: movingfrontiers.substack.com/reframing-development",
+        "movingfrontiers.substack.com/reframing-development",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["economy", "very_much", "a_great_deal", "not_much", "not_at_all"],
           [("Rep. of Korea" if r[0] == "Korea" else r[0],) + r[1:] for r in DATA])

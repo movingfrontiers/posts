@@ -231,6 +231,6 @@ compose(plot, "How country income groups fill up",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
         "Note: Labels give the starting population and its growth; for groups that move, growth before and after reclassification. China's "
         "population shrinks after it arrives in high income. Syria moved from middle to low income.\n"
-        "Read more: movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "movingfrontiers.substack.com/retire-the-middle-income-trap",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

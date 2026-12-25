@@ -150,6 +150,6 @@ def plot(fig):
 compose(plot, "By 15, a disadvantaged start costs about four years of learning in science", "Gap in science scores, points, with the equivalent in years, PISA 2025",
         "Source: OECD (2026), PISA 2025 Results (Volume I).\n"
         "Note: One year is about 20 points, the average gain around age 15. Deprivation gaps are averages of the participating systems, the others OECD averages. Immigrant gaps are before adjusting for socio-economic status and language. 37 percent of disadvantaged students in the OECD are low performers in science, against 12 percent of advantaged students.\n"
-        "Read more: movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

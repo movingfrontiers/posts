@@ -125,7 +125,7 @@ def plot(fig):
 
 compose(plot, "Growth now takes twice the investment",
         "Investment needed per point of GDP growth (incremental capital-output ratio)",
-        "Source: World Bank, World Development Indicators.\nNote: Average gross capital formation in percent of GDP divided by average real GDP growth. The last period ends in 2024, the latest year with investment data.\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators.\nNote: Average gross capital formation in percent of GDP divided by average real GDP growth. The last period ends in 2024, the latest year with investment data.\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["period", "investment (% of GDP)", "real GDP growth (%)", "ICOR"],
           [r + [round(v, 2)] for r, v in zip(R, V)])

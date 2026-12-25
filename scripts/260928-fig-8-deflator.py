@@ -180,6 +180,6 @@ def plot(fig):                                      # the first deflator is 0.74
 compose(plot, "For the first time in three years, nominal GDP growth exceeded real growth", "China's nominal GDP growth and its two parts, percent, year on year",
         "Source: National Bureau of Statistics of China, quarterly national accounts.\n"
         "Note: The deflator is implied: nominal growth over the same quarter a year earlier, deflated by the constant-price index.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

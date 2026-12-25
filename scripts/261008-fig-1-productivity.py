@@ -174,6 +174,6 @@ def plot(fig):
 compose(plot, "Everyone agrees on the direction of AI's productivity effect, nobody on the size", "Annual productivity gains from AI over ten years, percentage points",
         "Source: Filippucci and Schief (2024); OECD (2025); BIS (2026); Lagarde (2026); Panetta (2026).\n"
         "Note: The BIS and Acemoglu figures are for total factor productivity, the others for labour productivity. Banca d'Italia reports a gain of over 1 point, shown here as 1.0 to 1.2.\n"
-        "Read more: movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

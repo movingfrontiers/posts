@@ -602,6 +602,6 @@ compose(plot, "Ongoing runs from UMIC to HIC",
         "Note: UMIC and HIC are upper-middle- and high-income countries. Economies of at least 10 million people, ordered by distance to the median "
         "completed run (Romania). Completed runs range from Russia to Argentina. Türkiye was kept in the bracket at 100 percent because of high "
         "inflation. Not shown: Indonesia and Ukraine, recent entrants, and Cuba, whose latest income data are more than five years old.\n"
-        "Read more: movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "movingfrontiers.substack.com/retire-the-middle-income-trap",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

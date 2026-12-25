@@ -136,7 +136,7 @@ def plot(fig):
 
 compose(plot, "China's export share tops Japan's peak",
         "Share of world merchandise exports, percent",
-        "Source: World Bank, World Development Indicators (World Trade Organization).\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators (World Trade Organization).\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for iso, name, col in SER:

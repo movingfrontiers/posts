@@ -136,7 +136,7 @@ def plot(fig):
 compose(plot, "Less export-intensive than in 2000",
         "Malaysia's exports of goods and services, percent of GDP",
         "Source: World Bank, World Development Indicators.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "exports of goods and services (% of GDP)"],
           [[y, v] for y, v in zip(YEARS, EXP)])

@@ -218,6 +218,6 @@ def plot(fig):
 compose(plot, "The 46 economies whose living standards are imputed", "Economies with no household survey in the World Bank data, by region, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: UN regions; the largest population comes first within each income group. The 46 economies hold about 205 million people: 94 million in low-income economies, 18 million in Cambodia, 19 million in upper-middle- and 74 million in high-income economies.\n"
-        "Read more: movingfrontiers.substack.com/north-korea",
+        "movingfrontiers.substack.com/north-korea",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -604,6 +604,6 @@ compose(plot, "Growth in middle-income economies, decade by decade",
         "Source: World Bank WDI and OGHIST, July 2026 release.\n"
         "Note: Growth of GNI per capita, Atlas method. The same 82 economies, classified as middle income in 2025, enter every decade; they hold 91 "
         "percent of the 2025 middle-income population. Weights are populations in 1990, 2005, 2015 and 2025.\n"
-        "Read more: movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "movingfrontiers.substack.com/retire-the-middle-income-trap",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

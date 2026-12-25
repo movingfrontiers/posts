@@ -504,6 +504,6 @@ def plot(fig):
 compose(plot, "What moved the index most where progress was the greatest", "Change in component score, points, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
         "Note: Each component adds a twelfth of its change to the index. A group shows the three components that changed most and the largest change in the opposite direction. The change in the index is in brackets. No component fell in Fiji, Saudi Arabia, Moldova and Armenia.\n"
-        "Read more: movingfrontiers.substack.com/social-progress-index",
+        "movingfrontiers.substack.com/social-progress-index",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

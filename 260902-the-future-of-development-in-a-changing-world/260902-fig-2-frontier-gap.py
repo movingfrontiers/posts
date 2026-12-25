@@ -379,6 +379,6 @@ compose(plot, "90% of the global population live in regions below 40% of frontie
         "Source: Bolt and van Zanden, Maddison Project Database 2023.\n"
         "Note: The Western offshoots are the United States, Canada, Australia and New Zealand. The 90 percent refers to 2022: Western Europe and the "
         "offshoots together hold about a tenth of the world's people.\n"
-        "Read more: movingfrontiers.substack.com/reframing-development",
+        "movingfrontiers.substack.com/reframing-development",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

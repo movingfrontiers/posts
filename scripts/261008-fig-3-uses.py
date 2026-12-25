@@ -150,6 +150,6 @@ def plot(fig):
 compose(plot, "Central banks already use AI, mostly to forecast and less to supervise", "Percent of responding SEACEN institutions using AI for each purpose",
         "Source: SEACEN Centre, Artificial Intelligence in Central Banking Survey (2025).\n"
         "Note: Nineteen institutions responded, of which 17 report using AI tools.\n"
-        "Read more: movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -152,6 +152,6 @@ compose(plot, "The FDI gap shrank by half after the war", "Conditional FDI short
         "Source: World Bank WDI and Worldwide Governance Indicators; CEPII GeoDist; UCDP/PRIO Armed Conflict Dataset v26.1.\n"
         "Note: Coefficient on a Sri Lanka indicator in the pooled regression, with its 95 percent confidence interval. All three are significant at the "
         "1 percent level. Conflict controls leave the post-war estimate unchanged.\n"
-        "Read more: movingfrontiers.substack.com/sri-lankas-opportunity",
+        "movingfrontiers.substack.com/sri-lankas-opportunity",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

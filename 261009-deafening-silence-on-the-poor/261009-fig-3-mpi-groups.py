@@ -152,6 +152,6 @@ def plot(fig):
 compose(plot, "Acute multidimensional poverty: 1.2 billion people, half of them children, and rising for the first time", "Millions of people in acute multidimensional poverty, 108 countries, 2026",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: Acute poverty is a deprivation score of a third or more across ten indicators of health, education and living standards, severe poverty of a half or more. The categories overlap. UNDP reports the first rise since the index began in 2010.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

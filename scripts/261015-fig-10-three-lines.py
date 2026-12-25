@@ -177,6 +177,6 @@ def plot(fig):
 compose(plot, "Three different poverty lines: the MPI, national lines and $3.00 a day", "Percent of the population that is poor on each measure",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026; World Bank.\n"
         "Note: The 14 countries with the most multidimensionally poor people and all three measures, which come from different surveys and years. India is not shown because no national estimate is reported.\n"
-        "Read more: movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "movingfrontiers.substack.com/global-poverty-is-rising-again",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

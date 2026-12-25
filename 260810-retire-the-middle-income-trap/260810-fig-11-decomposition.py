@@ -186,6 +186,6 @@ compose(plot, "How population growth and reclassification affect income group si
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
         "Note: Percentages are shares of the group. The high-income group loses people after China joins in 2026, so that part is negative. Syria, "
         "reclassified downward, counts as already in the low-income group.\n"
-        "Read more: movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "movingfrontiers.substack.com/retire-the-middle-income-trap",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

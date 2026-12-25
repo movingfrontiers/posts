@@ -132,6 +132,6 @@ def plot(fig):
 
 compose(plot, "Where AI meets the central bank", "Each circle is a place where trust can be earned or lost",
         "Source: Author's illustration.\n"
-        "Read more: movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["circle", "trust"], [[r[3].replace("\n", " "), r[5]] for r in RINGS])

@@ -131,7 +131,7 @@ def plot(fig):
 
 compose(plot, "China keeps adding Koreas",
         "Increase in China's GDP over five years, in multiples of Korea's GDP",
-        "Source: IMF, World Economic Outlook, October 2026.\nNote: Current US dollars. Each increase is divided by Korea's GDP in the final year of the period.\nRead more: movingfrontiers.substack.com/ten-questions-china-economy",
+        "Source: IMF, World Economic Outlook, October 2026.\nNote: Current US dollars. Each increase is divided by Korea's GDP in the final year of the period.\nmovingfrontiers.substack.com/ten-questions-china-economy",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["period", "China GDP increase (US$ bn)", "Korea GDP in final year (US$ bn)", "Koreas added", "status"],

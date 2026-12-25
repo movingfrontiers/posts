@@ -526,6 +526,6 @@ def plot(fig):
 compose(plot, "Progress is made, and lost, at every income level", "Social Progress Index and GDP per capita, 2011 (open) to 2025 (solid)",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
         "Note: 171 ranked countries. The dotted line is a log-linear fit for 2025. Venezuela and South Sudan, among the ten weakest changes, have no GDP data.\n"
-        "Read more: movingfrontiers.substack.com/social-progress-index",
+        "movingfrontiers.substack.com/social-progress-index",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

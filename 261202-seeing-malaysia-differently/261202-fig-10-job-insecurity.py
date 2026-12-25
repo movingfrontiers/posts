@@ -156,7 +156,7 @@ def plot(fig):
 compose(plot, "Job worries run deep in Malaysia",
         "Concern over losing or not finding work, percent of respondents",
         "Source: World Values Survey, Wave 7 (2017 to 2022).\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["economy", "very much", "a great deal", "not much", "not at all", "very much or a great deal"],

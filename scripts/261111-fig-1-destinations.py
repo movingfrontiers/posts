@@ -138,7 +138,7 @@ compose(plot, "The US is now China's third market",
         "Note: Calendar years, then the 12 months to October 2026. The final point adds the reported "
         "January to October 2026 growth (ASEAN 30.5 percent, EU 17.2 percent, US 12.1 percent) "
         "to the 2025 total. EU is the 27 members.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
         expl="Sales to ASEAN have more than doubled since 2020. Sales to the US are back where they were.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["period"] + list(D),

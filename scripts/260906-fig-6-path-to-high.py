@@ -237,6 +237,6 @@ compose(plot, "Sri Lanka’s path to high income", "GNI per capita extrapolated 
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: Atlas method. Not a forecast. From 2026 each panel compounds the 2025 value at Sri Lanka's median growth rate of the decade named; thresholds rise 1.244 "
         "percent a year. Sri Lanka was upper-middle income in 2018, fell back in 2019 and regained the group in 2025.\n"
-        "Read more: movingfrontiers.substack.com/sri-lankas-opportunity",
+        "movingfrontiers.substack.com/sri-lankas-opportunity",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

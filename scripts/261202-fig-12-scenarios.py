@@ -172,7 +172,7 @@ compose(plot, "Malaysia's journey to high income",
         "Source: World Bank OGHIST, WDI and author's calculations.\n"
         "Note: This is a mechanical extrapolation of past growth patterns. The threshold beyond 2025 rises at 1.244 "
         "percent a year, the median annual increase of the income thresholds over the past decade.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "GNI per capita (Atlas US$)", "path at five-year median growth", "path at ten-year median growth",

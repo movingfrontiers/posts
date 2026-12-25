@@ -183,7 +183,7 @@ def plot(fig):
 
 compose(plot, "Capital per worker nears half the US",
         "Capital stock per worker, thousands of 2021 US dollars, PPP",
-        "Source: Penn World Table 11.0, via FRED.\nNote: At market exchange rates China's capital per worker relative to the United States would be lower.\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: Penn World Table 11.0, via FRED.\nNote: At market exchange rates China's capital per worker relative to the United States would be lower.\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "China (thousand 2021 US$ per worker)", "United States (thousand 2021 US$ per worker)", "China relative to US (%)"],

@@ -507,6 +507,6 @@ compose(plot, "Ongoing runs from LMIC to UMIC",
         "Note: LMIC and UMIC are lower-middle- and upper-middle-income countries. Economies of at least 10 million people, ordered by distance to the "
         "median completed run (Viet Nam). Completed runs range from Azerbaijan to Indonesia. Not shown: Guinea, which entered three or fewer years "
         "ago, and South Sudan and Yemen, whose latest income data are more than five years old.\n"
-        "Read more: movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "movingfrontiers.substack.com/retire-the-middle-income-trap",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

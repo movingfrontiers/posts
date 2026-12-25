@@ -177,6 +177,6 @@ def plot(fig):
 compose(plot, "The global GDP share at PPP and market prices", "Percent of world GDP, 2025",
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: PPP is purchasing power parity. The figure shows the ten largest economies at PPP.\n"
-        "Read more: movingfrontiers.substack.com/when-did-china-become-the-worlds",
+        "movingfrontiers.substack.com/when-did-china-become-the-worlds",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

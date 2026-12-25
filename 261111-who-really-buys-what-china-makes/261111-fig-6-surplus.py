@@ -132,7 +132,7 @@ compose(plot, "China's surplus is widening on every side",
         "Source: General Administration of Customs of China, preliminary release of 10 November 2026.\n"
         "Note: The 2025 bars are derived from 2026 levels and reported growth rates. Surpluses are "
         "China's exports fob less its imports cif, so partners record larger gaps.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
         expl="Light bars 2025, dark bars 2026. The EU is now China's largest bilateral surplus, ahead of ASEAN and the US.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["partner", "surplus Jan-Oct 2025", "surplus Jan-Oct 2026", "change"],

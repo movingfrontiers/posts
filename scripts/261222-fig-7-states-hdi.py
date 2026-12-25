@@ -133,6 +133,6 @@ def plot(fig):
 
 compose(plot, "Kerala and Bihar are 0.19 apart on the HDI",
         "Subnational Human Development Index, 20 most populous Indian states and territories, 2023",
-        "Source: Global Data Lab, Subnational HDI database (version 10.2).\nNote: Values are for 2023 and consistent with the Human Development Report 2025, when India stood at 0.685. State values for 2025 are not yet available.\nRead more: movingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: Global Data Lab, Subnational HDI database (version 10.2).\nNote: Values are for 2023 and consistent with the Human Development Report 2025, when India stood at 0.685. State values for 2025 are not yet available.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["state or territory", "subnational HDI 2023"], [list(r) for r in DATA])

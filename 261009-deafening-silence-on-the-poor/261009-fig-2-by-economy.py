@@ -339,6 +339,6 @@ def plot(fig):
 compose(plot, "In 12 economies most people live on less than $3.00 a day; in 56, at least one in ten does", "Percent of the population living on less than $3.00 a day, latest survey",
         "Source: World Bank, Poverty and Inequality Platform, March 2026 release.\n"
         "Note: 171 economies with 7.7 billion people. Surveys run from 1992 to 2025 (median 2021), so the area of the bars, about 730 million people, is below the current World Bank count.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

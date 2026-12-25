@@ -137,7 +137,7 @@ compose(plot, "The diversification gap has closed",
         "Growth in China's goods exports, percent, year on year",
         "Source: General Administration of Customs of China, preliminary release of 10 November 2026.\n"
         "Note: Rest of world is total exports less exports to the US.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
         expl="In 2025 exports to the US fell while the rest grew, a gap of 30 points. By October 2026 it was 2 points.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["period", "US", "Rest of world", "gap (points)"],

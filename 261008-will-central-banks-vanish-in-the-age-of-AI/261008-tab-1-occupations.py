@@ -156,6 +156,6 @@ def plot(fig):
 compose(plot, "Every wave of technology has created occupations nobody could name in advance", "New titles in the US Census index of occupations, by volume, 1940 to 2018",
         "Source: Autor, Chin, Salomons and Seegmiller (2024), Quarterly Journal of Economics.\n"
         "Note: Titles in a volume are those recognised by Census coders between the start of the prior decade and the year before its release. Sixty percent of the occupations in the 2018 index did not exist in 1940.\n"
-        "Read more: movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["volume_year", "example_1", "example_2"], DATA)

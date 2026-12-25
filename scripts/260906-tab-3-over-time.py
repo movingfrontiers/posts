@@ -160,6 +160,6 @@ compose(plot, "Evolution of results over time", "The Sri Lanka gap across sub-pe
         "Source: World Bank WDI and Worldwide Governance Indicators; CEPII GeoDist; UCDP/PRIO Armed Conflict Dataset v26.1.\n"
         "Note: Each row is a separate regression with the baseline specification; standard errors are clustered by country. The default was in April "
         "2022 and the IMF programme was approved in March 2023. *** p < 0.01.\n"
-        "Read more: movingfrontiers.substack.com/sri-lankas-opportunity",
+        "movingfrontiers.substack.com/sri-lankas-opportunity",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["sample", "sri_lanka_coef", "stars", "clustered_se", "p_value", "n", "r2"], DATA)

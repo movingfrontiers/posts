@@ -363,6 +363,6 @@ compose(plot, "Between countries, half of humanity lives on nine percent of worl
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024.\n"
         "Note: Everyone counts at their country's average income, so inequality within countries is not shown. Values for 2026 extend each "
         "economy's median growth over the decade to 2025.\n"
-        "Read more: movingfrontiers.substack.com/the-world-turns-rich-this-year",
+        "movingfrontiers.substack.com/the-world-turns-rich-this-year",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -178,6 +178,6 @@ def plot(fig):
 compose(plot, "Since 2000 China has grown by ten of today's Koreas, and the line is still rising", "China's increase in GDP since 2000, in multiples of Korea's GDP that year",
         "Source: World Bank, World Development Indicators; IMF, World Economic Outlook, April 2026.\n"
         "Note: Current US dollars. Each point divides China's increase since 2000 by the size of Korea's economy in that same year. China's level in 2000 is in 2000 dollars.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

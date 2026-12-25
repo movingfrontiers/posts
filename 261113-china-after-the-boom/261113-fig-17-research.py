@@ -134,7 +134,7 @@ def plot(fig):
 
 compose(plot, "R&D spending more than quadrupled",
         "Research and development expenditure, percent of GDP",
-        "Source: World Bank, World Development Indicators (UNESCO Institute for Statistics).\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators (UNESCO Institute for Statistics).\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for iso, name, _ in SER:

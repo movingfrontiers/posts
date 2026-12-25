@@ -129,7 +129,7 @@ def plot(fig):
 
 compose(plot, "Services employ almost half of workers",
         "Share of total employment by sector, percent",
-        "Source: World Bank, World Development Indicators (ILO modelled estimates).\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators (ILO modelled estimates).\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "agriculture (%)", "industry (%)", "services (%)"],
           [[y, AG.get(y), IN.get(y), SV.get(y)] for y in sorted(AG)])

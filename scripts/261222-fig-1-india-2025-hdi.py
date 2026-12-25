@@ -157,7 +157,7 @@ def plot(fig):
 
 compose(plot, "India’s 2025 Human Development Index",
         "",
-        "Source: UNDP, Human Development Report 2026.\nNote: GNI per capita is in 2021 PPP dollars.\nRead more: movingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nNote: GNI per capita is in 2021 PPP dollars.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["item", "India 2025", "floor", "cap", "index"],
           [["Life expectancy at birth (years)", LE, 20, 85, round(I_LE, 4)],

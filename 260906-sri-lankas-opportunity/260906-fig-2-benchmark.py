@@ -170,6 +170,6 @@ compose(plot, "Sri Lanka has attracted less FDI than its fundamentals would pred
         "Source: World Bank WDI and Worldwide Governance Indicators; CEPII GeoDist; UCDP/PRIO Armed Conflict Dataset v26.1.\n"
         "Note: The benchmark is the inflow predicted by a pooled regression on 130 economies, estimated without Sri Lanka, from size, income, growth, "
         "trade openness, inflation, market access and governance. 1997, 1999, 2001 and 2010 to 2014 lack data.\n"
-        "Read more: movingfrontiers.substack.com/sri-lankas-opportunity",
+        "movingfrontiers.substack.com/sri-lankas-opportunity",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

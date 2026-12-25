@@ -1,262 +1,136 @@
-"""261023-fig-2-distributions.py
-
-Self-contained: the Moving Frontiers house style, the data and the chart in one file. Run it with
-matplotlib, numpy, pandas and Pillow available:
-
-    python 261023-fig-2-distributions.py
-
-It writes 261023-fig-2-distributions.png and 261023-fig-2-distributions.csv into the working directory.
-
-The world population in 2025 by daily income or consumption per person, stacked by Maddison region,
-with the 40 percent line of the frontier mean (the population-weighted mean income of the US, Canada,
-Australia and New Zealand) and the share of people below and above it.
-
-DATA
-Derived from the World Bank 1000 Binned Global Distribution (Poverty and Inequality Platform, March
-2026 vintage, 2021 PPP), lined up to 2025: 218 economies, 1,000 sorted welfare bins each. Embedded
-below are the results of that calculation, not the 218,000 bins themselves:
-  * density curves: for each region, a Gaussian kernel (bandwidth 0.08 in log welfare) over every
-    bin of every economy in the region, weighted by population, on a log grid from $0.40 to $800 a
-    day in steps of 0.01; the value is millions of people per 5 percent step in income, so each
-    curve integrates to the region's population;
-  * FRONTIER_MEAN: population-weighted mean of the bins of USA, CAN, AUS and NZL, $ a day;
-  * SHARE_BELOW: share of the world's population below 40% of that mean, read from each economy's
-    sorted bins with linear interpolation between bin means.
-Regions follow the Maddison Project Database 2023; 46 small economies outside it are assigned by
-geography and 17 Pacific island economies, with no Maddison region, form their own band.
-"""
-import io, os
+# Figure 2: The world by daily income or consumption, stacked by Maddison region, 2025
+#
+# World Bank, 1000 Binned Global Distribution (Poverty and Inequality Platform, March 2026 vintage), 2021 PPP dollars, lined up to 2025.
+# FRONTIER is the population-weighted mean of the United States, Canada, Australia and New Zealand; BELOW is the share of the world's
+# population under 40 percent of it, read from each economy's own bins.
+# ---- house style (inlined) -------------------------------------------------
+import csv, os, sys
 import numpy as np
-import pandas as pd
-
-from matplotlib.patches import Patch
-
-# ======================================================================
-# HOUSE STYLE (inlined)
-# ======================================================================
-# ==== Moving Frontiers house style (house_style.py) ====
-"""Moving Frontiers house style.
-
-Set in October 2026 with the "Drivers of social progress" chart. Plot in matplotlib with the
-helpers below, then compose() lays out title, unit line, explainer, plot, caption and wordmark on a fixed
-canvas in PIL, fitting the plot height so everything fills the frame, and verify() asserts margins and
-gaps from the rendered pixels.
-
-Design rules
-- Two typefaces: Arial (Liberation Sans) for title, unit line, explainer, axis ticks, axis title and caption;
-  Calibri (Carlito) for category labels, data values and legends.
-- Navy for the main series, red for the contrast series; light navy-grey bands to group or highlight rows.
-- No gridlines. Dotted reference line at zero. Bottom axis only, outward ticks. No left spine.
-- Wordmark "Moving Frontiers" in bold navy, right-aligned, ink bottom level with the caption's last line
-  The caption wraps in the column to its left.
-- Every gap is measured ink to ink; 150 px of white margin on all sides.
-Canvas defaults to LinkedIn 4:5 portrait (2160 x 2700); pass W, H to compose() for other formats.
-"""
-import os, numpy as np
-import matplotlib; matplotlib.use('Agg')
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
-from matplotlib.patches import Rectangle
-from matplotlib.transforms import blended_transform_factory
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-# ---------------- canvas and spacing (px) ----------------
-W, H = 2160, 2700                 # LinkedIn 4:5 portrait
-M = 150                           # white margin on every side
-DPI = 200; PX = 72/DPI            # points per pixel, for matplotlib font sizes
-GAP_TITLE_UNIT = 34               # title ink to unit-line ink
-GAP_UNIT_EXPL = 22                # unit line to explainer
-GAP_HEAD_PLOT = 70                # last header line to highest plot ink
-GAP_PLOT_CAP = 70                 # lowest plot ink to caption ink (absorbs the few px of fitting residual)
-GAP_CAP_MARK = 90                 # horizontal clearance between caption column and wordmark
-
-# ---------------- colours ----------------
-NAVY, RED = '#0B2265', '#D0412F'          # main and contrast series
-SKY, GOLD = '#5B8FCC', '#C9962B'          # third and fourth series, when needed
-INK, GREY_TXT, LABEL = '#111111', '#555555', '#333333'
-BAND = '#E6EAF2'                          # light navy-grey row band
-TITLE_RGB, UNIT_RGB, EXPL_RGB, CAP_RGB = (17,17,17), (34,34,34), (95,95,95), (95,95,95)
-def palette(n):
-    assert 1 <= n <= 4, n
-    return [NAVY, RED, SKY, GOLD][:n]
-
-# ---------------- type sizes (px) ----------------
-T_TITLE, T_UNIT, T_EXPL, T_CAP, T_MARK = 92, 54, 42, 37, 66      # PIL layer
-T_HDR, T_LAB, T_VAL, T_TICK, T_XLAB, T_LEG = 54, 46, 47, 42, 46, 46   # matplotlib layer
-LS_TITLE, LS_UNIT, LS_EXPL, LS_CAP = 1.18, 1.3, 1.42, 1.42           # line spacing, multiples of size
-MARK = 'Moving Frontiers'
-
-# ---------------- fonts ----------------
-# Arial and Calibri, or their metric-compatible open twins (Liberation Sans, Carlito), searched
-# in the usual Linux, macOS and Windows font folders. If neither is installed the chart still
-# renders in DejaVu Sans, which ships with matplotlib, though line breaks may then differ.
-FONT_DIRS = ['/usr/share/fonts/truetype/liberation/', '/usr/share/fonts/truetype/crosextra/',
-             '/Library/Fonts/', '/System/Library/Fonts/Supplemental/', os.path.expanduser('~/Library/Fonts/'),
-             'C:/Windows/Fonts/']
-def _find(names, bold=False):
-    for d in FONT_DIRS:
-        for n in names:
-            if os.path.exists(os.path.join(d, n)): return os.path.join(d, n)
-    hits = {os.path.basename(f): f for f in fm.findSystemFonts()}
+W, H, M, DPI = 2160, 2420, 150, 200
+PX = 72 / DPI
+GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
+NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
+T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
+def _font(*names):
+    # first font file found on this machine; matplotlib's own DejaVu Sans is the last resort, so the script always runs
+    have = {os.path.basename(p).lower(): p for p in fm.findSystemFonts()}
     for n in names:
-        if n in hits: return hits[n]
-    return os.path.join(matplotlib.get_data_path(), 'fonts', 'ttf', 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')
-F_ARIAL   = _find(['LiberationSans-Regular.ttf', 'Arial.ttf', 'arial.ttf'])
-F_ARIAL_B = _find(['LiberationSans-Bold.ttf', 'Arial Bold.ttf', 'arialbd.ttf'], bold=True)
-F_CAL     = _find(['Carlito-Regular.ttf', 'Calibri.ttf', 'calibri.ttf'])
-F_CAL_B   = _find(['Carlito-Bold.ttf', 'Calibri Bold.ttf', 'calibrib.ttf'], bold=True)
-for _f in (F_ARIAL, F_ARIAL_B, F_CAL, F_CAL_B): fm.fontManager.addfont(_f)
-P_ARIAL, P_ARIAL_B = fm.FontProperties(fname=F_ARIAL), fm.FontProperties(fname=F_ARIAL_B)
-P_CAL, P_CAL_B = fm.FontProperties(fname=F_CAL), fm.FontProperties(fname=F_CAL_B)
-def cal(px, bold=False):   return dict(fontproperties=P_CAL_B if bold else P_CAL, fontsize=px*PX)
-def arial(px, bold=False): return dict(fontproperties=P_ARIAL_B if bold else P_ARIAL, fontsize=px*PX)
+        if n.lower() in have:
+            return have[n.lower()]
+    return os.path.join(matplotlib.get_data_path(), "fonts", "ttf", names[-1])
+F_REG = _font("LiberationSans-Regular.ttf", "Arial.ttf", "DejaVuSans.ttf")
+F_BOLD = _font("LiberationSans-Bold.ttf", "Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf")
+F_CAL = _font("Carlito-Regular.ttf", "Calibri.ttf", "DejaVuSans.ttf")
+F_CALB = _font("Carlito-Bold.ttf", "Calibri Bold.ttf", "calibrib.ttf", "DejaVuSans-Bold.ttf")
+for f in (F_REG, F_BOLD, F_CAL, F_CALB):
+    fm.fontManager.addfont(f)
+ARIAL, CALIBRI = (fm.FontProperties(fname=f).get_name() for f in (F_REG, F_CAL))
+S_TICK, S_LABEL, S_VALUE, S_HEAD = 42 * PX, 46 * PX, 47 * PX, 54 * PX
+plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False,
+                     "text.parse_math": False})
 
-# ---------------- matplotlib helpers ----------------
-def new_fig(w_px, h_px):
-    return plt.figure(figsize=(w_px/DPI, h_px/DPI), dpi=DPI)
-
-def style_axes(ax, axis='x', xlabel=None):
-    """Axis treatment: bottom spine only, outward ticks, Arial tick labels, bold Arial axis title.
-    axis='x' for horizontal bars (value axis at the bottom); axis='y' keeps a left value axis instead."""
-    for sp in ('top', 'right', 'left') if axis == 'x' else ('top', 'right'):
-        ax.spines[sp].set_visible(False)
-    for sp in ('bottom',) if axis == 'x' else ('bottom', 'left'):
-        ax.spines[sp].set_color(INK); ax.spines[sp].set_linewidth(1.6)
+def style_axes(ax, yticks=False):
     ax.grid(False)
-    ax.tick_params(axis='both', direction='out', length=12, width=1.6, color=INK, pad=10)
-    if axis == 'x': ax.set_yticks([])
-    for t in ax.get_xticklabels() + ax.get_yticklabels():
-        t.set_fontproperties(P_ARIAL); t.set_fontsize(T_TICK*PX); t.set_color('#222')
-    if xlabel: ax.set_xlabel(xlabel, color=INK, labelpad=16, **arial(T_XLAB, bold=True))
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(INK); ax.spines["bottom"].set_linewidth(1.6)
+    ax.tick_params(axis="x", direction="out", length=12, width=1.6, pad=10, colors=INK, labelsize=S_TICK)
+    ax.tick_params(axis="y", length=0, pad=10, colors=LABEL, labelsize=S_TICK)
+    if not yticks:
+        ax.set_yticks([])
 
-def set_ticks(ax, ticks, axis='x', fmt='{:g}'):
-    """Set ticks with hyphen-minus labels and re-apply tick fonts."""
-    (ax.set_xticks if axis == 'x' else ax.set_yticks)(ticks)
-    (ax.set_xticklabels if axis == 'x' else ax.set_yticklabels)([fmt.format(v) for v in ticks])
-    for t in (ax.get_xticklabels() if axis == 'x' else ax.get_yticklabels()):
-        t.set_fontproperties(P_ARIAL); t.set_fontsize(T_TICK*PX); t.set_color('#222')
+def zero_line(ax, x0=None, x1=None):
+    lo, hi = ax.get_xlim()
+    ax.plot([lo if x0 is None else x0, hi if x1 is None else x1], [0, 0], color=INK, lw=2.6,
+            dashes=(1, 1.6), zorder=1)
+    ax.set_xlim(lo, hi)
 
-def zero_line(ax, at=0, axis='x', span=None):
-    """Dotted reference line. span=(lo, hi) in data units limits its length; use it when the
-    line would otherwise be the outermost ink, since where the last dot falls shifts the plot's ink edge
-    by up to a dot period and stops compose() from fitting the plot height."""
-    kw = dict(colors=INK, lw=2.6, linestyles=[(0, (1, 1.6))], zorder=4)
-    if span is None:
-        lo, hi = (ax.get_ylim() if axis == 'x' else ax.get_xlim())
-    else:
-        lo, hi = span
-    (ax.vlines if axis == 'x' else ax.hlines)(at, lo, hi, **kw)
+def _wrap(d, text, font, width):
+    out = []
+    for para in text.split("\n"):
+        line = ""
+        for w in para.split(" "):
+            t = (line + " " + w).strip()
+            if d.textlength(t, font=font) <= width or not line:
+                line = t
+            else:
+                out.append(line); line = w
+        out.append(line)
+    return "\n".join(out)
 
-def band(fig, ax, y, half=0.5, color=BAND):
-    """Full-width shaded band behind row y (data units on ax, full figure width).
-    Puts the axes above the band and makes its background transparent so bars stay visible."""
-    tr = blended_transform_factory(fig.transFigure, ax.transData)
-    fig.patches.append(Rectangle((0, y-half), 1, 2*half, transform=tr, facecolor=color, edgecolor='none', zorder=0))
-    ax.set_zorder(1); ax.patch.set_alpha(0)
+def _block(d, text, font, ls, y, fill, x=M, draw=True):
+    sp = (ls - 1) * font.size
+    b = d.multiline_textbbox((0, 0), text, font=font, spacing=sp)
+    if draw:
+        d.multiline_text((x - b[0], y - b[1]), text, font=font, spacing=sp, fill=fill)
+    return int(round(y + (b[3] - b[1])))
 
 def _ink(im):
-    arr = np.array(im.convert('L')); ys, xs = np.where(arr < 250); return xs.min(), ys.min(), xs.max(), ys.max()
+    return ImageChops.difference(im.convert("RGB"), Image.new("RGB", im.size, "white")).getbbox()
 
-def render(fig, path='_mf_plot.png'):
-    """Save the figure and return its ink-cropped PIL image."""
-    fig.savefig(path, dpi=DPI, facecolor='white'); plt.close(fig)
-    P = Image.open(path).convert('RGB'); x0, y0, x1, y1 = _ink(P); P = P.crop((x0, y0, x1+1, y1+1))
-    os.remove(path); return P
+def compose(plot_fn, title, unit, caption, out, expl=None):
+    canvas = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(canvas)
+    ft, fu, fe = ImageFont.truetype(F_BOLD, 92), ImageFont.truetype(F_REG, 54), ImageFont.truetype(F_REG, 42)
+    fc, fw = ImageFont.truetype(F_REG, 37), ImageFont.truetype(F_BOLD, 48)
+    cw = W - 2 * M
+    y = _block(d, _wrap(d, title, ft, cw), ft, 1.18, M, T_TITLE)
+    y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
+    if expl:
+        y = _block(d, _wrap(d, expl, fe, cw), fe, 1.42, y + GAP_UNIT_EXPL, T_SOFT)
+    mark = "Moving Frontiers"
+    mb = d.textbbox((0, 0), mark, font=fw)
+    cap = _wrap(d, caption, fc, cw - GAP_CAP_MARK - (mb[2] - mb[0]))
+    ch = _block(d, cap, fc, 1.42, 0, T_SOFT, draw=False)
+    cap_top = int(H - M - ch)
+    _block(d, cap, fc, 1.42, cap_top, T_SOFT)
+    d.text((int(W - M - mb[2]), int(H - M - mb[3])), mark, font=fw, fill=NAVY)
+    top, th = y + GAP_HEAD_PLOT, cap_top - GAP_PLOT_CAP - (y + GAP_HEAD_PLOT)
+    fw_in, fh_in = cw / DPI, th / DPI
+    tmp = out + ".tmp.png"
+    for _ in range(12):
+        fig = plt.figure(figsize=(fw_in, fh_in), dpi=DPI)
+        plot_fn(fig)
+        fig.savefig(tmp, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+        im = Image.open(tmp).convert("RGB"); b = _ink(im)
+        iw, ih = b[2] - b[0], b[3] - b[1]
+        if 0 <= cw - iw <= 2 and 0 <= th - ih <= 8:
+            break
+        fw_in += (cw - 1 - iw) / DPI; fh_in += (th - 3 - ih) / DPI
+    assert iw <= cw, "the plot must fit the text width"
+    canvas.paste(im.crop(b), (M, top)); os.remove(tmp)
+    canvas.save(out, dpi=(DPI, DPI))
+    verify(out, top, ih, cap_top)
 
-# ---------------- PIL layout ----------------
-def _wrap(text, f, width):
-    out = []
-    for para in text.split('\n'):
-        cur = ''
-        for w in para.split():
-            t = (cur+' '+w).strip(); b = f.getbbox(t, anchor='la')
-            if b[2]-b[0] <= width: cur = t
-            else: out.append(cur); cur = w
-        out.append(cur)
-    return out
+def verify(out, top, ih, cap_top):
+    b = _ink(Image.open(out))
+    assert b[0] == M and b[1] == M and b[3] == H - M and b[2] <= W - M, ("margins", b)
+    assert 0 <= cap_top - (top + ih) - GAP_PLOT_CAP <= 8, ("plot to caption gap", cap_top - top - ih)
 
-def _block(text, f, ls, width, col):
-    L = _wrap(text, f, width); lh = round(f.size*ls); top = bot = None
-    for i, ln in enumerate(L):
-        b = f.getbbox(ln, anchor='la'); t, bo = i*lh+b[1], i*lh+b[3]
-        top = t if top is None else min(top, t); bot = bo if bot is None else max(bot, bo)
-    return dict(lines=L, font=f, col=col, lh=lh, top=top, h=bot-top)
+def write_csv(path, header, rows):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(header); w.writerows(rows)
 
-def compose(plot_fn, title, unit, caption, out, expl=None, W=W, H=H, title_lines=None, mark=MARK):
-    """Lay out a finished chart on a fixed W x H canvas and save it to `out`.
-    plot_fn(w_px, h_px) returns a matplotlib figure of that size; compose() searches h_px until the plot's
-    ink height fills what the header and caption leave, takes the closest fit not above the target, and
-    gives the leftover pixels to the plot-caption gap. Returns the PIL image."""
-    BW = W - 2*M
-    FT, FU = ImageFont.truetype(F_ARIAL_B, T_TITLE), ImageFont.truetype(F_ARIAL, T_UNIT)
-    FE, FC, FM = ImageFont.truetype(F_ARIAL, T_EXPL), ImageFont.truetype(F_ARIAL, T_CAP), ImageFont.truetype(F_ARIAL_B, T_MARK)
-    mb = FM.getbbox(mark, anchor='la'); cap_w = BW - (mb[2]-mb[0]) - GAP_CAP_MARK
-    head = [(_block(title, FT, LS_TITLE, BW, TITLE_RGB), 0), (_block(unit, FU, LS_UNIT, BW, UNIT_RGB), GAP_TITLE_UNIT)]
-    if expl: head.append((_block(expl, FE, LS_EXPL, BW, EXPL_RGB), GAP_UNIT_EXPL))
-    cap = _block(caption, FC, LS_CAP, cap_w, CAP_RGB)
-    if title_lines: assert len(head[0][0]['lines']) == title_lines, head[0][0]['lines']
-    target = H - 2*M - sum(b['h'] + g for b, g in head) - GAP_HEAD_PLOT - GAP_PLOT_CAP - cap['h']
+HERE = os.path.dirname(os.path.abspath(__file__))
+# ---- end house style -------------------------------------------------------
+NAME = "261023-fig-2-distributions"
+def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
+    """Label inside the plot, in the house label font."""
+    return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
+                   ha=ha, va=va, **k)
 
-    best = None; h = target + 20.0; step = 1.0
-    for _ in range(40):
-        P = render(plot_fn(BW, h))
-        assert P.width <= BW, f'plot ink {P.width}px wider than content width {BW}px'
-        if P.height <= target and (best is None or P.height > best.height): best = P
-        if P.height == target: break
-        if P.height > target: step *= 0.6          # overshot: approach in smaller steps
-        h += 0.6*(target - P.height) + (0.4*step if P.height < target else -0.4*step)
-    P = best; assert P is not None and target - P.height <= 8, (None if P is None else P.height, target)
-    gap_cap = GAP_PLOT_CAP + target - P.height
+def save_csv(text):
+    """Write the embedded data next to the figure."""
+    with open(os.path.join(HERE, NAME + ".csv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
-    C = Image.new('RGB', (W, H), 'white'); dr = ImageDraw.Draw(C)
-    def draw(b, y):
-        for i, ln in enumerate(b['lines']):
-            dr.text((M - b['font'].getbbox(ln, anchor='la')[0], y - b['top'] + i*b['lh']), ln,
-                    font=b['font'], fill=b['col'], anchor='la')
-        return y + b['h']
-    y = M
-    for b, g in head: y = draw(b, y + g)
-    plot_y = y + GAP_HEAD_PLOT; C.paste(P, (M, plot_y))
-    cap_bot = draw(cap, plot_y + P.height + gap_cap)
-    dr.text((W - M - mb[2], cap_bot - mb[3]), mark, font=FM, fill=NAVY, anchor='la')
-    verify(C, plot_y, P.height, cap_w, gap_cap)
-    C.save(out, optimize=True); return C
-
-def verify(C, plot_y, plot_h, cap_w, gap_cap):
-    """Assert margins and gaps from the rendered pixels."""
-    W, H = C.size
-    A = np.array(C.convert('L')) < 250; rws = np.where(A.any(axis=1))[0]; cols = np.where(A.any(axis=0))[0]
-    assert rws.min() == M and H-1-rws.max() == M, ('top/bottom margin', rws.min(), H-1-rws.max())
-    assert cols.min() == M and W-1-cols.max() >= M-1, ('left/right margin', cols.min(), W-1-cols.max())
-    runs = np.split(rws, np.where(np.diff(rws) > 1)[0]+1); pb = plot_y + plot_h - 1
-    head_bot = max(r[-1] for r in runs if r[-1] < plot_y)
-    capcol = np.where(A[:, M:M+cap_w].any(axis=1))[0]; cap_top = capcol[capcol > pb].min()
-    assert plot_y - head_bot - 1 == GAP_HEAD_PLOT, ('header-plot gap', plot_y - head_bot - 1)
-    assert cap_top - pb - 1 == gap_cap, ('plot-caption gap', cap_top - pb - 1)
-# ==== end of house style ====
-
-import sys
-mf = sys.modules[__name__]        # the chart code below refers to the style as mf.*
-
-# Pack settings shared by the three charts
-mf.T_TITLE = 66                    # title size: the largest at which the pack's titles fit two lines
-mf.T_MARK = round(66*0.7)          # wordmark 30% smaller than the house size
-mf.M = round(150*0.3)              # white margin 70% smaller than the house 150 px
-URL = 'movingfrontiers.substack.com/ai-divergence'
-
-# One region palette for charts 1 and 2, from the house colours (navy, sky, red, gold) and their tints
-REGCOL = {"Western offshoots":"#0B2265","Western Europe":"#5B8FCC","Eastern Europe":"#9DBCE3","East Asia":"#D0412F",
-          "Middle East and North Africa":"#E9998A","Latin America":"#8C6A1C","South and South East Asia":"#C9962B",
-          "Sub Saharan Africa":"#4A4A4A","Pacific islands (no Maddison region)":"#C8C8C8"}
-COL = REGCOL
-
-# ======================================================================
-# DATA
-# ======================================================================
-FRONTIER_MEAN = 92.4075       # $ a day, 2021 PPP
-SHARE_BELOW = 0.8396         # share of the world below 40% of FRONTIER_MEAN
-
-RAW = """\
+CSV = """\
 income_usd_ppp_day,Sub Saharan Africa,South and South East Asia,Pacific islands (no Maddison region),Middle East and North Africa,Latin America,East Asia,Eastern Europe,Western Europe,Western offshoots
 0.4,1.0254,0.0167,0.0064,0.023,0.0894,0.0303,0.0096,0.0307,0.0081
 0.404,1.0523,0.0173,0.0067,0.0233,0.0856,0.0307,0.0092,0.0303,0.0105
@@ -1020,59 +894,32 @@ income_usd_ppp_day,Sub Saharan Africa,South and South East Asia,Pacific islands 
 791.3254,0.0,0.012,0.0,0.0082,0.0087,0.0016,0.0001,0.0151,0.1106
 799.2784,0.0,0.0112,0.0,0.0086,0.0088,0.0014,0.0001,0.016,0.1094
 """
+ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([float(r["income_usd_ppp_day"]) for r in ROWS])
+FRONTIER, BELOW = 92.4075, 0.8396; LINE = 0.4 * FRONTIER
+STACK = [("Sub Saharan Africa", "Sub-Saharan Africa", "#4A4A4A"), ("South and South East Asia", "South & Southeast Asia", GOLD),
+         ("Pacific islands (no Maddison region)", "Pacific islands", "#C4C4C4"), ("Middle East and North Africa", "Middle East & N. Africa", "#E9998A"),
+         ("Latin America", "Latin America", "#8C6A1C"), ("East Asia", "East Asia", RED), ("Eastern Europe", "Eastern Europe", "#9DBCE3"),
+         ("Western Europe", "Western Europe", SKY), ("Western offshoots", "Western offshoots", NAVY)]
+D = [np.array([float(r[k]) for r in ROWS]) for k, _, _ in STACK]; TOP = float(sum(D).max())
 
-STEM = "261023-fig-2-distributions"
-dens = pd.read_csv(io.StringIO(RAW))
-dens.to_csv(STEM + ".csv", index=False)
+def plot(fig):
+    ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.stackplot(X, D, colors=[c for *_, c in STACK], linewidth=0, zorder=2)
+    ax.set_xscale("log"); ax.set_xlim(0.4, 800); YT = TOP * 1.25; ax.set_ylim(0, YT)
+    ax.plot([LINE] * 2, [0, YT * 0.985], color=INK, lw=2.6, dashes=(1, 1.6), zorder=4); ax.plot([FRONTIER] * 2, [0, TOP * 0.60], color=GREY_TXT, lw=1.8, zorder=4)
+    K = dict(linespacing=1.05, zorder=5)
+    T(ax, LINE * 0.90, YT * 0.985, f"40% of frontier mean\n${LINE:.0f} a day", LABEL, ha="right", va="top", bold=False, **K)
+    T(ax, LINE * 0.90, YT * 0.845, f"{100 * BELOW:.0f}% below", RED, S_HEAD, "right", "top", **K); T(ax, LINE * 1.12, YT * 0.845, f"{100 * (1 - BELOW):.0f}% above", NAVY, S_HEAD, "left", "top", **K)
+    T(ax, FRONTIER * 1.08, TOP * 0.60, f"Frontier mean\n${FRONTIER:.0f} a day", LABEL, ha="left", va="top", bold=False, **K)
+    for i, (_, s, c) in enumerate(STACK[::-1]):           # the regions in the order of the stack, top left where the plot is empty
+        y = 0.97 - i * 0.056; ax.add_patch(plt.Rectangle((0.0, y - 0.012), 0.017, 0.024, transform=ax.transAxes, facecolor=c, edgecolor="none"))
+        ax.text(0.027, y, s, transform=ax.transAxes, color=LABEL, fontfamily=CALIBRI, fontsize=42 * PX, ha="left", va="center_baseline")
+    t = [1, 2, 5, 10, 20, 50, 100, 200, 500]; ax.set_xticks(t); ax.set_xticklabels([f"${v}" for v in t]); ax.minorticks_off(); ax.set_yticks([0, 50, 100, 150])
+    ax.set_xlabel("Dollars per person per day, 2021 PPP, log scale", fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=INK, labelpad=16)
 
-# ======================================================================
-# CHART
-# ======================================================================
-Z = FRONTIER_MEAN; Z40 = 0.4*Z; SB = SHARE_BELOW
-STACK = ["Sub Saharan Africa","South and South East Asia","Pacific islands (no Maddison region)","Middle East and North Africa",
-         "Latin America","East Asia","Eastern Europe","Western Europe","Western offshoots"]
-SHORT = {"Middle East and North Africa":"Middle East & N. Africa","South and South East Asia":"South & SE Asia",
-         "Pacific islands (no Maddison region)":"Pacific islands","Sub Saharan Africa":"Sub-Saharan Africa"}
-LG = np.log(dens["income_usd_ppp_day"].to_numpy())
-D = {r: dens[r].to_numpy() for r in STACK}
-TOP = sum(D.values()).max()
-
-def plot(w, h):
-    fig = mf.new_fig(w, h)
-    bot = 210/h
-    ax = fig.add_axes([0.075, bot, 0.66, 1-bot-0.01])
-    X = np.exp(LG)
-    ax.stackplot(X, [D[r] for r in STACK], colors=[COL[r] for r in STACK], linewidth=0)
-    ax.set_xscale('log'); ax.set_xlim(0.4, 800); ax.minorticks_off()
-    mf.style_axes(ax, axis='y')
-    mf.set_ticks(ax, [1, 2, 5, 10, 20, 50, 100, 200, 500], 'x', fmt='${:g}')
-    mf.set_ticks(ax, [0, 50, 100, 150], 'y')
-    ax.set_xlabel('Income or consumption per person per day (2021 PPP dollars, log scale)', loc='left', color=mf.INK, labelpad=16, **mf.arial(mf.T_XLAB, bold=True))
-    ax.set_ylabel('Millions of people', color=mf.INK, labelpad=14, **mf.arial(mf.T_XLAB, bold=True))
-    YT = TOP*1.27; ax.set_ylim(0, YT)
-    mf.zero_line(ax, at=Z40, axis='x', span=(0, YT*0.985))
-    ax.vlines(Z, 0, TOP*0.62, colors=mf.GREY_TXT, lw=1.8, zorder=4)
-    lab_h = mf.T_LAB*1.15*mf.PX                         # one label line, in points
-    top = dict(xycoords=('data', 'axes fraction'), textcoords='offset points', va='top', annotation_clip=False)
-    ax.annotate(f'40% of frontier mean\n${Z40:.0f} a day', (Z40, 0.985), (-12, 0), ha='right', color=mf.LABEL, linespacing=1.15, **top, **mf.cal(mf.T_LAB))
-    ax.annotate(f'{SB*100:.0f}% below', (Z40, 0.985), (-12, -2*lab_h - 14), ha='right', color=mf.RED, **top, **mf.cal(mf.T_HDR, bold=True))
-    ax.annotate(f'{(1-SB)*100:.0f}% above', (Z40, 0.985), (12, -2*lab_h - 14), ha='left', color=mf.NAVY, **top, **mf.cal(mf.T_HDR, bold=True))
-    ax.text(Z*1.05, TOP*0.62, f'Frontier mean\n${Z:.0f} a day', ha='left', va='top', color=mf.LABEL, linespacing=1.15, **mf.cal(mf.T_LAB))
-    leg = ax.legend(handles=[Patch(color=COL[r], label=SHORT.get(r, r)) for r in STACK[::-1]], loc='center left',
-                    bbox_to_anchor=(1.03, 0.5), ncol=1, frameon=False, prop=mf.P_CAL,
-                    handlelength=1.2, handleheight=1.0, labelspacing=0.55, borderaxespad=0)
-    for t in leg.get_texts(): t.set_fontsize(mf.T_LEG*mf.PX); t.set_color(mf.LABEL)
-    fig.canvas.draw()
-    r = leg.get_window_extent().x1/w
-    if r > 0.995 or r < 0.985:
-        pos = ax.get_position(); ax.set_position([pos.x0, pos.y0, pos.width + (0.99 - r), pos.height])
-    return fig
-
-TITLE = "Household data show that today 84% of individuals live below 40% of frontier mean income"
-UNIT = "Millions of people by daily income or consumption per person, stacked by Maddison region, 2025"
-EXPL = "The frontier is the weighted mean income of the US, Canada, Australia and New Zealand."
-CAP = ("Source: World Bank, 1000 Binned Global Distribution (Poverty and Inequality Platform, March 2026 vintage); "
-       "author's calculations.\n"
-       "Note: 2021 PPP dollars, from household surveys lined up to 2025.\n" + URL)
-mf.compose(plot, TITLE, UNIT, CAP, STEM + ".png", expl=EXPL, title_lines=2, W=2160, H=2160)
-print("wrote", STEM + ".png and", STEM + ".csv")
+compose(plot, "Household data show that today 84% of individuals live below 40% of frontier mean income",
+        "Millions of people by daily income or consumption, 2025",
+        "Source: World Bank, 1000 Binned Global Distribution (Poverty and Inequality Platform, March 2026 vintage); author's calculations.\n"
+        "Note: Household surveys lined up to 2025. The frontier is the weighted mean income of the US, Canada, Australia and New Zealand.\n"
+        "movingfrontiers.substack.com/ai-divergence",
+        os.path.join(HERE, NAME + ".png"))
+save_csv(CSV)

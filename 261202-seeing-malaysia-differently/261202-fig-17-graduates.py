@@ -139,7 +139,7 @@ compose(plot, "Six graduates per high-skilled vacancy",
         "Source: World Bank, Malaysia Economic Monitor (April 2026), from Ministry of Higher Education and "
         "Department of Statistics Malaysia data.\n"
         "Note: Values are read from the published chart and are approximate.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "tertiary graduates (thousand)", "high-skilled vacancies (thousand)", "graduates per vacancy"],

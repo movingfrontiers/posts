@@ -171,6 +171,6 @@ def plot(fig):
 compose(plot, "Twelve quarters of deflation", "Implied value-added deflators in China by sector, percent, year on year",
         "Source: National Bureau of Statistics of China, quarterly national accounts.\n"
         "Note: Each deflator is nominal value added over the same quarter a year earlier, deflated by the constant-price index of the sector.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

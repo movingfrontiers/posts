@@ -154,7 +154,7 @@ compose(plot, "The progress score card",
         "Review 2025.\n"
         "Note: The two assessments use different methods and are not strictly comparable. The world shares sum "
         "to 101 because of rounding.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["assessment", "status", "share of targets (%)"],
           [["World", n, v] for n, v, _, _ in WORLD] + [["Malaysia", n, v] for n, v, _, _ in MALAYSIA])

@@ -153,6 +153,6 @@ def plot(fig):
 
 compose(plot, "India reached 0.700 sixteen years after China and nine after Indonesia",
         "Human Development Index, India and five large Asian economies, 1990 to 2025",
-        "Source: UNDP, Human Development Report 2026.\nNote: The dotted line marks 0.700, the threshold for high human development.\nRead more: movingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nNote: The dotted line marks 0.700, the threshold for high human development.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year"] + list(HDI), [[x] + [HDI[c][i] for c in HDI] for i, x in enumerate(X)])

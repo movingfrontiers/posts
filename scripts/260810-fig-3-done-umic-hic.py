@@ -309,6 +309,6 @@ compose(plot, "Completed runs from UMIC to HIC",
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: UMIC and HIC are upper-middle- and high-income countries. Economies of at least 10 million people, fastest to slowest. A run ends in "
         "the first year the next bracket is reached. The entry line is that of each year, and values are capped at 100.\n"
-        "Read more: movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "movingfrontiers.substack.com/retire-the-middle-income-trap",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

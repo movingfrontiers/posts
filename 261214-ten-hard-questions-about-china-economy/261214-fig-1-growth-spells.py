@@ -160,7 +160,7 @@ compose(plot, "China's record survives a large discount",
         "Note: GDP per capita at constant prices: 2011 international dollars at purchasing power parity in the Maddison "
         "series, constant yuan in China's official series. The 14 fastest of 138 economies with data from 1950, extended "
         "from 2022 to 2025 with IMF growth rates. The lower China bar cuts official GDP growth by a third in every year.\n"
-        "Read more: movingfrontiers.substack.com/ten-questions-china-economy",
+        "movingfrontiers.substack.com/ten-questions-china-economy",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["economy", "start", "end", "growth in real GDP per capita (% a year)", "type"],
           [[r[0], r[1] or "", r[2] or "", r[3], r[4]] for r in ROWS])

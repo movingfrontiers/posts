@@ -240,6 +240,6 @@ def plot(fig):
 compose(plot, "Through 2025 most of Asia sold less to China than in 2021, but 2026 has brought a rebound", "Exports to China, twelve-month sums, December 2021 = 100",
         "Source: General Administration of Customs of China, via the China International Trade Monitor.\n"
         "Note: Exports are China's recorded imports from each partner, in current US dollars, valued cif. Data to August 2026.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

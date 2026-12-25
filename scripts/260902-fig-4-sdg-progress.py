@@ -158,6 +158,6 @@ def plot(fig):
 compose(plot, "Only 18% of the SDG agenda is on track", "Sustainable Development Goal targets by status, world, 2025",
         "Source: United Nations, The Sustainable Development Goals Report 2025.\n"
         "Note: Based on an extrapolation of the trend so far. Shares sum to 101 because of rounding.\n"
-        "Read more: movingfrontiers.substack.com/reframing-development",
+        "movingfrontiers.substack.com/reframing-development",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

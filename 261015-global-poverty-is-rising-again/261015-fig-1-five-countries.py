@@ -155,6 +155,6 @@ def plot(fig):
 compose(plot, "Five countries hold half of the world's multidimensionally poor", "Millions of people in acute multidimensional poverty, 2026",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: People are poor if deprived in a third or more of ten weighted indicators of health, education and living standards. The latest survey (2014 to 2025) is applied to the 2024 population. The 108 countries covered hold 1,198 million poor people, the twelve shown 69 percent of them. Red marks the five that hold half.\n"
-        "Read more: movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "movingfrontiers.substack.com/global-poverty-is-rising-again",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

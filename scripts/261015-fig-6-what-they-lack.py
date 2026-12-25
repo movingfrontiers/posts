@@ -158,6 +158,6 @@ def plot(fig):
 compose(plot, "894 million poor people cook with wood, charcoal or dung", "Millions of multidimensionally poor people deprived in each indicator",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026; author's calculations.\n"
         "Note: Harmonised data for 89 countries, latest survey. The bars overlap and do not add up to the total. These countries hold 1,041 million of the 1,198 million poor. Nutrition and cooking fuel are missing for a few countries, which lowers those bars slightly.\n"
-        "Read more: movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "movingfrontiers.substack.com/global-poverty-is-rising-again",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
