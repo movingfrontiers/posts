@@ -140,7 +140,7 @@ ROWS = list(csv.DictReader(CSV.splitlines()))
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     for k, r in enumerate(ROWS):
-        x, v = k // 2 + (k % 2 - 0.5) * 0.42, float(r["usd_billion"]); c = NAVY if k % 2 else SKY; ax.bar(x, v, 0.4, color=c, lw=0, zorder=3); T(ax, x, v + 3, f"{v:.0f}", c, 62 * PX, va="bottom")
+        x, v = k // 2 + (k % 2 - 0.5) * 0.42, float(r["usd_billion"]); c = RED if k % 2 else NAVY; ax.bar(x, v, 0.4, color=c, lw=0, zorder=3); T(ax, x, v + 3, f"{v:.0f}", c, 62 * PX, va="bottom")
         ax.annotate(r["year"], (x, 0), xytext=(0, -26 * PX), textcoords="offset points", ha="center", va="top", fontfamily=ARIAL, fontsize=S_TICK, color=INK)
     ax.set_xlim(-0.5, 1.5); ax.set_ylim(0, 268); ax.set_yticks(range(0, 251, 50)); ax.set_xticks([])
     for x, s in ((0, "Bond issuance per year"), (1, "Private credit outstanding")): ax.annotate(s, (x, 0), xytext=(0, -92 * PX), textcoords="offset points", ha="center", va="top", fontfamily=ARIAL, fontweight="bold", fontsize=S_LABEL, color=INK)

@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2287, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -154,7 +155,7 @@ year,group,pop,at_L,at_LM,at_UM,at_H
 2026,UM,1543.723329554312,0.07081265002478955,0.33193670301869965,0.45363667250222484,0.14361397445428595
 2026,H,2964.0388644747436,0.0037812218786925813,0.09464710858502466,0.37606071216675446,0.5255109573695284
 """
-ROWS = list(csv.DictReader(CSV.splitlines())); STD = [("at_L", "Low", RED), ("at_LM", "Lower-middle", GOLD), ("at_UM", "Upper-middle", SKY), ("at_H", "High", NAVY)]
+ROWS = list(csv.DictReader(CSV.splitlines())); STD = [("at_L", "Low", RED), ("at_LM", "Lower-middle", ORANGE), ("at_UM", "Upper-middle", GREEN), ("at_H", "High", NAVY)]
 XP = {("UM", "2025"): 0, ("UM", "2026"): 1, ("H", "2025"): 2.5, ("H", "2026"): 3.5}
 
 def plot(fig):

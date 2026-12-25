@@ -233,8 +233,8 @@ year,panel,series,billions
 ROWS = list(csv.DictReader(CSV.splitlines()))
 S = {}
 for r in ROWS: S.setdefault((r["panel"], r["series"]), []).append((int(r["year"]), float(r["billions"])))
-PANELS = [("under", "Younger age groups", [("Under 25", "25-", NAVY), ("Under 15", "15-", SKY), ("Under 5", "5-", "#8FA9CF")]),
-          ("aged", "Older age groups", [("Aged 60 plus", "60+", RED), ("Aged 70 plus", "70+", "#E08878"), ("Aged 80 plus", "80+", "#C9962B")])]
+PANELS = [("under", "Younger age groups", [("Under 25", "25-", NAVY), ("Under 15", "15-", RED), ("Under 5", "5-", SKY)]),
+          ("aged", "Older age groups", [("Aged 60 plus", "60+", NAVY), ("Aged 70 plus", "70+", RED), ("Aged 80 plus", "80+", SKY)])]
 
 def plot(fig):
     axes = fig.subplots(1, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, wspace=0.17))

@@ -119,10 +119,10 @@ S25 = [T[p][0] / (1 + T[p][1] / 100) - T[p][2] / (1 + T[p][3] / 100) for p in P]
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax)
     x = np.arange(len(P)); w = 0.36
-    for off, v, c in ((-w / 2, S25, SKY), (w / 2, S26, NAVY)):
+    for off, v, c in ((-w / 2, S25, NAVY), (w / 2, S26, RED)):
         ax.bar(x + off, v, w * 0.94, color=c, zorder=3)
         for xi, vi in zip(x + off, v):
-            ax.text(xi, vi + 4, f"{vi:,.0f}", color=NAVY if c == NAVY else "#3E6FA8", fontfamily=CALIBRI,
+            ax.text(xi, vi + 4, f"{vi:,.0f}", color=c, fontfamily=CALIBRI,
                     fontweight="bold", fontsize=S_VALUE, ha="center", va="bottom")
     ax.set_xlim(-0.6, 2.6); ax.set_ylim(0, 345)
     ax.set_xticks(x); ax.set_xticklabels(P, fontsize=S_LABEL)
@@ -134,6 +134,6 @@ compose(plot, "China's surplus is widening on every side",
         "China's exports fob less its imports cif, so partners record larger gaps.\n"
         "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
-        expl="Light bars 2025, dark bars 2026. The EU is now China's largest bilateral surplus, ahead of ASEAN and the US.")
+        expl="Navy bars 2025, red bars 2026. The EU is now China's largest bilateral surplus, ahead of ASEAN and the US.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["partner", "surplus Jan-Oct 2025", "surplus Jan-Oct 2026", "change"],
           [[p, round(a, 1), round(b, 1), round(b - a, 1)] for p, a, b in zip(P, S25, S26)])

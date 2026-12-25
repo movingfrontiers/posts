@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2827, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -287,7 +288,7 @@ welfare,density_log_L,density_log_LM,density_log_UM,density_log_H,density_per_do
 """
 import matplotlib.patheffects as pe
 ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([float(r["welfare"]) for r in ROWS]); LINES = [3.7998, 9.2132, 26.861]
-GROUPS = [("L", "LOW", RED), ("LM", "LOWER\nMIDDLE", GOLD), ("UM", "UPPER\nMIDDLE", SKY), ("H", "HIGH", NAVY)]
+GROUPS = [("L", "LOW", RED), ("LM", "LOWER\nMIDDLE", ORANGE), ("UM", "UPPER\nMIDDLE", GREEN), ("H", "HIGH", NAVY)]
 
 def curves(ax, D, lo_x, hi_x):
     """The four group curves; the highest one at each level of welfare is drawn heavier."""

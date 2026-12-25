@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2447, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -161,7 +162,7 @@ ZAF,South Africa,UM,c,64.7,0.2629,0.3728,0.2568,0.1075,6.52
 PHL,Philippines,UM,c,116.8,0.1964,0.5626,0.2241,0.0169,6.04
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-STD = [("at_L", "Low", RED), ("at_LM", "Lower-middle", GOLD), ("at_UM", "Upper-middle", SKY), ("at_H", "High", NAVY)]
+STD = [("at_L", "Low", RED), ("at_LM", "Lower-middle", ORANGE), ("at_UM", "Upper-middle", GREEN), ("at_H", "High", NAVY)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS); ax.set_xlim(0, 104.5); ax.set_ylim(-0.55, n - 0.45)

@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2547, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -295,8 +296,8 @@ welfare,density_per_dollar_L,density_per_dollar_LM,density_per_dollar_UM,density
 """
 ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([float(r["welfare"]) for r in ROWS])
 #          group, name, colour, type colour, right edge, mean, median, share below the mean, population (millions)
-PANELS = [("L", "Low income", RED, RED, 12, 3.886, 2.889, 0.660, 767.49), ("LM", "Lower-middle income", GOLD, "#8A6612", 30, 7.195, 5.776, 0.661, 2946.368),
-          ("UM", "Upper-middle income", SKY, SKY, 70, 18.958, 13.542, 0.677, 3077.902), ("H", "High income", NAVY, NAVY, 200, 68.556, 53.293, 0.647, 1418.868)]
+PANELS = [("L", "Low income", RED, RED, 12, 3.886, 2.889, 0.660, 767.49), ("LM", "Lower-middle income", ORANGE, "#B8860B", 30, 7.195, 5.776, 0.661, 2946.368),
+          ("UM", "Upper-middle income", GREEN, GREEN, 70, 18.958, 13.542, 0.677, 3077.902), ("H", "High income", NAVY, NAVY, 200, 68.556, 53.293, 0.647, 1418.868)]
 
 def plot(fig):
     axes = fig.subplots(2, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, hspace=0.42, wspace=0.12))

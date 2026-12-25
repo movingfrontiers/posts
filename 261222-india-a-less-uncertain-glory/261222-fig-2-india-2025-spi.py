@@ -114,7 +114,7 @@ NAME = "261222-fig-2-india-2025-spi"
 # is the simple average of the three dimensions. The indicator counts follow the 2026 framework.
 COMP = [("Nutrition & medical care", 70.08), ("Water and sanitation", 66.47), ("Housing", 76.37), ("Safety", 76.34), ("Basic education", 68.00), ("Information & comms", 63.36), ("Health", 48.95), ("Environmental quality", 38.56), ("Rights and voice", 52.39), ("Freedom and choice", 63.90), ("Inclusive society", 43.56), ("Advanced education", 37.48)]
 N_IND = [6, 4, 4, 5, 5, 4, 5, 4, 5, 5, 5, 5]          # indicators per component, 57 in all
-DIMS = [("Basic needs", GOLD), ("Foundations of wellbeing", NAVY), ("Opportunity", SKY)]
+DIMS = [("Basic needs", RED), ("Foundations of wellbeing", NAVY), ("Opportunity", SKY)]
 D = [float(np.mean([c[1] for c in COMP[i * 4:i * 4 + 4]])) for i in range(3)]
 SPI = float(np.mean(D))
 assert sum(N_IND) == 57

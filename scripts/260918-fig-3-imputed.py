@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2480, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -160,7 +161,7 @@ Lower-middle avg,agg,LM,,2946.4,0.2187,0.5836,0.1829,0.0148
 Upper-middle avg,agg,UM,,3077.9,0.038,0.2609,0.522,0.179
 High-income avg,agg,H,,1418.9,0.0069,0.0121,0.1435,0.8376
 """
-ROWS = list(csv.DictReader(CSV.splitlines())); STD = [("at_L", "Low", RED), ("at_LM", "Lower-middle", GOLD), ("at_UM", "Upper-middle", SKY), ("at_H", "High", NAVY)]
+ROWS = list(csv.DictReader(CSV.splitlines())); STD = [("at_L", "Low", RED), ("at_LM", "Lower-middle", ORANGE), ("at_UM", "Upper-middle", GREEN), ("at_H", "High", NAVY)]
 people = lambda p: f"{p / 1000:.1f} bn" if p >= 1000 else f"{p:.2f} m" if p < 1 else f"{p:,.0f} m"
 
 def plot(fig):

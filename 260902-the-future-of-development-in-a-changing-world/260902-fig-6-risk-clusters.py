@@ -120,9 +120,9 @@ from matplotlib.patches import Circle
 # UNDP 2024 Regional Human Development Report for Asia and the Pacific. A schematic, not a plot of
 # data: three equal circles at the corners of an equilateral triangle, so every pair overlaps alike.
 # Neither the area of a circle nor the size of an overlap stands for a quantity.
-GOLD_INK = "#8A6612"       # house gold is too light for type and small marks on its own tint
+SKY_INK = "#3E6FA8"       # house gold is too light for type and small marks on its own tint
 CLUSTERS = [               # name, fill, ink for heading and bullets, heading, items
-    ("Headwinds to growth and jobs", GOLD, GOLD_INK, "HEADWINDS\nTO GROWTH\nAND JOBS",
+    ("Headwinds to growth and jobs", SKY, SKY_INK, "HEADWINDS\nTO GROWTH\nAND JOBS",
      ["Depletion of hydrocarbon resources", "Demographic change", "Technological change",
       "New patterns in globalisation", "Sovereign debt distress", "Cost-of-living crises"]),
     ("Existential threats", RED, RED, "EXISTENTIAL\nTHREATS",

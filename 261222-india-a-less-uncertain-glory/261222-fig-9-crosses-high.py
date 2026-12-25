@@ -120,16 +120,16 @@ def plot(fig):
     ax.text(1988.8, 0.706, "High human development starts at 0.700", color=GREY_TXT, fontsize=S_LABEL,
             ha="left", va="bottom")
     ax.text(1988.8, 0.556, "Medium starts at 0.550", color=GREY_TXT, fontsize=S_LABEL, ha="left", va="bottom")
-    ax.plot(X, WORLD, color=SKY, lw=5, solid_capstyle="round", zorder=2)
+    ax.plot(X, WORLD, color=RED, lw=5, solid_capstyle="round", zorder=2)
     ax.plot(X, IND, color=NAVY, lw=7, solid_capstyle="round", zorder=3)
     for x in (1990, 2025):
         ax.plot(x, IND[x - 1990], "o", color=NAVY, ms=15, zorder=4)
-    ax.plot(2025, WORLD[-1], "o", color=SKY, ms=13, zorder=4)
+    ax.plot(2025, WORLD[-1], "o", color=RED, ms=13, zorder=4)
     ax.text(1990, IND[0] - 0.012, f"{IND[0]:.3f}", color=NAVY, fontfamily=CALIBRI, fontweight="bold",
             fontsize=S_VALUE, ha="center", va="top")
     ax.text(2026.3, IND[-1], f"India\n{IND[-1]:.3f}", color=NAVY, fontfamily=CALIBRI, fontweight="bold",
             fontsize=S_VALUE, ha="left", va="center", linespacing=1.05)
-    ax.text(2026.3, WORLD[-1], f"World\n{WORLD[-1]:.3f}", color=SKY, fontfamily=CALIBRI, fontweight="bold",
+    ax.text(2026.3, WORLD[-1], f"World\n{WORLD[-1]:.3f}", color=RED, fontfamily=CALIBRI, fontweight="bold",
             fontsize=S_VALUE, ha="left", va="center", linespacing=1.05)
     ax.set_xlim(1988.6, 2031.5); ax.set_ylim(0.40, 0.80)
     ax.set_xticks(range(1990, 2026, 5)); ax.set_yticks([0.4, 0.5, 0.6, 0.7, 0.8])

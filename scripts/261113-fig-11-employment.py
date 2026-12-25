@@ -119,7 +119,7 @@ def end_label(ax, x, y, text, col, dy=0, dx=0.6):
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
-    for d, col, name, dy in [(SV, NAVY, "Services", 0), (IN, GOLD, "Industry", 1.2), (AG, RED, "Agriculture", -1.6)]:
+    for d, col, name, dy in [(SV, NAVY, "Services", 0), (IN, SKY, "Industry", 1.2), (AG, RED, "Agriculture", -1.6)]:
         x = sorted(d); y = [d[k] for k in x]
         ax.plot(x, y, color=col, lw=5.5, solid_capstyle="round", zorder=3)
         ax.plot(x[-1], y[-1], "o", color=col, ms=13, zorder=4)

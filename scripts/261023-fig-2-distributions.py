@@ -896,9 +896,9 @@ income_usd_ppp_day,Sub Saharan Africa,South and South East Asia,Pacific islands 
 """
 ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([float(r["income_usd_ppp_day"]) for r in ROWS])
 FRONTIER, BELOW = 92.4075, 0.8396; LINE = 0.4 * FRONTIER
-STACK = [("Sub Saharan Africa", "Sub-Saharan Africa", "#4A4A4A"), ("South and South East Asia", "South & Southeast Asia", GOLD),
-         ("Pacific islands (no Maddison region)", "Pacific islands", "#C4C4C4"), ("Middle East and North Africa", "Middle East & N. Africa", "#E9998A"),
-         ("Latin America", "Latin America", "#8C6A1C"), ("East Asia", "East Asia", RED), ("Eastern Europe", "Eastern Europe", "#9DBCE3"),
+STACK = [("Sub Saharan Africa", "Sub-Saharan Africa", "#7A7A7A"), ("South and South East Asia", "South & Southeast Asia", GOLD),
+         ("Pacific islands (no Maddison region)", "Pacific islands", "#C4C4C4"), ("Middle East and North Africa", "Middle East & N. Africa", "#2E8B57"),
+         ("Latin America", "Latin America", "#9C6B3F"), ("East Asia", "East Asia", RED), ("Eastern Europe", "Eastern Europe", "#8E7CC3"),
          ("Western Europe", "Western Europe", SKY), ("Western offshoots", "Western offshoots", NAVY)]
 D = [np.array([float(r[k]) for r in ROWS]) for k, _, _ in STACK]; TOP = float(sum(D).max())
 

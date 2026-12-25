@@ -164,14 +164,14 @@ Bangladesh,14.9,18.7,5.9,25.9
 China,3.9,0.0,0.0,55.1
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-PARTS = [("below_3_dollars_pct", "Below $3.00 a day", NAVY), ("national_line_pct", "Below the national line", GOLD), ("mpi_poor_pct", "Multidimensionally poor", RED)]
+PARTS = [("below_3_dollars_pct", "Below $3.00 a day", NAVY), ("national_line_pct", "Below the national line", SKY), ("mpi_poor_pct", "Multidimensionally poor", RED)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
     for y, r in zip(range(n - 1, -1, -1), ROWS):
         v = [float(r[c]) for c, _, _ in PARTS]; ax.plot([min(v), max(v)], [y, y], color="#B4BAC4", lw=5, zorder=2)
         for x, (_, _, c) in zip(v, PARTS): ax.plot(x, y, "o", color=c, ms=17, mec="white", mew=1.2, zorder=4)
-        for x, c, s in ((min(v), PARTS[v.index(min(v))][2], -1), (max(v), PARTS[v.index(max(v))][2], 1)): T(ax, x + 1.9 * s, y, f"{x:.0f}", "#8A6612" if c == GOLD else c, S_VALUE, "left" if s > 0 else "right", "center_baseline")
+        for x, c, s in ((min(v), PARTS[v.index(min(v))][2], -1), (max(v), PARTS[v.index(max(v))][2], 1)): T(ax, x + 1.9 * s, y, f"{x:.0f}", c, S_VALUE, "left" if s > 0 else "right", "center_baseline")
     ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([r["country"] for r in ROWS], fontsize=S_LABEL); ax.set_xlim(-5, 92); ax.set_ylim(-0.6, n - 0.4); ax.set_xticks(range(0, 81, 20)); key(ax, [(l, c, "o") for _, l, c in PARTS], y=1.02, step=36)
 
 compose(plot, "Three different poverty lines: the MPI, national lines and $3.00 a day", "Percent of the population that is poor on each measure",

@@ -121,7 +121,7 @@ IND = [(70, 89, "Life expectancy at birth", f"{LE:.1f} years", "Floor 20, cap 85
        (47, 66, "Expected years of schooling", f"{EYS:.1f} years", "Floor 0, cap 18 years"),
        (24, 43, "Mean years of schooling", f"{MYS:.1f} years", "Floor 0, cap 15 years"),
        (1, 20, "GNI per capita", f"{GNI:,.0f} dollars", "Floor 100, cap 75,000 dollars")]
-DIM = [(70, 89, "Health", I_H, GOLD), (35.5, 54.5, "Education", I_E, NAVY), (1, 20, "Income", I_I, SKY)]
+DIM = [(70, 89, "Health", I_H, RED), (35.5, 54.5, "Education", I_E, NAVY), (1, 20, "Income", I_I, SKY)]
 
 def plot(fig):
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 96); ax.axis("off")

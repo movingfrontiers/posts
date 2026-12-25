@@ -119,7 +119,7 @@ def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax)
     rows = sorted(DATA, key=lambda r: r[1])
     for y, (nm, v) in enumerate(rows):
-        c = NAVY if v >= INDIA else SKY
+        c = NAVY if v >= INDIA else RED
         ax.plot([0.56, v], [y, y], color=c, lw=5, solid_capstyle="butt", zorder=2)
         ax.plot(v, y, "o", ms=17, color=c, zorder=3)
         ax.text(0.553, y, nm, color=LABEL, fontsize=S_TICK, ha="right", va="center")

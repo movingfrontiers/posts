@@ -156,7 +156,7 @@ Europe and Central Asia,10.6,18.4,71.0
 All developing countries,43.2,31.1,25.7
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-PARTS = [("living_standards_pct", "Living standards", RED), ("education_pct", "Education", GOLD), ("health_pct", "Health", NAVY)]
+PARTS = [("living_standards_pct", "Living standards", RED), ("education_pct", "Education", SKY), ("health_pct", "Health", NAVY)]
 SHORT = {"Sub-Saharan Africa": "Sub-Saharan\nAfrica", "East Asia and Pacific": "East Asia\nand Pacific", "Latin America and Caribbean": "Latin America,\nCaribbean", "Europe and Central Asia": "Europe and\nCentral Asia", "All developing countries": "All developing\ncountries"}
 
 def plot(fig):

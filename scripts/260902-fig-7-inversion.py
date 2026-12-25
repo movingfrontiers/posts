@@ -21,6 +21,7 @@ W, H, M, DPI = 2160, 2700, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -356,8 +357,8 @@ SHARES = True          # True: percent of the classified population; False: bill
 YEARS = [1990, 2000, 2010, 2020, 2030, 2040, 2050]
 ORDER = ["H", "UM", "LM", "L"]                      # top to bottom
 NAMES = {"L": "Low income", "LM": "Lower-middle income", "UM": "Upper-middle income", "H": "High income"}
-COL = {"L": RED, "LM": GOLD, "UM": SKY, "H": NAVY}
-TXT = dict(COL, LM="#8A6612")                       # a darker gold, for type on white
+COL = {"L": RED, "LM": ORANGE, "UM": GREEN, "H": NAVY}
+TXT = dict(COL, LM="#B8860B")                       # a darker shade, for type on white
 # labelled flows: start year, from, to, largest economy, number of others, vertical nudge as a share of the plot
 D = dict(zip(("CN1", "IN1", "CN2", "CN3", "IN2"), (-0.030, -0.036, -0.040, -0.052, -0.040) if SHARES else (0, -0.018, -0.018, -0.018, -0.036)))
 FLOWS = [(1990, "L", "LM", "China", 6, D["CN1"]), (2000, "L", "LM", "India", 26, D["IN1"]), (2000, "LM", "UM", "China", 25, D["CN2"]),

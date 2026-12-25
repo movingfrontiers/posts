@@ -136,7 +136,7 @@ year,between_groups,between_countries_within_groups,within_countries,total
 2025,0.4179,0.06013,0.21327,0.69129
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-PARTS = [("within_countries", "Within countries", NAVY), ("between_countries_within_groups", "Between countries,\nwithin income groups", GOLD), ("between_groups", "Between\nincome groups", RED)]
+PARTS = [("within_countries", "Within countries", NAVY), ("between_countries_within_groups", "Between countries,\nwithin income groups", SKY), ("between_groups", "Between\nincome groups", RED)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
@@ -144,7 +144,7 @@ def plot(fig):
         up, tot = 0.0, float(r["total"])
         for c, lab, col in PARTS:
             v = float(r[c]); ax.bar(x, v, 0.62, bottom=up, color=col, lw=0, zorder=3); T(ax, x, up + v / 2, f"{100 * v / tot:.0f}%", "white", (70 if v > 0.1 else 50) * PX, va="center_baseline", zorder=4)
-            if x == 1: T(ax, 1.36, up + v / 2, lab, "#8A6612" if col == GOLD else col, ha="left", linespacing=1.0)
+            if x == 1: T(ax, 1.36, up + v / 2, lab, col, ha="left", linespacing=1.0)
             up += v
         T(ax, x, tot + 0.015, f"{tot:.2f}", INK, 62 * PX, va="bottom")
     ax.set_xlim(-0.42, 2.0); ax.set_ylim(0, 1.06); ax.set_xticks([0, 1]); ax.set_xticklabels([r["year"] for r in ROWS], fontsize=S_LABEL); ax.set_yticks([0, 0.25, 0.5, 0.75, 1])

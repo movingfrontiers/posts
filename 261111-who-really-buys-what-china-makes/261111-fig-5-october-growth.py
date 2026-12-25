@@ -117,10 +117,10 @@ V = [C[k] for k in ORDER]
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     y = np.arange(len(ORDER))
-    cols = [GOLD, GOLD, NAVY, NAVY, SKY]
+    cols = [RED, RED, NAVY, NAVY, SKY]
     ax.barh(y, V, 0.62, color=cols, zorder=3)
     for yi, v, c in zip(y, V, cols):
-        ax.text(v + 0.3, yi, f"{v:.1f}", color=NAVY if c != GOLD else "#8A6410", fontfamily=CALIBRI,
+        ax.text(v + 0.3, yi, f"{v:.1f}", color=NAVY if c != RED else RED, fontfamily=CALIBRI,
                 fontweight="bold", fontsize=S_VALUE, va="center", ha="left")
     ax.set_yticks(y); ax.set_yticklabels(ORDER, fontsize=S_LABEL)
     ax.set_xlim(0, 22); ax.set_ylim(-0.6, len(ORDER) - 0.4)

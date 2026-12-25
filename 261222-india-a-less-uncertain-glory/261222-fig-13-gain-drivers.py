@@ -124,7 +124,7 @@ LOGS = np.vstack([np.log(d / d[0]) / 3 for d in (IE, II, IH)])      # education,
 TOT = LOGS.sum(axis=0)
 SCALE = np.where(TOT != 0, (HDI - HDI[0]) / np.where(TOT == 0, 1, TOT), 0)
 CONT = LOGS * SCALE                                                   # index points, rows sum to HDI change
-NAMES, COLS = ["Education", "Income", "Health"], [NAVY, SKY, GOLD]
+NAMES, COLS = ["Education", "Income", "Health"], [NAVY, SKY, RED]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)

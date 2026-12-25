@@ -133,10 +133,10 @@ SERIES = [("China", CHINA, RED, RED),
           ("Other East Asia", OTHER_EAST_ASIA, GOLD, "#A87A1C"),
           ("Germany and\nNetherlands", GERMANY_NETHERLANDS, SKY, "#3E6FA8"),
           ("Rest of Europe", REST_OF_EUROPE, "#A9C4E6", "#6F93C2"),
-          ("Oil exporters", OIL_EXPORTERS, "#3A8F85", "#2E7A71"),
+          ("Oil exporters", OIL_EXPORTERS, "#2E8B57", "#2E8B57"),
           ("United States", US, NAVY, NAVY),
           ("Other advanced", OTHER_ADVANCED, "#8E7CC3", "#6E5BA8"),
-          ("Emerging and\ndeveloping", EMERGING_DEVELOPING, "#B08B62", "#8A6A45"),
+          ("Emerging and\ndeveloping", EMERGING_DEVELOPING, "#9C6B3F", "#9C6B3F"),
           ("Statistical\ndiscrepancy", DISCREPANCY, "#D3D3D3", "#8A8A8A")]
 
 def plot(fig):

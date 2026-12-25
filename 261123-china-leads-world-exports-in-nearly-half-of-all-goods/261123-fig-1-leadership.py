@@ -203,7 +203,7 @@ D = rows(DATA); X = [int(r["year"]) for r in D]
 def plot(fig):
     ax = fig.add_axes([0.08, 0.07, 0.66, 0.91]); style_axes(ax, yticks=True); bands(ax)
     it = []
-    for c, col, lw in (("Japan", GOLD, 4.5), ("United States", NAVY, 4.5), ("Germany", SKY, 4.5), ("China", RED, 6)):
+    for c, col, lw in (("Japan", NAVY, 4.5), ("United States", GOLD, 4.5), ("Germany", SKY, 4.5), ("China", RED, 6)):
         y = [100 * num(r[c]) / num(r["products"]) for r in D]; line(ax, X, y, col, lw=lw); it.append((y[-1], col, f"{c}  {y[-1]:.0f}"))
     ends(ax, X[-1], it, 2.8); c0 = 100 * num(D[0]["China"]) / num(D[0]["products"]); lab(ax, 1995.6, c0 - 2.6, f"{c0:.0f}", RED)
     ax.set_xlim(1995, 2024.3); ax.set_ylim(0, 50); ax.set_yticks([0, 10, 20, 30, 40, 50]); ax.set_xticks([1995, 2001, 2008, 2018, 2024])

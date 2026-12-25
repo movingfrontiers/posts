@@ -14,6 +14,7 @@ W, H, M, DPI = 2160, 1831, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -236,15 +237,15 @@ def panel(ax, title, series, fmt, ylim, notes, peaks=()):
                         color=tc, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, linespacing=1.0, zorder=7)
     ax.set_xlim(1986, 2051); ax.set_ylim(0, ylim); ax.set_xticks([1990, 2010, 2030, 2050])
     ax.text(0, 1.04, title, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="bottom")
-DARK = "#8A6612"                             # a darker gold, for type on white
+DARK = "#B8860B"                             # a darker shade, for type on white
 def plot(fig):
     a, b = fig.subplots(1, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, wspace=0.11))
-    S = lambda c, k: {"l": ("low_" + c, k, RED, RED), "m": ("middle_" + c, k, GOLD, DARK), "h": ("high_" + c, k, NAVY, NAVY)}
+    S = lambda c, k: {"l": ("low_" + c, k, RED, RED), "m": ("middle_" + c, k, ORANGE, DARK), "h": ("high_" + c, k, NAVY, NAVY)}
     N = [("m", 1987, 1, 62), ("h", 1987, 1, -24), ("m", 2025, -14, 24), ("h", 2025, -14, 22), ("l", 2025, 40, 22),
          ("l", 2050, -1, 24), ("h", 2050, -1, 26)]
     panel(a, "Billions of people", S("income_population_millions", 0.001), lambda v: f"{v:.2f}", 7.6, N + [("l", 1987, 1, 62), ("m", 2050, -1, -36)])
     panel(b, "Percent of world population", S("income_share_of_world_percent", 1), lambda v: f"{v:.0f}%", 95, N + [("l", 1987, 1, -24), ("m", 2050, -1, 30)])
-    key(a, [("Low income", RED, "l"), ("Middle income", GOLD, "l"), ("High income", NAVY, "l")], up=130)
+    key(a, [("Low income", RED, "l"), ("Middle income", ORANGE, "l"), ("High income", NAVY, "l")], up=130)
 
 compose(plot, "Where people live by income group", "Population of each broad income group",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"

@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2410, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -197,7 +198,7 @@ MNP,Northern Mariana Islands,Oceania,Micronesia,H,0.043541,44.01631197558256,0.0
 PLW,Palau,Oceania,Micronesia,H,0.017663,13.298785866075104,0.0262021038204543,0.2312419146864604,0.6263555328510877,0.1162004486419975
 """
 from matplotlib.patches import FancyBboxPatch
-ROWS = list(csv.DictReader(CSV.splitlines())); REGIONS = ["Americas", "Asia", "Europe", "Oceania", "Africa"]; COL = {"L": RED, "LM": GOLD, "UM": SKY, "H": NAVY}
+ROWS = list(csv.DictReader(CSV.splitlines())); REGIONS = ["Americas", "Asia", "Europe", "Oceania", "Africa"]; COL = {"L": RED, "LM": ORANGE, "UM": GREEN, "H": NAVY}
 SHORT = {"Somalia, Fed. Rep.": "Somalia", "Bahamas, The": "Bahamas", "Puerto Rico (U.S.)": "Puerto Rico", "Sint Maarten (Dutch part)": "Sint Maarten", "St. Kitts and Nevis": "St. Kitts & Nevis",
          "St. Martin (French part)": "St. Martin", "Turks and Caicos Islands": "Turks and Caicos", "Virgin Islands (U.S.)": "US Virgin Islands", "St. Vincent and the Grenadines": "St. Vincent & Gren.",
          "Antigua and Barbuda": "Antigua & Barbuda", "British Virgin Islands": "British Virgin Is.", "Brunei Darussalam": "Brunei", "Hong Kong SAR, China": "Hong Kong SAR", "Macao SAR, China": "Macao SAR",
@@ -213,7 +214,7 @@ def plot(fig):
             y = top + i * H
             ax.add_patch(FancyBboxPatch((x, y), W, H - 9, boxstyle="round,pad=0,rounding_size=7", facecolor=COL[d["group"]], edgecolor="none"))
             T(ax, x + W / 2, y + (H - 9) / 2, SHORT.get(d["economy"], d["economy"]), "white", 39 * PX, va="center_baseline")
-    key(ax, [("Low income", RED, "s"), ("Lower-middle income", GOLD, "s"), ("Upper-middle income", SKY, "s"), ("High income", NAVY, "s")], up=36)
+    key(ax, [("Low income", RED, "s"), ("Lower-middle income", ORANGE, "s"), ("Upper-middle income", GREEN, "s"), ("High income", NAVY, "s")], up=36)
 
 compose(plot, "The 46 economies whose living standards are imputed", "Economies with no household survey in the World Bank data, by region, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"

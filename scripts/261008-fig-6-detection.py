@@ -156,9 +156,9 @@ ROWS = list(csv.DictReader(CSV.splitlines()))
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     for i, r in enumerate(ROWS):
-        for x, v, c in ((i - 0.21, float(r["rule_based"]), SKY), (i + 0.21, float(r["machine_learning"]), NAVY)): ax.bar(x, v, 0.4, color=c, lw=0, zorder=3); T(ax, x, v + 0.9, f"{v:.0f}%", c, 60 * PX, va="bottom")
+        for x, v, c in ((i - 0.21, float(r["rule_based"]), NAVY), (i + 0.21, float(r["machine_learning"]), RED)): ax.bar(x, v, 0.4, color=c, lw=0, zorder=3); T(ax, x, v + 0.9, f"{v:.0f}%", c, 60 * PX, va="bottom")
     ax.set_xlim(-0.5, 2.5); ax.set_ylim(0, 86); ax.set_yticks(range(0, 81, 20)); ax.set_xticks(range(3)); ax.set_xticklabels([r["scenario"].replace(", ", ",\n").replace("Pooled ", "Pooled\n") for r in ROWS], fontsize=S_LABEL)
-    key(ax, [("Rule-based monitoring", SKY, "s"), ("Machine learning", NAVY, "s")], y=1.03)
+    key(ax, [("Rule-based monitoring", NAVY, "s"), ("Machine learning", RED, "s")], y=1.03)
 
 compose(plot, "Pooling payment data across borders triples the detection of money laundering", "Percent of money launderers detected under three data scenarios",
         "Source: BIS Innovation Hub (2023), Project Aurora.\n"

@@ -168,14 +168,14 @@ ROWS = list(csv.DictReader(CSV.splitlines()))
 def plot(fig):                                      # the first deflator is 0.746 before rounding, hence the label of +0.7
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     for x, r in enumerate(ROWS):
-        a, d = float(r["real"]), float(r["deflator"]); ax.bar(x, a, 0.8, color=NAVY, lw=0, zorder=3); ax.bar(x, d, 0.8, bottom=a if d > 0 else 0, color=GOLD if d > 0 else RED, lw=0, zorder=3)
+        a, d = float(r["real"]), float(r["deflator"]); ax.bar(x, a, 0.8, color=NAVY, lw=0, zorder=3); ax.bar(x, d, 0.8, bottom=a if d > 0 else 0, color=SKY if d > 0 else RED, lw=0, zorder=3)
         T(ax, x, 1.9, f"{a:.1f}", "white", S_VALUE, va="center_baseline", zorder=4)
         if abs(d) >= 0.5: T(ax, x, (a if d > 0 else 0) + d / 2, "+0.7" if r["quarter"] == "2023Q1" else f"{'+' if d > 0 else '−'}{abs(d):.1f}", "white", 40 * PX, va="center_baseline", zorder=4)
     ax.plot(range(len(ROWS)), [float(r["nominal"]) for r in ROWS], "o-", color=INK, lw=3.2, ms=11, mfc="white", mec=INK, mew=2.6, zorder=6)
     T(ax, 10.2, 7.25, "Nominal growth back\nabove real growth", INK, linespacing=1.05); ax.plot([11.85, 12.8], [7.0, 6.1], color=INK, lw=1.8, zorder=5)
     zero_line(ax); ax.set_xlim(-0.55, 13.55); ax.set_ylim(-1.7, 8.0); ax.set_yticks([0, 2, 4, 6]); ax.set_xticks(range(14)); ax.set_xticklabels(["Q" + r["quarter"][-1] for r in ROWS], fontsize=40 * PX)
     for x, y in ((1.5, 2023), (5.5, 2024), (9.5, 2025), (12.5, 2026)): ax.annotate(str(y), (x, 0), xycoords=("data", "axes fraction"), xytext=(0, -122 * PX), textcoords="offset points", ha="center", va="top", fontfamily=ARIAL, fontweight="bold", fontsize=42 * PX, color=INK, annotation_clip=False)
-    key(ax, [("Real growth", NAVY, "s"), ("Deflator up", GOLD, "s"), ("Deflator down", RED, "s"), ("Nominal growth", INK, "l")], y=1.03)
+    key(ax, [("Real growth", NAVY, "s"), ("Deflator up", SKY, "s"), ("Deflator down", RED, "s"), ("Nominal growth", INK, "l")], y=1.03)
 
 compose(plot, "For the first time in three years, nominal GDP growth exceeded real growth", "China's nominal GDP growth and its two parts, percent, year on year",
         "Source: National Bureau of Statistics of China, quarterly national accounts.\n"

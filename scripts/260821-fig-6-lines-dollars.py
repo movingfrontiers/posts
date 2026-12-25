@@ -15,6 +15,7 @@ W, H, M, DPI = 2160, 2274, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -148,7 +149,7 @@ member,High income,H,USA,88810,2025,most populous,,,linear,2025,"World Bank WDI 
 member,High income,H,Bermuda,139370,2024,highest,,,linear,2025,"World Bank WDI (13 July 2026), GNI per capita, Atlas method; Schellekens 2026"
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-GROUPS = [("H", "High income", NAVY, NAVY), ("UM", "Upper-middle income", SKY, SKY), ("LM", "Lower-middle income", GOLD, "#8A6612"), ("L", "Low income", RED, RED)]
+GROUPS = [("H", "High income", NAVY, NAVY), ("UM", "Upper-middle income", GREEN, GREEN), ("LM", "Lower-middle income", ORANGE, "#B8860B"), ("L", "Low income", RED, RED)]
 EDGE = {"L": (0, 1175), "LM": (1175, 4635), "UM": (4635, 14375), "H": (14375, 143500)}
 MEM = {g: [(r["economy"], float(r["gni_per_capita_atlas_usd"])) for r in ROWS if r["record_type"] == "member" and r["group_code"] == g] for g, *_ in GROUPS}
 

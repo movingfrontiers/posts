@@ -302,10 +302,10 @@ A, C = (np.array([float(r[c]) for r in ROWS]) for c in ("china_imports_from_part
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
-    ax.fill_between(X, C, A, where=A >= C, interpolate=True, color=GOLD, alpha=0.35, lw=0, zorder=1); ax.fill_between(X, C, A, where=A < C, interpolate=True, color=RED, alpha=0.2, lw=0, zorder=1)
+    ax.fill_between(X, C, A, where=A >= C, interpolate=True, color=SKY, alpha=0.35, lw=0, zorder=1); ax.fill_between(X, C, A, where=A < C, interpolate=True, color=RED, alpha=0.2, lw=0, zorder=1)
     for v, c in ((A, NAVY), (C, RED)): ax.plot(X, v, color=c, lw=5.5, solid_capstyle="round", zorder=3)
     T(ax, X[-1] + 0.2, C[-1] + 38, "China's exports\nto Asia", RED, ha="left", linespacing=1.0); T(ax, X[-1] + 0.2, A[-1] - 52, "Asia's exports\nto China", NAVY, ha="left", linespacing=1.0)
-    T(ax, 2014.6, 965, "Asia in surplus\nwith China", "#8A6612", linespacing=1.05); T(ax, 2024.5, 1300, "China in\nsurplus", RED, linespacing=1.05)
+    T(ax, 2014.6, 965, "Asia in surplus\nwith China", "#3E6FA8", linespacing=1.05); T(ax, 2024.5, 1300, "China in\nsurplus", RED, linespacing=1.05)
     for d, up in (("2022-06-01", 1), ("2025-12-01", -1)): i = [r[""] for r in ROWS].index(d); ax.plot(X[i], A[i], "o", color=NAVY, ms=15, zorder=5); T(ax, X[i], A[i] + 26 * up, f"{A[i]:,.0f}", NAVY, S_HEAD, va="bottom" if up > 0 else "top")
     ax.set_xlim(X[0], X[-1] + 0.05); ax.set_ylim(400, 1530); ax.set_yticks([400, 600, 800, 1000, 1200, 1400]); ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}")); ax.set_xticks(range(2014, 2027, 2))
 

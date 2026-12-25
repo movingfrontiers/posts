@@ -136,13 +136,13 @@ Adults who work,284.0,0.335
 "Other adults (older, disabled, carers, unemployed)",150.8,0.178
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-NAMES = ["Children\nunder 18", "Adults\nwho work", "Other\nadults"]; COL = [RED, GOLD, NAVY]
+NAMES = ["Children\nunder 18", "Adults\nwho work", "Other\nadults"]; COL = [RED, SKY, NAVY]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax); left = 0.0
     for r, n, c in zip(ROWS, NAMES, COL):
         v = float(r["millions"]); ax.barh(0, v, 0.8, left=left, color=c, lw=0, zorder=3); T(ax, left + v / 2, 0.06, f"{100 * float(r['share']):.0f}%", "white", 100 * PX, zorder=4); T(ax, left + v / 2, -0.10, f"{v:,.0f} million", "white", S_LABEL, zorder=4, bold=False)
-        T(ax, left + v / 2, 0.43, n, "#8A6612" if c == GOLD else c, 58 * PX, va="bottom", linespacing=1.0); left += v
+        T(ax, left + v / 2, 0.43, n, c, 58 * PX, va="bottom", linespacing=1.0); left += v
     ax.set_xlim(0, left); ax.set_ylim(-0.46, 0.64); ax.set_xticks([0, 200, 400, 600, 800])
 
 compose(plot, "Only a third of the world's extreme poor are workers", "Millions of people living on less than $3.00 a day",

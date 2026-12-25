@@ -119,7 +119,7 @@ DATA = [("Ethiopia", -0.84, 0.95, 0.45, 0.53), ("Kenya", -0.59, 0.98, -0.02, 0.3
         ("Viet Nam", -1.09, 0.91, 0.96, 0.63), ("Brazil", -0.76, 0.81, 0.05, 0.10)]
 ROWS = sorted(DATA, key=lambda r: -r[4])
 MYS = next(r for r in DATA if r[0] == "Malaysia")
-PARTS = [("Technology", RED), ("Demand", NAVY), ("Competitiveness", GOLD)]
+PARTS = [("Technology", RED), ("Demand", NAVY), ("Competitiveness", SKY)]
 
 assert all(r[1] < 0 < r[2] for r in DATA), "technology cut jobs and demand added them, in every economy"
 assert sum(r[4] > 0 for r in DATA) == 9, "jobs grew in 9 of the 11 economies"
@@ -131,7 +131,7 @@ def plot(fig):
     y = np.arange(len(ROWS))[::-1]
     for yi, (name, tech, dem, comp, tot) in zip(y, ROWS):
         neg = pos = 0.0
-        for v, col in ((tech, RED), (dem, NAVY), (comp, GOLD)):
+        for v, col in ((tech, RED), (dem, NAVY), (comp, SKY)):
             if v < 0: ax.barh(yi, v, 0.66, left=neg, color=col, lw=0, zorder=3); neg += v
             else: ax.barh(yi, v, 0.66, left=pos, color=col, lw=0, zorder=3); pos += v
         ax.plot(tot, yi, "D", ms=15, mfc="white", mec=INK, mew=2.6, zorder=5)

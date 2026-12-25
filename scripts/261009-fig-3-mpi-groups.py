@@ -145,7 +145,7 @@ NAMES = {"All in acute multidimensional poverty": "All multi-\ndimensionally poo
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
     for y, r in zip(range(n - 1, -1, -1), ROWS):
-        v = float(r["poor_millions_2024_population"]); c = NAVY if y == n - 1 else RED if "children" in r["group"] or "severe" in r["group"] else GOLD
+        v = float(r["poor_millions_2024_population"]); c = NAVY if y == n - 1 else RED if "children" in r["group"] or "severe" in r["group"] else SKY
         ax.barh(y, v, 0.7, color=c, lw=0, zorder=3); T(ax, v - 14, y, f"{v:,.0f}", "white", 58 * PX, "right", "center_baseline", zorder=4)
     ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([NAMES[r["group"]] for r in ROWS], fontsize=S_LABEL, linespacing=1.05); ax.set_xlim(0, 1210); ax.set_ylim(-0.55, n - 0.45); ax.set_xticks(range(0, 1201, 300)); ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}"))
 

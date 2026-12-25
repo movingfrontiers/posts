@@ -17,6 +17,7 @@ W, H, M, DPI = 2160, 2260, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -349,7 +350,7 @@ GNI = np.array([float(r["gni_per_capita_usd_atlas_2025"]) for r in ROWS])
 POP = np.array([float(r["population_millions_2025"]) for r in ROWS])
 CLS = [GRP[r["income_group_fy27"]] for r in ROWS]
 NAMES = [r["economy"] for r in ROWS]
-COL = {"L": RED, "LM": GOLD, "UM": SKY, "H": NAVY}
+COL = {"L": RED, "LM": ORANGE, "UM": GREEN, "H": NAVY}
 BAND_NAME = {"L": "LOW", "LM": "LOWER\nMIDDLE", "UM": "UPPER\nMIDDLE", "H": "HIGH"}
 TH = (1175, 4635, 14375); TOP = 140000; LO_LOG = 200
 XMAX = {"linear": 146000, "log": 155000}    # a little room beyond Bermuda, the maximum

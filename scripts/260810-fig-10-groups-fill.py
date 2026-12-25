@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2910, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -172,7 +173,7 @@ ribbon,2025-2050,,,MIC,HIC,37,CHINA + 36 -> HIC,yes,China,,,2.253,-0.0962,0.0296
 ribbon,2025-2050,,,HIC,HIC,87,87 stay HIC,yes,United States,,,1.4235,0.0146,,,1.4381,,
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-ORDER = ["HIC", "MIC", "LIC"]; COL = {"LIC": RED, "MIC": GOLD, "HIC": NAVY}
+ORDER = ["HIC", "MIC", "LIC"]; COL = {"LIC": RED, "MIC": ORANGE, "HIC": NAVY}
 YEARS = [2000, 2025, 2050]; COLW = 0.17; GAP = 0.32          # width of a column and space between groups, billions
 SIZE = {(int(r["year"]), r["group"]): float(r["population_bn"]) for r in ROWS if r["row_type"] == "bar"}
 RIB = [dict(t0=int(r["panel"][:4]), o=r["origin"], d=r["destination"], n=int(r["economies"]), big=r["largest_member"], show=r["labelled_on_chart"] == "yes",
@@ -224,7 +225,7 @@ def plot(fig):
         T(ax, k, BASE[y, g] + v / 2, f"{v:.2f}", "white", S_HEAD, zorder=6)
     ax.set_xlim(-COLW / 2, 2 + COLW / 2); ax.set_ylim(-0.12, TOP)
     ax.set_xticks(range(3)); ax.set_xticklabels(["2000\n ", "2025\n ", "2050\nprojected"])
-    key(ax, [("Low income (LIC)", RED, "s"), ("Middle income (MIC)", GOLD, "s"), ("High income (HIC)", NAVY, "s")], y=1.035)
+    key(ax, [("Low income (LIC)", RED, "s"), ("Middle income (MIC)", ORANGE, "s"), ("High income (HIC)", NAVY, "s")], y=1.035)
 
 compose(plot, "How country income groups fill up",
         "Billions of people: at the start (solid) and 25-year growth (pale)",

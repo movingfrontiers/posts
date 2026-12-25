@@ -157,7 +157,7 @@ period,real_gdp_growth,deflator,rmb_change,usd_total
 2023-2025,4.98,-0.73,-2.17,2.08
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-PARTS = [("real_gdp_growth", "Real growth", NAVY), ("deflator", "GDP deflator", GOLD), ("rmb_change", "Renminbi against the dollar", SKY)]
+PARTS = [("real_gdp_growth", "Real growth", NAVY), ("deflator", "GDP deflator", RED), ("rmb_change", "Renminbi against the dollar", SKY)]
 sign = lambda v: f"{'+' if v > 0 else '−'}{abs(v):.1f}"
 FINE = {("2006-2010", "deflator"): "+5.1", ("2016-2020", "rmb_change"): "−2.1"}           # one decimal, rounded from the unrounded averages
 

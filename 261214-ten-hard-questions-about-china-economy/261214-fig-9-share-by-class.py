@@ -252,7 +252,7 @@ EMBED = """year,Chemicals,Commodities,Electronics,"Garments, textiles and footwe
 # scaled to meet the later series in 1995.
 D = list(csv.DictReader(io.StringIO(EMBED))); X = [int(r["year"]) for r in D]
 G = [("Garments, textiles and footwear", "Garments and textiles", GOLD), ("Electronics", "Electronics", NAVY), ("Other manufactures", "Other manufactures", "#7A7A7A"),
-     ("Machinery and other transport", "Machinery", RED), ("Road vehicles", "Road vehicles", "#8E1F12"), ("Chemicals", "Chemicals", SKY)]
+     ("Machinery and other transport", "Machinery", RED), ("Road vehicles", "Road vehicles", "#2E8B57"), ("Chemicals", "Chemicals", SKY)]
 def plot(fig):
     ax = fig.add_axes([0.07, 0.07, 0.66, 0.91]); style_axes(ax, yticks=True); bands(ax); it = []
     for k, n, col in G:

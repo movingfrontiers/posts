@@ -121,7 +121,7 @@ assert (round(RATIO[0]), round(RATIO[-1])) == (12, 8), "the top fifth earned 12 
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
-    for vals, col, name, dy in ((TOP, NAVY, "Top 20 percent", 3.2), (BOT, GOLD, "Bottom 20 percent", 3.2)):
+    for vals, col, name, dy in ((TOP, NAVY, "Top 20 percent", 3.2), (BOT, RED, "Bottom 20 percent", 3.2)):
         ax.plot(YEARS, vals, color=col, lw=6.5, marker="o", ms=11, solid_capstyle="round", zorder=3)
         ax.text(1984 if col == NAVY else 1985.2, vals[0] + dy, name, color=col, fontfamily=CALIBRI, fontweight="bold",
                 fontsize=S_HEAD, ha="left", va="bottom")
