@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2200, 150, 200
+W, H, M, DPI = 2160, 2147, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -179,6 +179,6 @@ def plot(fig):
 compose(plot, "In 1990 the label fitted better, because the world was simply poor", "Percent of each group's population, by fit of the income label, 1990 and 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Each year is measured against its own typicality lines: $4.16, $10.47 and $19.18 in 1990; $3.80, $9.21 and $26.86 in 2025 (2021 PPP a day). Population is above the bars.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

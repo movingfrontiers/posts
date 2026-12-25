@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2310, 150, 200
+W, H, M, DPI = 2160, 2257, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -174,6 +174,6 @@ def plot(fig):
 compose(plot, "As of the 2026 nowcast, the income label fits only five people in ten", "Percent of each group's population, by living standard, 2026 nowcast",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Measured against the 2025 typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). China crosses the high-income threshold in 2026 in the projection of The Great Income Inversion.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

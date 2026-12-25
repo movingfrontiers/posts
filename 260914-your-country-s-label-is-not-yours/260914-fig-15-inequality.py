@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2360, 150, 200
+W, H, M, DPI = 2160, 2053, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -152,6 +152,6 @@ def plot(fig):
 compose(plot, "What the income classification doesn't capture", "Global inequality in daily welfare by level, mean log deviation, 1990 and 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: An exact decomposition that uses the income groups published for each year. The classification captures only inequality between income groups. Within-country inequality is understated because the survey bins are averages.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

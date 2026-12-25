@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2880, 150, 200
+W, H, M, DPI = 2160, 2827, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -324,6 +324,6 @@ def plot(fig):
 compose(plot, "Where the typicality lines come from", "Distribution of daily welfare of the people living in each income group, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Each curve is scaled to the same area. The lines fall where the highest curve changes. The strip shows which group is most typical at each level of welfare.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

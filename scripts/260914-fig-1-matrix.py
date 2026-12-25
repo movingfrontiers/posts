@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2450, 150, 200
+W, H, M, DPI = 2160, 2397, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -172,7 +172,7 @@ def plot(fig):
 
 compose(plot, "The Belíndia matrix", "Millions of people by country income group and living standard, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
-        "Note: Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). Colors are paler further from the diagonal. 8.21 billion people in 218 economies. Belíndia is Edmar Bacha's 1974 fable of a small Belgium inside a large India.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Note: Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). 8.21 billion people in 218 economies. Belíndia is Edmar Bacha's 1974 fable of a small Belgium inside a large India.\n"
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
