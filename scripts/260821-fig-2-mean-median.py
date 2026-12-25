@@ -212,14 +212,19 @@ def plot(fig):
     ax.fill_between([2025.5, 2050], 0, 14.6, color=BAND, lw=0, zorder=0)
     ax.text(2026.3, 14.4, "Projected", color=LABEL, fontfamily=CALIBRI, fontsize=S_VALUE, ha="left", va="top")
     ax.plot([1987, 2050], [1, 1], color=INK, lw=2.6, dashes=(1, 1.6), zorder=1)
-    ax.text(1987.4, 0.85, "1: the median person lives in an economy at the world average", color=LABEL, fontfamily=ARIAL, fontsize=S_TICK, ha="left", va="top")
+    ax.annotate("1: the median person\nlives in an economy at\nthe world average", (1987, 1), (0, 14 * PX), textcoords="offset points", color=LABEL, fontfamily=ARIAL, fontsize=S_TICK, ha="left", va="bottom", linespacing=1.15)
     ax.plot(X[X >= 2025], V[X >= 2025], color=NAVY, lw=4.5, dashes=(2.2, 1.2), zorder=3)
     ax.plot(X[X <= 2025], V[X <= 2025], color=NAVY, lw=5.5, solid_capstyle="round", zorder=4)
-    for y, s, dx, dy, ha, va, ring in ((1987, f"{at(1987):.1f} in 1987", -0.3, -1.35, "left", "top", 0), (1991, f"Peak: {at(1991):.1f} in 1991", 1.1, 0.25, "left", "center", 1),
+    for y, s, dx, dy, ha, va, ring in ((1987, None, 0, 0, "", "", 0), (1991, f"Peak: {at(1991):.1f} in 1991", None, 0.25, "left", "center", 1),
                                        (2012, f"Trough: {at(2012):.1f} in 2012", 2.0, 2.2, "center", "bottom", 1), (2025, f"{at(2025):.1f} in 2025", 0, 0.42, "center", "bottom", 0),
                                        (2050, f"{at(2050):.1f} in 2050", 0, 0.75, "right", "bottom", 0)):
         ax.plot(y, at(y), "o", mfc="white" if ring else NAVY, mec=NAVY, mew=4 if ring else 0, ms=17 if ring else 13, zorder=6, clip_on=False)
-        T(ax, y + dx, at(y) + dy, s, NAVY, ha=ha, va=va)
+        if y == 1991:                                         # label 7 px further right at the size shown in the post
+            ax.annotate(s, (y + 1.1, at(y) + dy), (25 * PX, 0), textcoords="offset points", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha=ha, va=va)
+        elif y == 1987:                                       # label 10 px below the 10 on the axis at the size shown in the post
+            ax.annotate(f"{at(y):.1f}\nin {y}", (y - 0.3, 10), (0, -35 * PX), textcoords="offset points", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="left", va="top", linespacing=1.0)
+        else:
+            T(ax, y + dx, at(y) + dy, s, NAVY, ha=ha, va=va)
     ax.plot([2012.3, 2013.6], [at(2012) + 0.35, at(2012) + 2.1], color=NAVY, lw=1.8, zorder=3)
     ax.set_xlim(1986.4, 2050.6); ax.set_ylim(0, 14.6); ax.set_yticks(range(0, 13, 2)); ax.set_xticks([1990, 2000, 2010, 2020, 2030, 2040, 2050])
 

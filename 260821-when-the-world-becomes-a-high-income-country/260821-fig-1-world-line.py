@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2370, 150, 200
+W, H, M, DPI = 2160, 2620, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -211,6 +211,7 @@ MED = {x: float(r["median_person_country_gni_per_capita_usd"]) for x, r in zip(X
 TH = [[float(r[c]) for r in ROWS] for c in ("threshold_lic_lmic_usd", "threshold_lmic_umic_usd", "threshold_umic_hic_usd")]
 WHO = {x: r["median_person_country"] for x, r in zip(X, ROWS)}
 assert (WHO[1998], WHO[2010], WHO[2020], WHO[2022]) == ("China", "China", "Indonesia", "Indonesia")
+assert all(abs((t[-1] / t[X.index(2025)]) ** (1 / 25) - 1.01244) < 2e-4 for t in TH), "the note gives the growth of the thresholds"
 assert MEAN[2025] < TH[2][X.index(2025)] and MEAN[2026] >= TH[2][X.index(2026)], "the world crosses the line in 2026"
 YLO, YHI = 230, 72000
 
@@ -234,7 +235,6 @@ def plot(fig):
           bbox=dict(boxstyle="round,pad=0.25", facecolor="white" if on_white else INK, edgecolor="none"))
     tag(2024.4, 29500, "2026: the world average\nreaches high income", True, "right")
     tag(1999.8, 545, "1998: China", False, "left"); tag(2011.2, 2750, "2010: China", False, "right"); tag(2020.2, 2750, "2020 to 22: Indonesia", False, "left")
-    tag(1990, 14500, "World GNI per capita", True, "left"); tag(1996.5, 300, "GNI per capita in the median person's country", False, "left")
     for s, col, lo, hi in (("High\nincome", NAVY, TH[2][-1], YHI), ("Upper-\nmiddle\nincome", SKY, TH[1][-1], TH[2][-1]),
                            ("Lower-\nmiddle\nincome", "#8A6612", TH[0][-1], TH[1][-1]), ("Low\nincome", RED, YLO, TH[0][-1])):
         T(ax, 2051, (lo * hi) ** 0.5, s, col, ha="left", linespacing=1.0)
@@ -242,12 +242,19 @@ def plot(fig):
     ax.set_xlim(1987, 2050); ax.set_ylim(YLO, YHI); ax.set_xticks([1990, 2000, 2010, 2020, 2030, 2040, 2050])
     t = [500, 1000, 2000, 5000, 10000, 20000, 50000]
     ax.set_yticks(t); ax.set_yticklabels([f"{v:,}" for v in t]); ax.minorticks_off(); ax.tick_params(axis="y", which="both", length=0)
+    # legend below the axis, laid out in pixels
+    fig.canvas.draw(); box = ax.get_window_extent(); r = fig.canvas.get_renderer(); q, yl = 0, -165 / box.height
+    for s, col, rim in (("World GNI per capita", "white", INK), ("GNI per capita in the median person's country", INK, "white")):
+        ax.plot([q / box.width, (q + 90) / box.width], [yl, yl], transform=ax.transAxes, color=col, lw=5.5, solid_capstyle="round", clip_on=False,
+                path_effects=[pe.Stroke(linewidth=9.5, foreground=rim), pe.Normal()])
+        t = T(ax, (q + 118) / box.width, yl, s, LABEL, ha="left", va="center_baseline", transform=ax.transAxes)
+        q = t.get_window_extent(r).x1 - box.x0 + 80
 
 compose(plot, "World GNI per capita crosses the high-income line in 2026",
         "GNI per capita, US dollars (Atlas method), log scale",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
-        "Note: Everyone counts at their country's average income. The median person lives in the economy where the cumulative population, poorest first, "
-        "reaches half the world. Circles mark threshold crossings. Projections extend each economy's median growth over the decade to 2025.\n"
+        "Note: Projections extend each economy's median growth over the decade to 2025. The threshold lines rise 1.244 percent a year after 2025, "
+        "their median annual increase over the same decade.\n"
         "Read more: movingfrontiers.substack.com/the-world-turns-rich-this-year",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
