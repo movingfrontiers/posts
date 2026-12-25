@@ -152,7 +152,7 @@ def plot(fig):
 compose(plot, "The world has reached Peak Youth",
         "World population by age group, billions",
         "Source: United Nations, World Population Prospects 2024.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 rows = [[y, n, v, "projection" if y >= PROJ_FROM else "estimate"] for n, vals in YOUNG.items() for y, v in zip(YEARS_Y, vals)]
 rows += [[y, n, v, "projection" if y >= PROJ_FROM else "estimate"] for n, vals in OLD.items() for y, v in zip(YEARS_O, vals)]
