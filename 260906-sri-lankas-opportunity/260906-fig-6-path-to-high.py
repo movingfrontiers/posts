@@ -218,7 +218,7 @@ def plot(fig):
         ax.plot(a, [v[x] for x in a], color="white", lw=5, solid_capstyle="round", path_effects=halo, zorder=5)
         ax.plot(p, [v[x] for x in p], color="white", lw=5, dashes=(3, 1.6), dash_capstyle="butt", path_effects=halo, zorder=5)
         def tag(x, y, s, ha="center"):
-            T(ax, x, y, s, "white", 42 * PX, ha, zorder=8, linespacing=1.0, bbox=dict(boxstyle="round,pad=0.22", facecolor=INK, edgecolor="none"))
+            T(ax, x, y, s, INK, 42 * PX, ha, zorder=8, linespacing=1.0, bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="none"))
         marks = [1997, 2018, 2019, 2025]; tag(1999.5, 560, "1997", "left"); tag(2015.5, 8000, "2018", "right"); tag(2019.5, 2350, "2019"); tag(2027.6, 3000, "2025", "left")
         if k:
             hit = next(x for x in X if v[x] >= TH[2][X.index(x)]); assert hit == 2036; marks.append(hit); tag(hit - 1.8, 24500, str(hit), "right")

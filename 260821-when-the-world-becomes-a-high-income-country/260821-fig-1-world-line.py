@@ -229,9 +229,9 @@ def plot(fig):
         ax.plot(p, [d[x] for x in p], color=col, lw=5.5, dashes=(3, 1.6), dash_capstyle="butt", path_effects=halo, zorder=5)
         for x in marks:
             ax.plot(x, d[x], "o", mfc=col, mec=rim, mew=4, ms=16, zorder=7)
-    def tag(x, y, s, dark, ha="center"):
-        T(ax, x, y, s, "white" if dark else INK, ha=ha, zorder=8, linespacing=1.0,
-          bbox=dict(boxstyle="round,pad=0.25", facecolor=INK if dark else "white", edgecolor="none"))
+    def tag(x, y, s, on_white, ha="center"):
+        T(ax, x, y, s, INK if on_white else "white", ha=ha, zorder=8, linespacing=1.0,
+          bbox=dict(boxstyle="round,pad=0.25", facecolor="white" if on_white else INK, edgecolor="none"))
     tag(2024.4, 29500, "2026: the world average\nreaches high income", True, "right")
     tag(1999.8, 545, "1998: China", False, "left"); tag(2011.2, 2750, "2010: China", False, "right"); tag(2020.2, 2750, "2020 to 22: Indonesia", False, "left")
     tag(1990, 14500, "World GNI per capita", True, "left"); tag(1996.5, 300, "GNI per capita in the median person's country", False, "left")
