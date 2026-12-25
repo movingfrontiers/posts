@@ -158,9 +158,9 @@ def plot(fig):
         ax.plot(X[35:], [d[y] for y in X[35:]], color=col, lw=5.5, dashes=(3, 1.6), dash_capstyle="butt", path_effects=halo, zorder=5)
         for y in marks:
             ax.plot(y, d[y], "o", mfc=col, mec=rim, mew=4, ms=18, zorder=7)
-    def tag(x, y, s, dark, ha):
-        ax.text(x, y, s, color="white" if dark else INK, ha=ha, va="center", zorder=8,
-                bbox=dict(boxstyle="round,pad=0.25", facecolor=INK if dark else "white", edgecolor="none"), **V)
+    def tag(x, y, s, on_white, ha):
+        ax.text(x, y, s, color=INK if on_white else "white", ha=ha, va="center", zorder=8,
+                bbox=dict(boxstyle="round,pad=0.25", facecolor="white" if on_white else INK, edgecolor="none"), **V)
     tag(1997.4, 1230, "1999", True, "right"); tag(2008.4, 6300, "2010", True, "right"); tag(2024.2, 21500, "2026", True, "right")
     tag(2008.9, 640, "2007", False, "left"); tag(2037.9, 4050, "2036", False, "left")
     tag(2041.5, 43500, "China", True, "right"); tag(2045.2, 14300, "India", False, "right")
