@@ -1,4 +1,4 @@
-# Figure 3: Two centuries of China and the United States
+# Figure 3: Two centuries of China and the US
 #
 # Maddison Project Database 2023 (Bolt and van Zanden): real GDP, GDP per capita times population, billions of 2011 international dollars.
 # China has no annual estimates for most years before 1950; the line connects the years that exist.
@@ -355,7 +355,7 @@ def plot(fig):
     T(ax, US_LEADS + 3, C[US_LEADS] / 1.4, f"US takes the\nlead, {US_LEADS}", NAVY, ha="left", va="top", linespacing=1.05)
     ax.plot(CN_LEADS, C[CN_LEADS], "o", color=RED, ms=13, zorder=4, mfc="white", mew=3.5)
     T(ax, CN_LEADS - 4, C[CN_LEADS] * 1.7, f"China retakes\nthe lead, {CN_LEADS}", RED, ha="right", va="bottom", linespacing=1.05)
-    for d, col, s, k in ((C, RED, "China, 1.4\ntimes the US", 1.35), (U, NAVY, "United\nStates", 1 / 2.0)):
+    for d, col, s, k in ((C, RED, "China, 1.4\ntimes the US", 1.35), (U, NAVY, "US", 1 / 2.0)):
         ax.plot(2022, d[2022], "o", color=col, ms=13, zorder=4); T(ax, 2027, d[2022] * k, s, col, ha="left", linespacing=1.0)
     ax.set_xlim(1814, 2073); ax.set_ylim(20, 90000); ax.set_xticks(range(1820, 2021, 40))
     ax.set_yticks([100, 1000, 10000]); ax.set_yticklabels(["100", "1,000", "10,000"]); ax.minorticks_off(); ax.tick_params(axis="y", which="both", length=0)
