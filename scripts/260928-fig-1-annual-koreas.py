@@ -177,6 +177,6 @@ def plot(fig):
 compose(plot, "China adds on average half a Korea a year, through boom, bust and deflation", "China's annual increase in GDP, percent of Korea's GDP in the same year",
         "Source: World Bank, World Development Indicators; IMF, World Economic Outlook, April 2026.\n"
         "Note: Current US dollars.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

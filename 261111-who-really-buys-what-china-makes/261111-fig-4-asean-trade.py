@@ -135,7 +135,7 @@ compose(plot, "China's trade with ASEAN runs both ways",
         "Source: General Administration of Customs of China, preliminary release of 10 November 2026.\n"
         "Note: Values in current US dollars. China's imports are valued cif and its exports fob. "
         "The six members shown are those the release reports separately.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
         expl="China's exports to each member (navy) and its imports from them (gold). Imports from Vietnam are up 55 percent.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["partner", "China exports growth (%)", "China imports growth (%)"],

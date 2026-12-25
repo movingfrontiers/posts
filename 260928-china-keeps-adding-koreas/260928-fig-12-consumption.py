@@ -198,6 +198,6 @@ def plot(fig):
 compose(plot, "China's consumption share has risen by seven points since 2010, and still sits far below the US", "Consumption and investment, percent of GDP, 2000 to 2031",
         "Source: IMF, World Economic Outlook, April 2026; author's calculations.\n"
         "Note: Consumption, private and public, is GDP less investment and the current account balance. It also absorbs net income from abroad and is within about a point of the national accounts.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

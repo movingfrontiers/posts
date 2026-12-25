@@ -163,6 +163,6 @@ def plot(fig):
 compose(plot, "Pooling payment data across borders triples the detection of money laundering", "Percent of money launderers detected under three data scenarios",
         "Source: BIS Innovation Hub (2023), Project Aurora.\n"
         "Note: A simulation on synthetic money-laundering data. Cross-border pooling uses privacy-preserving techniques that keep the data in each country.\n"
-        "Read more: movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -214,6 +214,6 @@ def plot(fig):
 compose(plot, "China's surplus is one side of a global imbalance centred on the United States", "Current account balances, percent of world GDP, 2000 to 2031",
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: Other East Asia is Japan, Korea, Taiwan, Singapore and Hong Kong. The rest of the world includes the statistical discrepancy.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

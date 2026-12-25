@@ -176,6 +176,6 @@ def plot(fig):
 compose(plot, "The count of the multidimensionally poor rose in 26 of the 89 countries with trend data", "Change in the number of multidimensionally poor people, millions",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: The twelve largest increases between the two most recent harmonised surveys. Harmonised estimates use the same definitions in both surveys, so they can differ from the headline figures.\n"
-        "Read more: movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "movingfrontiers.substack.com/global-poverty-is-rising-again",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

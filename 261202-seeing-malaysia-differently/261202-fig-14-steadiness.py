@@ -147,7 +147,7 @@ compose(plot, "Slow and steady wins the race",
         "Source: Broadberry and Wallis (2017).\n"
         "Note: 1950 to 2011; income level is GDP per capita. Each bar is the share of years in which economies grew "
         "(or shrank) times their average rate of change in those years. The net is the sum of the two.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["GDP per capita", "contribution of growing years (pp)", "contribution of shrinking years (pp)", "net (pp)"],

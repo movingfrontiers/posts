@@ -149,6 +149,6 @@ def plot(fig):
 compose(plot, "Half the world's extreme poor live in economies affected by conflict or instability", "Millions of people living on less than $3.00 a day, 2025 and 2030",
         "Source: World Bank, Fragility and Conflict (June 2025) and Poverty and Inequality Platform.\n"
         "Note: The 39 economies on the World Bank's 2025 list of fragile and conflict-affected situations, 21 of them in active conflict.\n"
-        "Read more: movingfrontiers.substack.com",
+        "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

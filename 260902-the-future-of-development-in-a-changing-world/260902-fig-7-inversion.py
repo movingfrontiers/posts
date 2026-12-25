@@ -441,7 +441,7 @@ compose(plot, "The world is entering a Great Income Inversion",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, medium variant, from 2026.\n"
         "Note: Projections extend each economy's median growth in GNI per capita over the decade to 2025, with thresholds "
         "rising 1.244 percent a year.\n"
-        "Read more: movingfrontiers.substack.com/reframing-development",
+        "movingfrontiers.substack.com/reframing-development",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for y in YEARS:

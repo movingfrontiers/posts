@@ -137,7 +137,7 @@ def plot(fig):
 
 compose(plot, "Productivity growth has halved",
         "Contributions to China's real GDP growth, percentage points a year",
-        "Source: Penn World Table 10.01; World Bank, World Development Indicators.\nNote: Productivity is total factor productivity, the residual after capital, employment and human capital (skills). The last period ends in 2019, the final year of the Penn World Table.\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: Penn World Table 10.01; World Bank, World Development Indicators.\nNote: Productivity is total factor productivity, the residual after capital, employment and human capital (skills). The last period ends in 2019, the final year of the Penn World Table.\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["period", "start", "end", "GDP growth", "capital", "workers", "skills", "productivity (TFP)", "labour share"], R)

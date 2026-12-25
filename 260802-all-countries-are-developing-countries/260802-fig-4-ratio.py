@@ -162,6 +162,6 @@ compose(plot, "Non-Western media favor \"developed\" over \"high income\" more s
         "\"Developed country\" stories per \"high-income country\" story, 2016 to 2026",
         "Source: Media Cloud story index, January 2016 to July 2026.\n"
         "Note: The dotted line marks parity. TASS used the high-income term in only 10 stories over the whole decade.\n"
-        "Read more: movingfrontiers.substack.com/all-countries-are-developing-countries",
+        "movingfrontiers.substack.com/all-countries-are-developing-countries",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["outlet", "developed_stories_per_high_income_story_2016_2026", "bar_length_in_figure"], DATA)

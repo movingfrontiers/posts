@@ -311,6 +311,6 @@ def plot(fig): lines(fig, {"VEN": "Venezuela", "SYR": "Syria", "AFG": "Afghanist
 
 compose(plot, "The ten countries with the weakest change in social progress since 2011", "Social Progress Index and its change in points, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
-        "Read more: movingfrontiers.substack.com/social-progress-index",
+        "movingfrontiers.substack.com/social-progress-index",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

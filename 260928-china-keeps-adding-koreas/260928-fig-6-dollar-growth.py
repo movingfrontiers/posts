@@ -178,6 +178,6 @@ def plot(fig):
 compose(plot, "Prices and the currency added nine points to China's dollar growth in the late 2000s and took three away after 2022", "Average annual growth of China's GDP in US dollars, percent",
         "Source: World Bank, World Development Indicators, July 2026 release.\n"
         "Note: Log changes, so the three parts add up to the total. Appreciation of the renminbi is positive. The periods start in 1996, after the exchange rate was unified in 1994; the last five years are split at 2022.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

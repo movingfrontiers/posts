@@ -166,6 +166,6 @@ def plot(fig):
 compose(plot, "When every child was tested, the share of Black and Hispanic children identified as gifted tripled", "Percent of children identified as gifted in a Florida school district",
         "Source: Card and Giuliano (2016), PNAS 113(48); Dynarski (2016).\n"
         "Note: The standards for eligibility did not change. Low-income students, English learners and girls had also been under-referred. The district suspended screening in 2010 during budget cuts.\n"
-        "Read more: movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

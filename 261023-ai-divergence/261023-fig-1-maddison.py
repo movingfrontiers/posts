@@ -1,332 +1,383 @@
-"""261023-fig-1-maddison.py
-
-Self-contained: the Moving Frontiers house style, the data and the chart in one file. Run it with
-matplotlib, numpy, pandas and Pillow available:
-
-    python 261023-fig-1-maddison.py
-
-It writes 261023-fig-1-maddison.png and 261023-fig-1-maddison.csv into the working directory.
-
-GDP per capita of seven world regions as a percent of the Western offshoots (US, Canada, Australia
-and New Zealand), 1820 to 2022, with the 40 percent line.
-
-DATA
-Maddison Project Database 2023 (Bolt and van Zanden) regional aggregates, real GDP per capita in
-constant 2011 international dollars, as exported by Our World in Data. Embedded below.
-"""
-import io, os
+# Figure 1: GDP per capita relative to the Western offshoots, 1820 to 2022
+#
+# Bolt and van Zanden, Maddison Project Database 2023: regional aggregates as published, constant 2011 international dollars.
+# ---- house style (inlined) -------------------------------------------------
+import csv, os, sys
 import numpy as np
-import pandas as pd
-
-# ======================================================================
-# HOUSE STYLE (inlined)
-# ======================================================================
-# ==== Moving Frontiers house style (house_style.py) ====
-"""Moving Frontiers house style.
-
-Set in October 2026 with the "Drivers of social progress" chart. Plot in matplotlib with the
-helpers below, then compose() lays out title, unit line, explainer, plot, caption and wordmark on a fixed
-canvas in PIL, fitting the plot height so everything fills the frame, and verify() asserts margins and
-gaps from the rendered pixels.
-
-Design rules
-- Two typefaces: Arial (Liberation Sans) for title, unit line, explainer, axis ticks, axis title and caption;
-  Calibri (Carlito) for category labels, data values and legends.
-- Navy for the main series, red for the contrast series; light navy-grey bands to group or highlight rows.
-- No gridlines. Dotted reference line at zero. Bottom axis only, outward ticks. No left spine.
-- Wordmark "Moving Frontiers" in bold navy, right-aligned, ink bottom level with the caption's last line
-  The caption wraps in the column to its left.
-- Every gap is measured ink to ink; 150 px of white margin on all sides.
-Canvas defaults to LinkedIn 4:5 portrait (2160 x 2700); pass W, H to compose() for other formats.
-"""
-import os, numpy as np
-import matplotlib; matplotlib.use('Agg')
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
-from matplotlib.patches import Rectangle
-from matplotlib.transforms import blended_transform_factory
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-# ---------------- canvas and spacing (px) ----------------
-W, H = 2160, 2700                 # LinkedIn 4:5 portrait
-M = 150                           # white margin on every side
-DPI = 200; PX = 72/DPI            # points per pixel, for matplotlib font sizes
-GAP_TITLE_UNIT = 34               # title ink to unit-line ink
-GAP_UNIT_EXPL = 22                # unit line to explainer
-GAP_HEAD_PLOT = 70                # last header line to highest plot ink
-GAP_PLOT_CAP = 70                 # lowest plot ink to caption ink (absorbs the few px of fitting residual)
-GAP_CAP_MARK = 90                 # horizontal clearance between caption column and wordmark
-
-# ---------------- colours ----------------
-NAVY, RED = '#0B2265', '#D0412F'          # main and contrast series
-SKY, GOLD = '#5B8FCC', '#C9962B'          # third and fourth series, when needed
-INK, GREY_TXT, LABEL = '#111111', '#555555', '#333333'
-BAND = '#E6EAF2'                          # light navy-grey row band
-TITLE_RGB, UNIT_RGB, EXPL_RGB, CAP_RGB = (17,17,17), (34,34,34), (95,95,95), (95,95,95)
-def palette(n):
-    assert 1 <= n <= 4, n
-    return [NAVY, RED, SKY, GOLD][:n]
-
-# ---------------- type sizes (px) ----------------
-T_TITLE, T_UNIT, T_EXPL, T_CAP, T_MARK = 92, 54, 42, 37, 66      # PIL layer
-T_HDR, T_LAB, T_VAL, T_TICK, T_XLAB, T_LEG = 54, 46, 47, 42, 46, 46   # matplotlib layer
-LS_TITLE, LS_UNIT, LS_EXPL, LS_CAP = 1.18, 1.3, 1.42, 1.42           # line spacing, multiples of size
-MARK = 'Moving Frontiers'
-
-# ---------------- fonts ----------------
-# Arial and Calibri, or their metric-compatible open twins (Liberation Sans, Carlito), searched
-# in the usual Linux, macOS and Windows font folders. If neither is installed the chart still
-# renders in DejaVu Sans, which ships with matplotlib, though line breaks may then differ.
-FONT_DIRS = ['/usr/share/fonts/truetype/liberation/', '/usr/share/fonts/truetype/crosextra/',
-             '/Library/Fonts/', '/System/Library/Fonts/Supplemental/', os.path.expanduser('~/Library/Fonts/'),
-             'C:/Windows/Fonts/']
-def _find(names, bold=False):
-    for d in FONT_DIRS:
-        for n in names:
-            if os.path.exists(os.path.join(d, n)): return os.path.join(d, n)
-    hits = {os.path.basename(f): f for f in fm.findSystemFonts()}
+W, H, M, DPI = 2160, 2320, 150, 200
+PX = 72 / DPI
+GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
+NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
+T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
+def _font(*names):
+    # first font file found on this machine; matplotlib's own DejaVu Sans is the last resort, so the script always runs
+    have = {os.path.basename(p).lower(): p for p in fm.findSystemFonts()}
     for n in names:
-        if n in hits: return hits[n]
-    return os.path.join(matplotlib.get_data_path(), 'fonts', 'ttf', 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')
-F_ARIAL   = _find(['LiberationSans-Regular.ttf', 'Arial.ttf', 'arial.ttf'])
-F_ARIAL_B = _find(['LiberationSans-Bold.ttf', 'Arial Bold.ttf', 'arialbd.ttf'], bold=True)
-F_CAL     = _find(['Carlito-Regular.ttf', 'Calibri.ttf', 'calibri.ttf'])
-F_CAL_B   = _find(['Carlito-Bold.ttf', 'Calibri Bold.ttf', 'calibrib.ttf'], bold=True)
-for _f in (F_ARIAL, F_ARIAL_B, F_CAL, F_CAL_B): fm.fontManager.addfont(_f)
-P_ARIAL, P_ARIAL_B = fm.FontProperties(fname=F_ARIAL), fm.FontProperties(fname=F_ARIAL_B)
-P_CAL, P_CAL_B = fm.FontProperties(fname=F_CAL), fm.FontProperties(fname=F_CAL_B)
-def cal(px, bold=False):   return dict(fontproperties=P_CAL_B if bold else P_CAL, fontsize=px*PX)
-def arial(px, bold=False): return dict(fontproperties=P_ARIAL_B if bold else P_ARIAL, fontsize=px*PX)
+        if n.lower() in have:
+            return have[n.lower()]
+    return os.path.join(matplotlib.get_data_path(), "fonts", "ttf", names[-1])
+F_REG = _font("LiberationSans-Regular.ttf", "Arial.ttf", "DejaVuSans.ttf")
+F_BOLD = _font("LiberationSans-Bold.ttf", "Arial Bold.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf")
+F_CAL = _font("Carlito-Regular.ttf", "Calibri.ttf", "DejaVuSans.ttf")
+F_CALB = _font("Carlito-Bold.ttf", "Calibri Bold.ttf", "calibrib.ttf", "DejaVuSans-Bold.ttf")
+for f in (F_REG, F_BOLD, F_CAL, F_CALB):
+    fm.fontManager.addfont(f)
+ARIAL, CALIBRI = (fm.FontProperties(fname=f).get_name() for f in (F_REG, F_CAL))
+S_TICK, S_LABEL, S_VALUE, S_HEAD = 42 * PX, 46 * PX, 47 * PX, 54 * PX
+plt.rcParams.update({"font.family": ARIAL, "font.size": S_TICK, "axes.unicode_minus": False,
+                     "text.parse_math": False})
 
-# ---------------- matplotlib helpers ----------------
-def new_fig(w_px, h_px):
-    return plt.figure(figsize=(w_px/DPI, h_px/DPI), dpi=DPI)
-
-def style_axes(ax, axis='x', xlabel=None):
-    """Axis treatment: bottom spine only, outward ticks, Arial tick labels, bold Arial axis title.
-    axis='x' for horizontal bars (value axis at the bottom); axis='y' keeps a left value axis instead."""
-    for sp in ('top', 'right', 'left') if axis == 'x' else ('top', 'right'):
-        ax.spines[sp].set_visible(False)
-    for sp in ('bottom',) if axis == 'x' else ('bottom', 'left'):
-        ax.spines[sp].set_color(INK); ax.spines[sp].set_linewidth(1.6)
+def style_axes(ax, yticks=False):
     ax.grid(False)
-    ax.tick_params(axis='both', direction='out', length=12, width=1.6, color=INK, pad=10)
-    if axis == 'x': ax.set_yticks([])
-    for t in ax.get_xticklabels() + ax.get_yticklabels():
-        t.set_fontproperties(P_ARIAL); t.set_fontsize(T_TICK*PX); t.set_color('#222')
-    if xlabel: ax.set_xlabel(xlabel, color=INK, labelpad=16, **arial(T_XLAB, bold=True))
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(INK); ax.spines["bottom"].set_linewidth(1.6)
+    ax.tick_params(axis="x", direction="out", length=12, width=1.6, pad=10, colors=INK, labelsize=S_TICK)
+    ax.tick_params(axis="y", length=0, pad=10, colors=LABEL, labelsize=S_TICK)
+    if not yticks:
+        ax.set_yticks([])
 
-def set_ticks(ax, ticks, axis='x', fmt='{:g}'):
-    """Set ticks with hyphen-minus labels and re-apply tick fonts."""
-    (ax.set_xticks if axis == 'x' else ax.set_yticks)(ticks)
-    (ax.set_xticklabels if axis == 'x' else ax.set_yticklabels)([fmt.format(v) for v in ticks])
-    for t in (ax.get_xticklabels() if axis == 'x' else ax.get_yticklabels()):
-        t.set_fontproperties(P_ARIAL); t.set_fontsize(T_TICK*PX); t.set_color('#222')
+def zero_line(ax, x0=None, x1=None):
+    lo, hi = ax.get_xlim()
+    ax.plot([lo if x0 is None else x0, hi if x1 is None else x1], [0, 0], color=INK, lw=2.6,
+            dashes=(1, 1.6), zorder=1)
+    ax.set_xlim(lo, hi)
 
-def zero_line(ax, at=0, axis='x', span=None):
-    """Dotted reference line. span=(lo, hi) in data units limits its length; use it when the
-    line would otherwise be the outermost ink, since where the last dot falls shifts the plot's ink edge
-    by up to a dot period and stops compose() from fitting the plot height."""
-    kw = dict(colors=INK, lw=2.6, linestyles=[(0, (1, 1.6))], zorder=4)
-    if span is None:
-        lo, hi = (ax.get_ylim() if axis == 'x' else ax.get_xlim())
-    else:
-        lo, hi = span
-    (ax.vlines if axis == 'x' else ax.hlines)(at, lo, hi, **kw)
+def _wrap(d, text, font, width):
+    out = []
+    for para in text.split("\n"):
+        line = ""
+        for w in para.split(" "):
+            t = (line + " " + w).strip()
+            if d.textlength(t, font=font) <= width or not line:
+                line = t
+            else:
+                out.append(line); line = w
+        out.append(line)
+    return "\n".join(out)
 
-def band(fig, ax, y, half=0.5, color=BAND):
-    """Full-width shaded band behind row y (data units on ax, full figure width).
-    Puts the axes above the band and makes its background transparent so bars stay visible."""
-    tr = blended_transform_factory(fig.transFigure, ax.transData)
-    fig.patches.append(Rectangle((0, y-half), 1, 2*half, transform=tr, facecolor=color, edgecolor='none', zorder=0))
-    ax.set_zorder(1); ax.patch.set_alpha(0)
+def _block(d, text, font, ls, y, fill, x=M, draw=True):
+    sp = (ls - 1) * font.size
+    b = d.multiline_textbbox((0, 0), text, font=font, spacing=sp)
+    if draw:
+        d.multiline_text((x - b[0], y - b[1]), text, font=font, spacing=sp, fill=fill)
+    return int(round(y + (b[3] - b[1])))
 
 def _ink(im):
-    arr = np.array(im.convert('L')); ys, xs = np.where(arr < 250); return xs.min(), ys.min(), xs.max(), ys.max()
+    return ImageChops.difference(im.convert("RGB"), Image.new("RGB", im.size, "white")).getbbox()
 
-def render(fig, path='_mf_plot.png'):
-    """Save the figure and return its ink-cropped PIL image."""
-    fig.savefig(path, dpi=DPI, facecolor='white'); plt.close(fig)
-    P = Image.open(path).convert('RGB'); x0, y0, x1, y1 = _ink(P); P = P.crop((x0, y0, x1+1, y1+1))
-    os.remove(path); return P
+def compose(plot_fn, title, unit, caption, out, expl=None):
+    canvas = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(canvas)
+    ft, fu, fe = ImageFont.truetype(F_BOLD, 92), ImageFont.truetype(F_REG, 54), ImageFont.truetype(F_REG, 42)
+    fc, fw = ImageFont.truetype(F_REG, 37), ImageFont.truetype(F_BOLD, 48)
+    cw = W - 2 * M
+    y = _block(d, _wrap(d, title, ft, cw), ft, 1.18, M, T_TITLE)
+    y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
+    if expl:
+        y = _block(d, _wrap(d, expl, fe, cw), fe, 1.42, y + GAP_UNIT_EXPL, T_SOFT)
+    mark = "Moving Frontiers"
+    mb = d.textbbox((0, 0), mark, font=fw)
+    cap = _wrap(d, caption, fc, cw - GAP_CAP_MARK - (mb[2] - mb[0]))
+    ch = _block(d, cap, fc, 1.42, 0, T_SOFT, draw=False)
+    cap_top = int(H - M - ch)
+    _block(d, cap, fc, 1.42, cap_top, T_SOFT)
+    d.text((int(W - M - mb[2]), int(H - M - mb[3])), mark, font=fw, fill=NAVY)
+    top, th = y + GAP_HEAD_PLOT, cap_top - GAP_PLOT_CAP - (y + GAP_HEAD_PLOT)
+    fw_in, fh_in = cw / DPI, th / DPI
+    tmp = out + ".tmp.png"
+    for _ in range(12):
+        fig = plt.figure(figsize=(fw_in, fh_in), dpi=DPI)
+        plot_fn(fig)
+        fig.savefig(tmp, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+        im = Image.open(tmp).convert("RGB"); b = _ink(im)
+        iw, ih = b[2] - b[0], b[3] - b[1]
+        if 0 <= cw - iw <= 2 and 0 <= th - ih <= 8:
+            break
+        fw_in += (cw - 1 - iw) / DPI; fh_in += (th - 3 - ih) / DPI
+    assert iw <= cw, "the plot must fit the text width"
+    canvas.paste(im.crop(b), (M, top)); os.remove(tmp)
+    canvas.save(out, dpi=(DPI, DPI))
+    verify(out, top, ih, cap_top)
 
-# ---------------- PIL layout ----------------
-def _wrap(text, f, width):
-    out = []
-    for para in text.split('\n'):
-        cur = ''
-        for w in para.split():
-            t = (cur+' '+w).strip(); b = f.getbbox(t, anchor='la')
-            if b[2]-b[0] <= width: cur = t
-            else: out.append(cur); cur = w
-        out.append(cur)
-    return out
+def verify(out, top, ih, cap_top):
+    b = _ink(Image.open(out))
+    assert b[0] == M and b[1] == M and b[3] == H - M and b[2] <= W - M, ("margins", b)
+    assert 0 <= cap_top - (top + ih) - GAP_PLOT_CAP <= 8, ("plot to caption gap", cap_top - top - ih)
 
-def _block(text, f, ls, width, col):
-    L = _wrap(text, f, width); lh = round(f.size*ls); top = bot = None
-    for i, ln in enumerate(L):
-        b = f.getbbox(ln, anchor='la'); t, bo = i*lh+b[1], i*lh+b[3]
-        top = t if top is None else min(top, t); bot = bo if bot is None else max(bot, bo)
-    return dict(lines=L, font=f, col=col, lh=lh, top=top, h=bot-top)
+def write_csv(path, header, rows):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(header); w.writerows(rows)
 
-def compose(plot_fn, title, unit, caption, out, expl=None, W=W, H=H, title_lines=None, mark=MARK):
-    """Lay out a finished chart on a fixed W x H canvas and save it to `out`.
-    plot_fn(w_px, h_px) returns a matplotlib figure of that size; compose() searches h_px until the plot's
-    ink height fills what the header and caption leave, takes the closest fit not above the target, and
-    gives the leftover pixels to the plot-caption gap. Returns the PIL image."""
-    BW = W - 2*M
-    FT, FU = ImageFont.truetype(F_ARIAL_B, T_TITLE), ImageFont.truetype(F_ARIAL, T_UNIT)
-    FE, FC, FM = ImageFont.truetype(F_ARIAL, T_EXPL), ImageFont.truetype(F_ARIAL, T_CAP), ImageFont.truetype(F_ARIAL_B, T_MARK)
-    mb = FM.getbbox(mark, anchor='la'); cap_w = BW - (mb[2]-mb[0]) - GAP_CAP_MARK
-    head = [(_block(title, FT, LS_TITLE, BW, TITLE_RGB), 0), (_block(unit, FU, LS_UNIT, BW, UNIT_RGB), GAP_TITLE_UNIT)]
-    if expl: head.append((_block(expl, FE, LS_EXPL, BW, EXPL_RGB), GAP_UNIT_EXPL))
-    cap = _block(caption, FC, LS_CAP, cap_w, CAP_RGB)
-    if title_lines: assert len(head[0][0]['lines']) == title_lines, head[0][0]['lines']
-    target = H - 2*M - sum(b['h'] + g for b, g in head) - GAP_HEAD_PLOT - GAP_PLOT_CAP - cap['h']
+HERE = os.path.dirname(os.path.abspath(__file__))
+# ---- end house style -------------------------------------------------------
+NAME = "261023-fig-1-maddison"
+def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
+    """Label inside the plot, in the house label font."""
+    return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
+                   ha=ha, va=va, **k)
 
-    best = None; h = target + 20.0; step = 1.0
-    for _ in range(40):
-        P = render(plot_fn(BW, h))
-        assert P.width <= BW, f'plot ink {P.width}px wider than content width {BW}px'
-        if P.height <= target and (best is None or P.height > best.height): best = P
-        if P.height == target: break
-        if P.height > target: step *= 0.6          # overshot: approach in smaller steps
-        h += 0.6*(target - P.height) + (0.4*step if P.height < target else -0.4*step)
-    P = best; assert P is not None and target - P.height <= 8, (None if P is None else P.height, target)
-    gap_cap = GAP_PLOT_CAP + target - P.height
+def save_csv(text):
+    """Write the embedded data next to the figure."""
+    with open(os.path.join(HERE, NAME + ".csv"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
-    C = Image.new('RGB', (W, H), 'white'); dr = ImageDraw.Draw(C)
-    def draw(b, y):
-        for i, ln in enumerate(b['lines']):
-            dr.text((M - b['font'].getbbox(ln, anchor='la')[0], y - b['top'] + i*b['lh']), ln,
-                    font=b['font'], fill=b['col'], anchor='la')
-        return y + b['h']
-    y = M
-    for b, g in head: y = draw(b, y + g)
-    plot_y = y + GAP_HEAD_PLOT; C.paste(P, (M, plot_y))
-    cap_bot = draw(cap, plot_y + P.height + gap_cap)
-    dr.text((W - M - mb[2], cap_bot - mb[3]), mark, font=FM, fill=NAVY, anchor='la')
-    verify(C, plot_y, P.height, cap_w, gap_cap)
-    C.save(out, optimize=True); return C
-
-def verify(C, plot_y, plot_h, cap_w, gap_cap):
-    """Assert margins and gaps from the rendered pixels."""
-    W, H = C.size
-    A = np.array(C.convert('L')) < 250; rws = np.where(A.any(axis=1))[0]; cols = np.where(A.any(axis=0))[0]
-    assert rws.min() == M and H-1-rws.max() == M, ('top/bottom margin', rws.min(), H-1-rws.max())
-    assert cols.min() == M and W-1-cols.max() >= M-1, ('left/right margin', cols.min(), W-1-cols.max())
-    runs = np.split(rws, np.where(np.diff(rws) > 1)[0]+1); pb = plot_y + plot_h - 1
-    head_bot = max(r[-1] for r in runs if r[-1] < plot_y)
-    capcol = np.where(A[:, M:M+cap_w].any(axis=1))[0]; cap_top = capcol[capcol > pb].min()
-    assert plot_y - head_bot - 1 == GAP_HEAD_PLOT, ('header-plot gap', plot_y - head_bot - 1)
-    assert cap_top - pb - 1 == gap_cap, ('plot-caption gap', cap_top - pb - 1)
-# ==== end of house style ====
-
-import sys
-mf = sys.modules[__name__]        # the chart code below refers to the style as mf.*
-
-# Pack settings shared by the three charts
-mf.T_TITLE = 66                    # title size: the largest at which the pack's titles fit two lines
-mf.T_MARK = round(66*0.7)          # wordmark 30% smaller than the house size
-mf.M = round(150*0.3)              # white margin 70% smaller than the house 150 px
-URL = 'movingfrontiers.substack.com/ai-divergence'
-
-# One region palette for charts 1 and 2, from the house colours (navy, sky, red, gold) and their tints
-REGCOL = {"Western offshoots":"#0B2265","Western Europe":"#5B8FCC","Eastern Europe":"#9DBCE3","East Asia":"#D0412F",
-          "Middle East and North Africa":"#E9998A","Latin America":"#8C6A1C","South and South East Asia":"#C9962B",
-          "Sub Saharan Africa":"#4A4A4A","Pacific islands (no Maddison region)":"#C8C8C8"}
-
-# ======================================================================
-# DATA
-# ======================================================================
-RAW = """\
-Year,Western offshoots,Western Europe,East Asia,Eastern Europe,Middle East and North Africa,Latin America,South and South East Asia,Sub Saharan Africa
-1820,2513.0454,2170.7048,911.1599,1044.5385,885.8996,956.9071,919.2012,1188.0
-1830,2886.7632,2314.693,846.0,,,925.0,934.8959,
-1840,3167.8643,2528.1648,849.0,,,1081.0,938.7899,
-1850,3474.4102,2670.193,899.6576,1290.5618,,1067.8584,926.9601,
-1860,4214.441,3028.8774,,,,1588.0,888.649,
-1870,4647.454,3287.7605,993.6216,1518.355,1085.2244,1292.8846,850.245,1286.0
-1880,6019.124,3584.9082,,,,1441.5989,1062.8734,
-1890,6480.9556,4079.0337,1048.869,1582.6404,,1672.813,957.0396,
-1900,7740.8506,4724.0073,1086.2826,2015.9938,,1713.7573,997.5472,
-1910,9354.691,5121.3467,1056.0726,2240.678,,2189.3704,1144.2612,1687.8292
-1920,9741.423,4869.033,1215.6156,1374.9872,,2332.3687,1117.5267,
-1930,10297.123,6389.672,1296.0483,2506.88,1600.0,2687.6016,1308.0571,
-1940,11620.501,7160.773,1496.2766,3216.907,2146.0,2984.4153,1261.4373,
-1950,14773.206,7239.914,1109.4408,4133.084,2287.5552,3678.346,1069.7146,1326.6232
-1960,17471.514,10928.713,1725.5217,5865.5776,3102.628,4698.2524,1294.9343,1578.2007
-1970,23209.65,16096.743,3030.772,8330.067,4790.016,6193.1772,1545.8779,1968.3627
-1980,28786.756,20870.26,4191.3184,9783.951,6731.1772,8611.507,1897.4258,2036.6299
-1990,35619.383,25367.219,6089.8413,10091.273,6431.515,8054.83,2573.6833,1812.6813
-2000,44321.316,32593.166,8152.877,8833.693,9658.656,10132.75,3427.3994,2009.1904
-2010,48083.18,37420.33,12862.345,16320.271,16565.371,13356.442,5364.828,3204.6519
-2015,51453.055,38740.285,16298.285,18062.734,18401.537,14328.678,6704.329,3523.8147
-2016,51890.56,39299.83,17048.79,18301.775,18831.977,14074.377,7084.0864,3477.2732
-2017,52692.227,40116.637,17909.393,18917.457,19067.09,14102.67,7407.7363,3474.0273
-2018,53866.645,40640.984,18785.072,19560.426,19221.93,14103.097,7778.0244,3480.8083
-2019,54730.81,41090.758,19580.744,20051.041,19088.29,13957.887,8027.9653,3488.1553
-2020,52617.65,38162.535,19749.514,19578.574,18227.408,12865.496,7590.1543,3335.987
-2021,55576.02,40164.14,21157.305,20696.99,19162.693,13610.789,7983.717,3398.5784
-2022,56567.887,41323.023,21728.52,20656.266,19874.799,14028.038,8377.074,3436.5957
+CSV = """\
+year,region,gdp_per_capita_2011_intl_usd,pct_of_western_offshoots
+1820,Western offshoots,2513.0454,100.0
+1820,Western Europe,2170.7048,86.3775
+1820,East Asia,911.1599,36.2572
+1820,Eastern Europe,1044.5385,41.5646
+1820,Middle East and North Africa,885.8996,35.252
+1820,Latin America,956.9071,38.0776
+1820,South and South East Asia,919.2012,36.5772
+1820,Sub Saharan Africa,1188.0,47.2733
+1830,Western offshoots,2886.7632,100.0
+1830,Western Europe,2314.693,80.183
+1830,East Asia,846.0,29.3062
+1830,Eastern Europe,,
+1830,Middle East and North Africa,,
+1830,Latin America,925.0,32.0428
+1830,South and South East Asia,934.8959,32.3856
+1830,Sub Saharan Africa,,
+1840,Western offshoots,3167.8643,100.0
+1840,Western Europe,2528.1648,79.8066
+1840,East Asia,849.0,26.8004
+1840,Eastern Europe,,
+1840,Middle East and North Africa,,
+1840,Latin America,1081.0,34.1239
+1840,South and South East Asia,938.7899,29.6348
+1840,Sub Saharan Africa,,
+1850,Western offshoots,3474.4102,100.0
+1850,Western Europe,2670.193,76.8531
+1850,East Asia,899.6576,25.8938
+1850,Eastern Europe,1290.5618,37.1448
+1850,Middle East and North Africa,,
+1850,Latin America,1067.8584,30.735
+1850,South and South East Asia,926.9601,26.6796
+1850,Sub Saharan Africa,,
+1860,Western offshoots,4214.441,100.0
+1860,Western Europe,3028.8774,71.869
+1860,East Asia,,
+1860,Eastern Europe,,
+1860,Middle East and North Africa,,
+1860,Latin America,1588.0,37.68
+1860,South and South East Asia,888.649,21.0858
+1860,Sub Saharan Africa,,
+1870,Western offshoots,4647.454,100.0
+1870,Western Europe,3287.7605,70.7433
+1870,East Asia,993.6216,21.3799
+1870,Eastern Europe,1518.355,32.6707
+1870,Middle East and North Africa,1085.2244,23.3509
+1870,Latin America,1292.8846,27.8192
+1870,South and South East Asia,850.245,18.2949
+1870,Sub Saharan Africa,1286.0,27.6711
+1880,Western offshoots,6019.124,100.0
+1880,Western Europe,3584.9082,59.5586
+1880,East Asia,,
+1880,Eastern Europe,,
+1880,Middle East and North Africa,,
+1880,Latin America,1441.5989,23.9503
+1880,South and South East Asia,1062.8734,17.6583
+1880,Sub Saharan Africa,,
+1890,Western offshoots,6480.9556,100.0
+1890,Western Europe,4079.0337,62.9388
+1890,East Asia,1048.869,16.1839
+1890,Eastern Europe,1582.6404,24.4199
+1890,Middle East and North Africa,,
+1890,Latin America,1672.813,25.8112
+1890,South and South East Asia,957.0396,14.767
+1890,Sub Saharan Africa,,
+1900,Western offshoots,7740.8506,100.0
+1900,Western Europe,4724.0073,61.027
+1900,East Asia,1086.2826,14.0331
+1900,Eastern Europe,2015.9938,26.0436
+1900,Middle East and North Africa,,
+1900,Latin America,1713.7573,22.1391
+1900,South and South East Asia,997.5472,12.8868
+1900,Sub Saharan Africa,,
+1910,Western offshoots,9354.691,100.0
+1910,Western Europe,5121.3467,54.7463
+1910,East Asia,1056.0726,11.2892
+1910,Eastern Europe,2240.678,23.9525
+1910,Middle East and North Africa,,
+1910,Latin America,2189.3704,23.404
+1910,South and South East Asia,1144.2612,12.232
+1910,Sub Saharan Africa,1687.8292,18.0426
+1920,Western offshoots,9741.423,100.0
+1920,Western Europe,4869.033,49.9828
+1920,East Asia,1215.6156,12.4788
+1920,Eastern Europe,1374.9872,14.1148
+1920,Middle East and North Africa,,
+1920,Latin America,2332.3687,23.9428
+1920,South and South East Asia,1117.5267,11.4719
+1920,Sub Saharan Africa,,
+1930,Western offshoots,10297.123,100.0
+1930,Western Europe,6389.672,62.053
+1930,East Asia,1296.0483,12.5865
+1930,Eastern Europe,2506.88,24.3454
+1930,Middle East and North Africa,1600.0,15.5383
+1930,Latin America,2687.6016,26.1005
+1930,South and South East Asia,1308.0571,12.7031
+1930,Sub Saharan Africa,,
+1940,Western offshoots,11620.501,100.0
+1940,Western Europe,7160.773,61.6219
+1940,East Asia,1496.2766,12.8762
+1940,Eastern Europe,3216.907,27.683
+1940,Middle East and North Africa,2146.0,18.4674
+1940,Latin America,2984.4153,25.6823
+1940,South and South East Asia,1261.4373,10.8553
+1940,Sub Saharan Africa,,
+1950,Western offshoots,14773.206,100.0
+1950,Western Europe,7239.914,49.0071
+1950,East Asia,1109.4408,7.5098
+1950,Eastern Europe,4133.084,27.9769
+1950,Middle East and North Africa,2287.5552,15.4845
+1950,Latin America,3678.346,24.8988
+1950,South and South East Asia,1069.7146,7.2409
+1950,Sub Saharan Africa,1326.6232,8.9799
+1960,Western offshoots,17471.514,100.0
+1960,Western Europe,10928.713,62.5516
+1960,East Asia,1725.5217,9.8762
+1960,Eastern Europe,5865.5776,33.5722
+1960,Middle East and North Africa,3102.628,17.7582
+1960,Latin America,4698.2524,26.8909
+1960,South and South East Asia,1294.9343,7.4117
+1960,Sub Saharan Africa,1578.2007,9.033
+1970,Western offshoots,23209.65,100.0
+1970,Western Europe,16096.743,69.3537
+1970,East Asia,3030.772,13.0582
+1970,Eastern Europe,8330.067,35.8905
+1970,Middle East and North Africa,4790.016,20.638
+1970,Latin America,6193.1772,26.6836
+1970,South and South East Asia,1545.8779,6.6605
+1970,Sub Saharan Africa,1968.3627,8.4808
+1980,Western offshoots,28786.756,100.0
+1980,Western Europe,20870.26,72.4995
+1980,East Asia,4191.3184,14.5599
+1980,Eastern Europe,9783.951,33.9877
+1980,Middle East and North Africa,6731.1772,23.3829
+1980,Latin America,8611.507,29.9148
+1980,South and South East Asia,1897.4258,6.5913
+1980,Sub Saharan Africa,2036.6299,7.0749
+1990,Western offshoots,35619.383,100.0
+1990,Western Europe,25367.219,71.2175
+1990,East Asia,6089.8413,17.097
+1990,Eastern Europe,10091.273,28.3308
+1990,Middle East and North Africa,6431.515,18.0562
+1990,Latin America,8054.83,22.6136
+1990,South and South East Asia,2573.6833,7.2255
+1990,Sub Saharan Africa,1812.6813,5.089
+2000,Western offshoots,44321.316,100.0
+2000,Western Europe,32593.166,73.5384
+2000,East Asia,8152.877,18.3949
+2000,Eastern Europe,8833.693,19.931
+2000,Middle East and North Africa,9658.656,21.7923
+2000,Latin America,10132.75,22.862
+2000,South and South East Asia,3427.3994,7.7331
+2000,Sub Saharan Africa,2009.1904,4.5332
+2010,Western offshoots,48083.18,100.0
+2010,Western Europe,37420.33,77.8242
+2010,East Asia,12862.345,26.7502
+2010,Eastern Europe,16320.271,33.9417
+2010,Middle East and North Africa,16565.371,34.4515
+2010,Latin America,13356.442,27.7778
+2010,South and South East Asia,5364.828,11.1574
+2010,Sub Saharan Africa,3204.6519,6.6648
+2015,Western offshoots,51453.055,100.0
+2015,Western Europe,38740.285,75.2925
+2015,East Asia,16298.285,31.676
+2015,Eastern Europe,18062.734,35.1053
+2015,Middle East and North Africa,18401.537,35.7637
+2015,Latin America,14328.678,27.8481
+2015,South and South East Asia,6704.329,13.03
+2015,Sub Saharan Africa,3523.8147,6.8486
+2016,Western offshoots,51890.56,100.0
+2016,Western Europe,39299.83,75.736
+2016,East Asia,17048.79,32.8553
+2016,Eastern Europe,18301.775,35.27
+2016,Middle East and North Africa,18831.977,36.2917
+2016,Latin America,14074.377,27.1232
+2016,South and South East Asia,7084.0864,13.652
+2016,Sub Saharan Africa,3477.2732,6.7012
+2017,Western offshoots,52692.227,100.0
+2017,Western Europe,40116.637,76.1339
+2017,East Asia,17909.393,33.9887
+2017,Eastern Europe,18917.457,35.9018
+2017,Middle East and North Africa,19067.09,36.1858
+2017,Latin America,14102.67,26.7642
+2017,South and South East Asia,7407.7363,14.0585
+2017,Sub Saharan Africa,3474.0273,6.5931
+2018,Western offshoots,53866.645,100.0
+2018,Western Europe,40640.984,75.4474
+2018,East Asia,18785.072,34.8733
+2018,Eastern Europe,19560.426,36.3127
+2018,Middle East and North Africa,19221.93,35.6843
+2018,Latin America,14103.097,26.1815
+2018,South and South East Asia,7778.0244,14.4394
+2018,Sub Saharan Africa,3480.8083,6.4619
+2019,Western offshoots,54730.81,100.0
+2019,Western Europe,41090.758,75.0779
+2019,East Asia,19580.744,35.7765
+2019,Eastern Europe,20051.041,36.6357
+2019,Middle East and North Africa,19088.29,34.8767
+2019,Latin America,13957.887,25.5028
+2019,South and South East Asia,8027.9653,14.6681
+2019,Sub Saharan Africa,3488.1553,6.3733
+2020,Western offshoots,52617.65,100.0
+2020,Western Europe,38162.535,72.528
+2020,East Asia,19749.514,37.534
+2020,Eastern Europe,19578.574,37.2091
+2020,Middle East and North Africa,18227.408,34.6412
+2020,Latin America,12865.496,24.4509
+2020,South and South East Asia,7590.1543,14.4251
+2020,Sub Saharan Africa,3335.987,6.3401
+2021,Western offshoots,55576.02,100.0
+2021,Western Europe,40164.14,72.2688
+2021,East Asia,21157.305,38.0691
+2021,Eastern Europe,20696.99,37.2409
+2021,Middle East and North Africa,19162.693,34.4801
+2021,Latin America,13610.789,24.4904
+2021,South and South East Asia,7983.717,14.3654
+2021,Sub Saharan Africa,3398.5784,6.1152
+2022,Western offshoots,56567.887,100.0
+2022,Western Europe,41323.023,73.0503
+2022,East Asia,21728.52,38.4114
+2022,Eastern Europe,20656.266,36.5159
+2022,Middle East and North Africa,19874.799,35.1344
+2022,Latin America,14028.038,24.7986
+2022,South and South East Asia,8377.074,14.8089
+2022,Sub Saharan Africa,3436.5957,6.0752
 """
+ROWS = list(csv.DictReader(CSV.splitlines()))
+REG = {"Western Europe": ("Western Europe", SKY), "East Asia": ("East Asia", RED), "Eastern Europe": ("Eastern Europe", "#9DBCE3"),
+       "Middle East and North Africa": ("Middle East & N. Africa", "#E9998A"), "Latin America": ("Latin America", "#8C6A1C"),
+       "South and South East Asia": ("South & Southeast Asia", GOLD), "Sub Saharan Africa": ("Sub-Saharan Africa", "#4A4A4A")}
+PLACE = {"East Asia": 41.2, "Eastern Europe": 36.3, "Middle East and North Africa": 31.4}   # labels moved apart
+S = {k: sorted((int(r["year"]), float(r["pct_of_western_offshoots"])) for r in ROWS if r["region"] == k and r["pct_of_western_offshoots"]) for k in REG}
+assert [k for k in S if S[k][-1][1] > 40] == ["Western Europe"], "the only region above 40 percent in 2022"
 
-STEM = "261023-fig-1-maddison"
-levels = pd.read_csv(io.StringIO(RAW), index_col="Year")
-rel = levels.div(levels["Western offshoots"], axis=0) * 100
-tidy = (levels.stack().rename("gdp_per_capita_2011_intl_usd").to_frame()
-        .join(rel.stack().rename("pct_of_western_offshoots").to_frame()))
-tidy.index.names = ["year", "region"]
-tidy.round(4).to_csv(STEM + ".csv")
+def plot(fig):
+    ax = fig.add_subplot(111); style_axes(ax, yticks=True)
+    ax.fill_between([1820, 2022], 0, 40, color=BAND, lw=0, zorder=0)
+    ax.plot([1820, 2022], [40, 40], color=INK, lw=2.6, dashes=(1, 1.6), zorder=1)
+    ax.plot([1820, 2022], [100, 100], color=NAVY, lw=3.6, zorder=3); T(ax, 2026, 100, "Western offshoots", NAVY, ha="left")
+    for k, (lab, c) in REG.items():
+        x, y = zip(*S[k]); ax.plot(x, y, color=c, lw=3.2, solid_capstyle="round", solid_joinstyle="round", zorder=3)
+        T(ax, 2026, PLACE.get(k, y[-1]), lab, c, ha="left", linespacing=0.95)
+    ax.set_xlim(1820, 2022); ax.set_ylim(0, 104); ax.set_xticks([1820, 1850, 1900, 1950, 2000]); ax.set_yticks(range(0, 101, 20))
 
-# ======================================================================
-# CHART
-# ======================================================================
-SERIES = ["Western Europe","East Asia","Eastern Europe","Middle East and North Africa","Latin America",
-          "South and South East Asia","Sub Saharan Africa"]
-LABEL = {"Western offshoots":"Western offshoots", "Middle East and North Africa":"Middle East & N. Africa","South and South East Asia":"South & South East Asia",
-         "Sub Saharan Africa":"Sub-Saharan Africa"}
-COL = {k: REGCOL[k] for k in SERIES + ['Western offshoots']}
-YMAX = 104
-THRESHOLD, X_END, LABEL_X = 40, 2022, 2025
-
-def declutter(points, sep):
-    """Nudge crowded end labels apart, downwards only, so none crosses the 40 percent line."""
-    order = sorted(points, key=lambda t: t[0], reverse=True); ys = [y for y, _ in order]
-    for i in range(1, len(ys)): ys[i] = min(ys[i], ys[i-1] - sep)
-    return [(y, lab) for y, (_, lab) in zip(ys, order)]
-
-def plot(w, h):
-    fig = mf.new_fig(w, h)
-    bot = 120/h
-    ax = fig.add_axes([0.075, bot, 0.72, 0.985-bot])
-    ax.axhspan(0, THRESHOLD, color=mf.BAND, zorder=0, lw=0)
-    ends = []
-    for name in SERIES:
-        s = rel[name].dropna()
-        ax.plot(s.index, s.values, color=COL[name], lw=3.2, solid_capstyle='round', zorder=3)
-        ends.append((s.values[-1], name))
-    ax.plot([1820, X_END], [100, 100], color=COL['Western offshoots'], lw=3.2, solid_capstyle='round', zorder=3)
-    ends.append((100.0, 'Western offshoots'))
-    ax.set_xlim(1820, X_END); ax.set_ylim(0, YMAX)
-    mf.style_axes(ax, axis='y')
-    mf.set_ticks(ax, [1820, 1850, 1900, 1950, 2000, X_END], 'x', fmt='{:d}')
-    mf.set_ticks(ax, [0, 20, 40, 60, 80, 100], 'y')
-    ax.get_yticklabels()[2].set_fontproperties(mf.P_ARIAL_B); ax.get_yticklabels()[2].set_fontsize(mf.T_TICK*mf.PX)
-    mf.zero_line(ax, at=THRESHOLD, axis='y', span=(1820, X_END))
-    px_per_unit = (0.985-bot)*h/YMAX; sep = 52/px_per_unit
-    labs = [ax.text(LABEL_X, y, LABEL.get(name, name), color=COL[name], va='center', ha='left', clip_on=False, **mf.cal(mf.T_LAB, bold=True))
-            for y, name in declutter(ends, sep)]
-    for _ in range(4):                      # widen the plot as far as the longest end label allows
-        fig.canvas.draw(); r = max(t.get_window_extent().x1 for t in labs)/w
-        if abs(r - 0.995) < 0.002: break
-        pos = ax.get_position(); ax.set_position([pos.x0, pos.y0, pos.width + (0.995 - r)/1.03, pos.height])
-    return fig
-
-TITLE = "Despite convergence, 90% of the world has lived in regions below 40% of frontier income over the last 200 years"
-UNIT = "GDP per capita as percent of the Western offshoots (US, Canada, Australia and New Zealand), 1820 to 2022"
-CAP = ("Source: Bolt and van Zanden, Maddison Project Database 2023.\n"
-       "Note: Constant 2011 international dollars. 90% refers to the share of the population in 2022 outside of "
-       "Western Europe and the Western offshoots.\n" + URL)
-mf.compose(plot, TITLE, UNIT, CAP, STEM + ".png", W=2160, H=2160, title_lines=2)
-print("wrote", STEM + ".png and", STEM + ".csv")
+compose(plot, "Despite convergence, 90% of the world has lived in regions below 40% of frontier income over the last 200 years",
+        "GDP per capita, percent of the Western offshoots, 1820 to 2022",
+        "Source: Bolt and van Zanden, Maddison Project Database 2023.\n"
+        "Note: Constant 2011 international dollars. The Western offshoots are the US, Canada, Australia and New Zealand. The 90 percent is the share of "
+        "the population outside Western Europe and the offshoots in 2022.\n"
+        "movingfrontiers.substack.com/ai-divergence",
+        os.path.join(HERE, NAME + ".png"))
+save_csv(CSV)

@@ -127,7 +127,7 @@ def plot(fig):
 
 compose(plot, "China's exports climbed the tech ladder",
         "Medium- and high-tech goods, percent of manufactured exports",
-        "Source: World Bank, World Development Indicators (UNIDO).\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators (UNIDO).\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year"] + [s[1] for s in SER],
           [[y] + [MH[s[0]].get(y) for s in SER] for y in sorted(MH["CHN"])])

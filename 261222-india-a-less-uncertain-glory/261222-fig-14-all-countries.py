@@ -328,7 +328,7 @@ def plot(fig):
 
 compose(plot, "India gained more than the median country on all four HDI indicators",
         "Change in each HDI indicator from 2011 to 2025, one dot per country",
-        "Source: UNDP, Human Development Report 2026.\nNote: 192 countries. The vertical bar marks the median country. GNI per capita is in 2021 PPP dollars. A few values beyond the axis range are shown at its edge.\nRead more: movingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nNote: 192 countries. The vertical bar marks the median country. GNI per capita is in 2021 PPP dollars. A few values beyond the axis range are shown at its edge.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["iso3", "economy", "life expectancy (years)", "expected years of schooling",
           "mean years of schooling", "GNI per capita (percent)"], [list(r) for r in ROWS])

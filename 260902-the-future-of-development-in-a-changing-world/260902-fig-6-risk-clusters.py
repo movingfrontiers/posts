@@ -164,6 +164,6 @@ def plot(fig):
 compose(plot, "Three clusters of risks drive turbulence",
         "Risks shaping development prospects in Asia and the Pacific",
         "Source: UNDP 2024 Regional Human Development Report for Asia and the Pacific.\n"
-        "Read more: movingfrontiers.substack.com/reframing-development",
+        "movingfrontiers.substack.com/reframing-development",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["cluster", "item"], [[name, item] for name, _, _, _, items in CLUSTERS for item in items])

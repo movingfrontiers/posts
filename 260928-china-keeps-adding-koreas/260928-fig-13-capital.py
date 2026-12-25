@@ -188,6 +188,6 @@ def plot(fig):
 compose(plot, "A Chinese worker has less than half the capital of an American worker, up from 6 percent in 2000", "Capital stock per worker, thousands of 2021 PPP dollars, 1980 to 2023",
         "Source: Penn World Table 11.0.\n"
         "Note: Capital goods are cheaper in China at purchasing power parity than at the market exchange rate, so at market rates China's capital per worker would be lower relative to the US.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

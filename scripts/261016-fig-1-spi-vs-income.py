@@ -293,6 +293,6 @@ def plot(fig):
 
 compose(plot, "Since 2011 the United States has grown richer while its social progress fell", "Social Progress Index and GDP per capita, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
-        "Read more: movingfrontiers.substack.com/social-progress-index",
+        "movingfrontiers.substack.com/social-progress-index",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

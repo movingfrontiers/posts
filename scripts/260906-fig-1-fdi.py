@@ -201,6 +201,6 @@ def plot(fig):
 
 compose(plot, "Sri Lanka’s FDI inflows have remained persistently low", "Foreign direct investment, net inflows, percent of GDP, 1970 to 2024",
         "Source: World Bank, World Development Indicators, July 2026 release.\n"
-        "Read more: movingfrontiers.substack.com/sri-lankas-opportunity",
+        "movingfrontiers.substack.com/sri-lankas-opportunity",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

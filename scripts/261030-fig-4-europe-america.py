@@ -5134,7 +5134,7 @@ def make(key):
     caption = ('Source: Social Progress Imperative, 2026 Global Social Progress Index; Moving Frontiers calculations.\n'
                f'Note: Predicted score from a regression of the 2025 SPI on log GDP per capita (PPP) across all {len(d)} ranked countries with '
                f'GDP data (R² = {r2:.2f}). {note}\n'
-               f'Read more: {link or "movingfrontiers.substack.com/more-than-money-can-explain"}')
+               f'{link or "movingfrontiers.substack.com/more-than-money-can-explain"}')
     stem = f'chart-spi-vs-income-{key}'
     H = 2700 + (N - 28) * 57
     size = mf.compose(plot, title, f'SPI score minus the score predicted by GDP per capita, {label}, 2025, points', caption, f'{stem}.png',

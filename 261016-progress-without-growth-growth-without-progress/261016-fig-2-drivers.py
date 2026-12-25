@@ -188,6 +188,6 @@ def plot(fig): drivers(fig, {"CHN": "China", "IDN": "Indonesia", "IND": "India",
 compose(plot, "India and Indonesia gained most from basic needs; rights and voice fell in all but Japan", "Contribution to the change in the Social Progress Index, points, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
         "Note: The index is the average of 12 components, so each adds a twelfth of its change. Basic needs and foundations of wellbeing have four components each; other opportunity is freedom and choice, inclusive society and advanced education.\n"
-        "Read more: movingfrontiers.substack.com/social-progress-index",
+        "movingfrontiers.substack.com/social-progress-index",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

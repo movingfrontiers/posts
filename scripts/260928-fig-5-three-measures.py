@@ -174,6 +174,6 @@ def plot(fig):
 compose(plot, "In dollars, the Chinese economy stagnated between 2021 and 2023 but real growth kept its pace", "China's GDP on three measures, 2010 = 100",
         "Source: World Bank, World Development Indicators, July 2026 release.\n"
         "Note: The yuan index compounds real growth and the GDP deflator; the dollar index divides it by the average exchange rate of the year.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

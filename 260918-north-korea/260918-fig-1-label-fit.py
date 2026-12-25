@@ -174,6 +174,6 @@ def plot(fig):
 compose(plot, "The income label fits six people in ten", "Percent of each group's population, by living standard, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Low-income residents cannot be poorer than their label and high-income residents cannot be richer than theirs. Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP).\n"
-        "Read more: movingfrontiers.substack.com/north-korea",
+        "movingfrontiers.substack.com/north-korea",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

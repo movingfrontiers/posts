@@ -182,7 +182,7 @@ compose(plot, "On the doorstep of high income",
         "Source: World Bank income classifications and World Development Indicators.\n"
         "Note: Economies of at least 10 million people. Values are capped at 125. An economy can stand above the "
         "line without being reclassified, as Türkiye and Argentina do.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for r in comp + ongo:

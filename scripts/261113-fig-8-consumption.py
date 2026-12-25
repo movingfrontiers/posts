@@ -128,7 +128,7 @@ def plot(fig):
 
 compose(plot, "Investment still rivals consumption",
         "China's household consumption and investment, percent of GDP",
-        "Source: World Bank, World Development Indicators.\nNote: Investment is gross capital formation.\nRead more: movingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators.\nNote: Investment is gross capital formation.\nmovingfrontiers.substack.com/china-after-the-boom",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "household consumption (% GDP)", "investment (% GDP)"],
           [[y, CO.get(y), IV.get(y)] for y in sorted(CO)])

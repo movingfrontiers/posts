@@ -432,6 +432,6 @@ compose(plot, "Most countries remain far from frontier",
         "Source: World Bank income classifications and World Development Indicators.\n"
         "Note: Atlas method, current US dollars. The high-income group has no upper bound; both scales end at Bermuda ($139,370 in 2024), the highest "
         "observed income. Economies under 1 million people are drawn as 1 million.\n"
-        "Read more: movingfrontiers.substack.com/reframing-development",
+        "movingfrontiers.substack.com/reframing-development",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

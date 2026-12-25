@@ -154,7 +154,7 @@ def plot(fig):
 
 compose(plot, "India sits mid-table in South Asia on every HDI indicator",
         "The four HDI indicators in South Asia, 2011 (open dot) and 2025 (solid dot)",
-        "Source: UNDP, Human Development Report 2026.\nRead more: movingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["country", "life expectancy 2011", "life expectancy 2025", "expected years of schooling 2011",

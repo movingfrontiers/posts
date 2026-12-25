@@ -363,6 +363,6 @@ def plot(fig):
 compose(plot, "Two centuries of China and the US", "GDP, billions of 2011 international dollars, log scale, 1820 to 2022",
         "Source: Maddison Project Database 2023.\n"
         "Note: China has no annual estimates for most years before 1950.\n"
-        "Read more: movingfrontiers.substack.com/when-did-china-become-the-worlds",
+        "movingfrontiers.substack.com/when-did-china-become-the-worlds",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

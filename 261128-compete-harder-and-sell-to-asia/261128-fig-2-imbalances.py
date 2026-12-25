@@ -174,7 +174,7 @@ compose(plot, "Imbalances take two to tango",
         "Note: Other East Asia is Japan, Korea, Taiwan Province of China, Singapore and Hong Kong SAR. Oil exporters "
         "include the Gulf states and Russia; other advanced includes the UK, Canada and Australia. The statistical "
         "discrepancy is the amount by which world balances fail to sum to zero.\n"
-        "Read more: movingfrontiers.substack.com/consumer-class-asia",
+        "movingfrontiers.substack.com/consumer-class-asia",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year"] + [s[0].replace("\n", " ") for s in SERIES] + ["IMF projection"],
           [[y] + [s[1][i] for s in SERIES] + [y >= FIRST_PROJ] for i, y in enumerate(CA_YEARS)])

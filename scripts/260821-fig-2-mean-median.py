@@ -233,6 +233,6 @@ compose(plot, "Between-country inequality has fallen dramatically, but the mean 
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
         "Note: Everyone counts at their country's average income. The rebound after 2015 follows the fall in dollar incomes of commodity exporters. "
         "Projections extend each economy's median growth over the decade to 2025.\n"
-        "Read more: movingfrontiers.substack.com/the-world-turns-rich-this-year",
+        "movingfrontiers.substack.com/the-world-turns-rich-this-year",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

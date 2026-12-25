@@ -312,6 +312,6 @@ def plot(fig):
 compose(plot, "Asia used to sell more to China than it bought from it, but since 2023 the balance has reversed", "Trade of China with Asia, billions of US dollars, twelve-month sums",
         "Source: General Administration of Customs of China, via the China International Trade Monitor.\n"
         "Note: Asia is Japan, Korea, Taiwan, ASEAN, India and Australia. Its exports are China's recorded imports, valued cif. Data to August 2026.\n"
-        "Read more: movingfrontiers.substack.com/a-bigger-china",
+        "movingfrontiers.substack.com/a-bigger-china",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

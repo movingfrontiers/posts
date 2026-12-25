@@ -372,6 +372,6 @@ compose(plot, "A 600-fold range, from Burundi to Bermuda",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024.\n"
         "Note: World GNI per capita is $14,801 in 2026. Bubble area is proportional to population (economies under 1 million people drawn as 1 "
         "million). Values for 2026 extend each economy's median growth over the decade to 2025.\n"
-        "Read more: movingfrontiers.substack.com/the-world-turns-rich-this-year",
+        "movingfrontiers.substack.com/the-world-turns-rich-this-year",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

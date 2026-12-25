@@ -139,7 +139,7 @@ compose(plot, "The gap has narrowed, not closed",
         "Share of household income in Malaysia, percent",
         "Source: World Bank, World Development Indicators.\n"
         "Note: Household survey years.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "movingfrontiers.substack.com/seeing-malaysia-differently",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["survey year", "income share of top 20% (%)", "income share of bottom 20% (%)", "top 20% as a multiple of bottom 20%"],
