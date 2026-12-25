@@ -175,6 +175,6 @@ compose(plot, "The 2025 thresholds in logs", "GNI per capita, US dollars (Atlas 
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: The lines are at $1,175, $4,635 and $14,375. For each group the figure names the lowest, the most populous and the highest member with "
         "reported data; China is both the most populous and the highest in its group. Bermuda's value is for 2024.\n"
-        "movingfrontiers.substack.com/the-world-turns-rich-this-year",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

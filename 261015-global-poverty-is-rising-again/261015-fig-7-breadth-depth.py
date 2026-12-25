@@ -276,6 +276,6 @@ def plot(fig):
 compose(plot, "Where multidimensional poverty is the deepest it is also the broadest", "Rate and intensity of multidimensional poverty, 108 countries, 2026",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: Intensity is the average share of weighted indicators in which a poor person is deprived: a third is the threshold for being poor, a half for severe poverty. Labels mark the eight countries with the most poor people and the two with the highest intensity.\n"
-        "movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

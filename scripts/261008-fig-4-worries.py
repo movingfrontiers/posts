@@ -149,6 +149,6 @@ def plot(fig):
 compose(plot, "What worries central banks most: security, dependence and opacity", "Percent of responding SEACEN institutions that identify each risk of AI",
         "Source: SEACEN Centre, Artificial Intelligence in Central Banking Survey (2025).\n"
         "Note: Nineteen institutions responded.\n"
-        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

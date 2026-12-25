@@ -156,6 +156,6 @@ compose(plot, "Slow and steady wins the race",
         "Source: Broadberry and Wallis (2017).\n"
         "Note: 1950 to 2011; income level is GDP per capita. Each bar is the share of years in which economies grew "
         "(or shrank) times their average rate of change in those years. The net is the sum of the two.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["band", "growing", "shrinking", "net"], [[n, g, s, net] for (n, g, s), net in zip(DATA, NET)])

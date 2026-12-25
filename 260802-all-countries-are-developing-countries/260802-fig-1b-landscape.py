@@ -427,6 +427,6 @@ compose(plot, "The high-income line is not a finish line",
         "Source: World Bank income classifications and World Development Indicators.\n"
         "Note: Atlas method, current US dollars. Argentina and Türkiye are still classified as upper-middle income. Bermuda's value is for "
         "2024. Economies under 1 million people are drawn as 1 million.\n"
-        "movingfrontiers.substack.com/all-countries-are-developing-countries",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), list(ROWS[0]), [list(r.values()) for r in ROWS])

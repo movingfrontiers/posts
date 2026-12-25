@@ -157,7 +157,7 @@ compose(plot, "A slower China still adds plenty",
         "China's five-year increase in GDP as a percent of world GDP in the final year",
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: Current US dollars.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["period", "China GDP at start (US$ bn, year before the period)", "China GDP at end (US$ bn)",

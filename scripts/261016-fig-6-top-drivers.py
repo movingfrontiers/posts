@@ -194,6 +194,6 @@ def plot(fig): drivers(fig, {"FJI": "Fiji", "SAU": "Saudi Arabia", "MDA": "Moldo
 compose(plot, "The ten biggest gainers improved broadly; four also gained on rights and voice", "Contribution to the change in the Social Progress Index, points, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
         "Note: The index is the average of 12 components, so each adds a twelfth of its change. Basic needs and foundations of wellbeing have four components each; other opportunity is freedom and choice, inclusive society and advanced education.\n"
-        "movingfrontiers.substack.com/social-progress-index",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

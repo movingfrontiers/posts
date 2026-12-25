@@ -159,7 +159,7 @@ compose(plot, "Demand outran technology",
         "Change in manufacturing value-chain jobs, 2000 to 2014, log points, by driver",
         "Source: Pahl, Timmer, Gouma and Woltjer (2019).\n"
         "Note: Values are read from the published chart and are approximate. The total includes an approximation error.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["economy", "technology", "demand", "competitiveness", "total"],
           [list(r) for r in ROWS])

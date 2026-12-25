@@ -180,6 +180,6 @@ def plot(fig):
 compose(plot, "Living standards among ten most populous lower-middle-income countries", "Percent of the population living at each standard, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Sorted by median welfare. The survey measures income (i) or consumption (c); n marks no survey (imputed). Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP).\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -132,7 +132,7 @@ def plot(fig):
 
 compose(plot, "Demand rebalanced at half the pace",
         "Consumption and investment, percent of GDP: scenario and outcome",
-        "Source: World Bank and Development Research Center of the State Council, China 2030 (2013); World Bank, World Development Indicators.\nNote: Consumption is household plus government. The report's 2010 starting values differ from current data because of later revisions.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank and Development Research Center of the State Council, China 2030 (2013); World Bank, World Development Indicators.\nNote: Consumption is household plus government. The report's 2010 starting values differ from current data because of later revisions.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = [[y, PC.get(y), PI.get(y), AC.get(y), AI.get(y)] for y in range(2010, 2031)]
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "scenario consumption", "scenario investment", "actual consumption", "actual investment"], rows)

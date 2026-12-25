@@ -406,7 +406,7 @@ def plot(fig):
 compose(plot, "AI-ready beyond its income group",
         "IMF AI Preparedness Index (0 to 1), by World Bank income group",
         "Source: IMF, AI Preparedness Index; World Bank income classification and population data.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["iso3", "economy", "income group 2023", "AI Preparedness Index", "population 2023 (million)"],
           [[r["code"], r["economy"], r["income_group"], r["aipi"], r["population_m"]] for r in ROWS])

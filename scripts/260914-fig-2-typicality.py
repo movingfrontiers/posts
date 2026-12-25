@@ -320,6 +320,6 @@ def plot(fig):
 compose(plot, "Where the typicality lines come from", "Distribution of daily welfare of the people living in each income group, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Each curve is scaled to the same area, so the curves compare shapes, not group sizes. The lines fall where the highest curve changes; they move by less than 4 percent for any smoothing bandwidth between 0.05 and 0.4.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

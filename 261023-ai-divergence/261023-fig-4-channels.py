@@ -159,6 +159,6 @@ def plot(fig):
 
 compose(plot, "AI brings dividends and disruptions, unevenly across countries", "How AI reaches people, the economy and governance",
         "Source: UNDP, The Next Great Divergence.\n"
-        "movingfrontiers.substack.com/ai-divergence",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["from", "to", "line"], [[a, b, l] for x in AREAS for a, b in (("AI", x), (x, "Uneven impacts across countries")) for l in ("dividends", "disruptions")])

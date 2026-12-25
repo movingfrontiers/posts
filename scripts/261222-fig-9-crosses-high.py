@@ -137,7 +137,7 @@ def plot(fig):
 
 compose(plot, "India enters high human development",
         "Human Development Index, 1990 to 2025",
-        "Source: UNDP, Human Development Report 2026.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "HDI India", "HDI World"],
           [[x, i, w] for x, i, w in zip(X, IND, WORLD)])

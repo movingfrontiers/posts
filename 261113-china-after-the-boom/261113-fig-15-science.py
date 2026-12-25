@@ -128,7 +128,7 @@ def plot(fig):
 
 compose(plot, "China out-publishes the US and Japan",
         "Scientific and technical journal articles, thousands",
-        "Source: World Bank, World Development Indicators (US National Science Foundation).\nNote: Articles are counted fractionally by the country of each author.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators (US National Science Foundation).\nNote: Articles are counted fractionally by the country of each author.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year"] + [s[1] for s in SER],
           [[y] + [AR[s[0]].get(y) for s in SER] for y in sorted(AR["CHN"])])

@@ -353,7 +353,7 @@ def plot(fig):
 
 compose(plot, "Two centuries of China and the US",
         "GDP, billions of 2011 international dollars, log scale",
-        "Source: Maddison Project Database 2023.\nNote: Purchasing power parity. China has no annual estimates for most years before 1950. The series ends in 2022.\nmovingfrontiers.substack.com/ten-questions-china-economy",
+        "Source: Maddison Project Database 2023.\nNote: Purchasing power parity. China has no annual estimates for most years before 1950. The series ends in 2022.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "China GDP (bn 2011 int$)", "United States GDP (bn 2011 int$)", "China relative to US"],

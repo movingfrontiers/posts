@@ -138,7 +138,7 @@ def plot(fig):
 
 compose(plot, "China's trend growth peaked in 2006",
         "Real GDP growth, percent",
-        "Source: IMF, World Economic Outlook, October 2026.\nNote: The trend is a Hodrick-Prescott filter (lambda 100) run over 1980 to 2031, including the IMF projections for 2026 to 2031.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: IMF, World Economic Outlook, October 2026.\nNote: The trend is a Hodrick-Prescott filter (lambda 100) run over 1980 to 2031, including the IMF projections for 2026 to 2031.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "real GDP growth (%)", "trend (%)", "status"],
           [[int(x), y, round(t, 2), "actual" if x <= 2025 else "IMF projection"] for x, y, t in zip(X, Y, TR)])

@@ -146,7 +146,7 @@ def plot(fig):
 
 compose(plot, "Anticipate, adapt and act",
         "Governance capabilities, enablers and levels of assessment",
-        "Source: UNDP and Chandler Governance Group, Future-Ready Governance: Anticipate, Adapt and Act (forthcoming); Neo and Chen (2007).\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: UNDP and Chandler Governance Group, Future-Ready Governance: Anticipate, Adapt and Act (forthcoming); Neo and Chen (2007).\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = [[c[0], it] for c in COLS for it in c[2]] + [["Enabling conditions", e] for e in ENABLERS] + [["Assessment level", l] for l in LEVELS]
 write_csv(os.path.join(HERE, NAME + ".csv"), ["layer", "element"], rows)

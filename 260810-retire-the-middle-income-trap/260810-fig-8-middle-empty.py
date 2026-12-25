@@ -232,6 +232,6 @@ compose(plot, "The middle of the classification is emptying out", "Lower-middle-
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: Projections extend each economy's median growth in GNI per capita over the decade to 2025, with thresholds rising 1.244 percent a "
         "year. The number of classified economies rises from 166 in 1987 to 218 in 2025.\n"
-        "movingfrontiers.substack.com/retire-the-middle-income-trap",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

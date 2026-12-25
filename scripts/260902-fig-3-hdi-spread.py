@@ -405,6 +405,6 @@ compose(plot, "The spread in human development remains wide", "Human Development
         "Source: UNDP, Human Development Report 2025; World Bank income classification and population data.\n"
         "Note: Bubble area is proportional to population. Codes mark economies of more than 50 million people and the three highest and lowest "
         "of each group.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

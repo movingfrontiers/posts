@@ -127,7 +127,7 @@ def plot(fig):
 
 compose(plot, "China drew far more foreign investment",
         "Foreign direct investment, net inflows, percent of GDP",
-        "Source: World Bank, World Development Indicators.\nNote: China's series starts in 1979.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators.\nNote: China's series starts in 1979.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "China", "Japan"],
           [[y, FD["CHN"].get(y), FD["JPN"].get(y)] for y in range(1970, 2026)])

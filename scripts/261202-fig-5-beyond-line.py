@@ -452,7 +452,7 @@ compose(plot, "The high-income line is not the finish line",
         "Source: World Bank income classifications and World Development Indicators.\n"
         "Note: Atlas method, current US dollars. Bubble area is proportional to population (economies under 1 million drawn as 1 million). "
         "Bermuda's value is for 2024.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["economy", "GNI per capita 2025 (Atlas US$)", "population 2025 (million)", "income group FY27",

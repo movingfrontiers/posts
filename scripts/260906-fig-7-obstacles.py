@@ -181,6 +181,6 @@ compose(plot, "Enterprise surveys suggest increasing obstacles to doing business
         "Source: World Bank Enterprise Surveys, Sri Lanka, 2011 and 2025.\n"
         "Note: About 600 formal non-agricultural private firms in each round. The rounds are fourteen years apart, with the end of the war, the "
         "pandemic and the sovereign default in between, so they are two snapshots rather than a trend.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

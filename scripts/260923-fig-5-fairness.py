@@ -263,6 +263,6 @@ def plot(fig):
 compose(plot, "How much birth decides is a policy choice", "Mean score in science and the weight of socio-economic status, PISA 2025",
         "Source: OECD (2026), PISA 2025 Results (Volume I).\n"
         "Note: Birth matters less towards the right. The OECD also requires inclusion above 75 percent and above-average scores in all three subjects. Weak results across the board, not fairness, explain the very low values in several low-scoring systems. Canada (*) did not meet all sampling standards. Zambia (37.8 percent, 337 points) is outside the range.\n"
-        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -261,6 +261,6 @@ def plot(fig):
 compose(plot, "Two centuries of the Top Five", "Rank of each economy among the five largest, 1820 to 2022",
         "Source: Maddison Project Database 2023.\n"
         "Note: Snapshots every ten years of GDP in constant 2011 international dollars. Sparse benchmark years are interpolated.\n"
-        "movingfrontiers.substack.com/when-did-china-become-the-worlds",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

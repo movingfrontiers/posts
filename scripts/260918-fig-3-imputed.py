@@ -2,7 +2,7 @@
 #
 # World Bank PIP 1000-bin lined-up distributions (March 2026 vintage, 2021 PPP) and World Bank income classifications (OGHIST, July 2026).
 # Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 per person per day; on their derivation see
-# movingfrontiers.substack.com/world-bank-income-classification-living-standards.
+# Read more: movingfrontiers.substack.com.
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -182,6 +182,6 @@ def plot(fig):
 compose(plot, "Imputed distributions that contradict their income label", "Percent of the population living at each standard, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: In each pair the first economy has no survey (n), so its distribution is imputed; the second has a consumption (c) or income (i) survey and a similar distribution. The last four rows are averages of the income groups, weighted by population. Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP).\n"
-        "movingfrontiers.substack.com/north-korea",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

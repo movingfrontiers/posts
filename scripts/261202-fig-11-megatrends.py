@@ -143,7 +143,7 @@ def plot(fig):
 compose(plot, "Crisis lens or opportunity lens?",
         "Five megatrends, seen two ways",
         "Source: Author.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["megatrend", "crisis lens", "opportunity lens"],
           [[t, c.replace("\n", " "), o.replace("\n", " ")] for t, c, o in ROWS])

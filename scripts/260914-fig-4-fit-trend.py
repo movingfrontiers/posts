@@ -209,6 +209,6 @@ def plot(fig):
 compose(plot, "Label fit changes as populous nations are reclassified", "Percent of the world population, by fit of the income label, 1990 to 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM and UM are low, lower-middle and upper-middle income. Standards are held at the 2025 typicality lines; each year uses the income groups published for it. Economies not yet classified are left out (6 percent of people in 1990, none after 2011).\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -133,7 +133,7 @@ def plot(fig):
 compose(plot, "The US market overtakes China",
         "Malaysia's goods exports by destination, US$ billion",
         "Source: UN Comtrade, as reported by Malaysia.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "exports to the United States (US$ bn)", "exports to China (US$ bn)"],
           [[y, u, c] for y, u, c in zip(YEARS, US, CHINA)])

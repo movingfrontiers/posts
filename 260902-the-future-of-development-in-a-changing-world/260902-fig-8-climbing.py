@@ -181,7 +181,7 @@ compose(plot, "Countries climb at different speeds",
         "Source: World Bank OGHIST and WDI, July 2026 release.\n"
         "Note: Circles mark the year each economy crosses a threshold. After 2025, GNI per capita grows at its median rate of the past "
         "decade (China 5.0 percent, India 6.4 percent) and thresholds rise 1.244 percent a year.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "status", "china_gni_pc", "china_class", "china_population_millions", "india_gni_pc", "india_class",

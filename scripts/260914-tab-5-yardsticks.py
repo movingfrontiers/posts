@@ -171,6 +171,6 @@ def plot(fig):
 compose(plot, "Holding the yardstick still or letting it move", "Label fit under three definitions of the standards, selected years",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. Pooled lines come from all years at once: $3.78, $7.72 and $23.29 a day (2021 PPP). Each year uses the income groups published for it.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

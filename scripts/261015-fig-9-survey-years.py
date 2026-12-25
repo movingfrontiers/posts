@@ -156,6 +156,6 @@ def plot(fig):
 compose(plot, "38% of the multidimensionally poor are counted from surveys taken before 2020", "Millions of multidimensionally poor people, by year of the survey",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: The latest survey of each country is applied to the 2024 population, so the figure for a country surveyed in 2014 assumes that its poverty rate has not changed. The largest countries of each group are listed.\n"
-        "movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

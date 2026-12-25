@@ -172,6 +172,6 @@ def plot(fig):
 compose(plot, "Correcting for the missing rich adds to the richer-than-label count", "Typicality lines and fit of the income label, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. Welfare is scaled up by a factor that rises from one at the 90th percentile to the value shown at the 100th. The gap between surveys and national accounts attributed to the missing rich is about 10 to 20 percent.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

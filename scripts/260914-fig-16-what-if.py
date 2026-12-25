@@ -300,6 +300,6 @@ def plot(fig):
 compose(plot, "What the world distribution would look like with one kind of inequality removed", "Distribution of daily welfare across the world population, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: All three curves have the same mean. Red places each person at their country's mean welfare. Blue scales each country's distribution so that its mean equals the world mean, which keeps its shape.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

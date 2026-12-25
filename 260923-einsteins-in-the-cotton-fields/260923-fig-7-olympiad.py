@@ -164,6 +164,6 @@ def plot(fig):
 compose(plot, "Olympiad-level teenagers from poor countries go on to produce far less science than equally gifted peers", "Lifetime research output of Mathematical Olympiad participants, index",
         "Source: Agarwal and Gaulé (2020), American Economic Review: Insights 2(4).\n"
         "Note: High-income countries are set to 100. The comparison is between participants with equal results at the International Mathematical Olympiad.\n"
-        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

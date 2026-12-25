@@ -175,6 +175,6 @@ def plot(fig):
 compose(plot, "What moved the index most in each economy", "Change in component score, points, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
         "Note: Each component adds a twelfth of its change to the index. A group shows the three components that changed most and the largest change in the opposite direction.\n"
-        "movingfrontiers.substack.com/social-progress-index",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

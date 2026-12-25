@@ -167,6 +167,6 @@ compose(plot, "After crisis surge, poverty is receding only slowly", "Percent of
         "Source: World Bank, Macro Poverty Outlook for Sri Lanka, April 2020 to April 2026 editions.\n"
         "Note: Lines are in 2021 PPP dollars: $3.00 is the extreme poverty line, $4.20 and $8.30 the lines typical of lower-middle- and upper-middle-income countries. Earlier editions "
         "used older lines, so the series are chained. 2025 is an estimate.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

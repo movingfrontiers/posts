@@ -141,7 +141,7 @@ compose(plot, "Kuala Lumpur is 8 times Kelantan",
         "GDP per capita of the richest region as a multiple of the poorest",
         "Source: RAM Ratings, State Implicit Strength Report 2026; Department of Statistics Malaysia; OECD.\n"
         "Note: Latest year available. States and federal territories for Malaysia, large regions elsewhere.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["economy", "richest region as a multiple of the poorest", "richest region", "poorest region"],
           [list(d) for d in DATA])

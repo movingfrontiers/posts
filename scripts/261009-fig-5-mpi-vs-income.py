@@ -184,6 +184,6 @@ def plot(fig):
 compose(plot, "The 20 largest gaps between the MPI and income poverty", "Percent of the population that is poor on each measure",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026; World Bank.\n"
         "Note: Countries with an MPI headcount of at least 20 percent and the largest gap. The two measures come from different surveys, both the latest between 2014 and 2025. Acute poverty is more than double income poverty in 15 of the 91 countries with both measures and an MPI headcount of at least 10 percent.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

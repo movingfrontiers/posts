@@ -251,6 +251,6 @@ def plot(fig):
 
 compose(plot, "The world has reached Peak Youth, with elderly cohorts expanding rapidly", "World population by age group, billions",
         "Source: United Nations, World Population Prospects 2024, medium variant from 2025.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

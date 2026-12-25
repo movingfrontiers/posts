@@ -137,7 +137,7 @@ def plot(fig):
 
 compose(plot, "Every HDI indicator has risen since 1990",
         "India's four HDI indicators, 1990 to 2025",
-        "Source: UNDP, Human Development Report 2026; UNESCO Institute for Statistics.\nNote: Mean years of schooling steps up in 2023 because the source survey changes, from the Periodic Labour Force Survey to the Comprehensive Annual Modular Survey. Life expectancy dips in 2021 with the pandemic.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026; UNESCO Institute for Statistics.\nNote: Mean years of schooling steps up in 2023 because the source survey changes, from the Periodic Labour Force Survey to the Comprehensive Annual Modular Survey. Life expectancy dips in 2021 with the pandemic.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "life expectancy at birth (years)", "expected years of schooling", "mean years of schooling",

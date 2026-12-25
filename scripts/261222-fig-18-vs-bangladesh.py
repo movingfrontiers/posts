@@ -141,7 +141,7 @@ def plot(fig):
 
 compose(plot, "India overtook Bangladesh on water and sanitation",
         "India minus Bangladesh, SPI component scores, 2011 and 2025, points",
-        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["component", "India 2011", "India 2025", "Bangladesh 2011", "Bangladesh 2025",

@@ -145,7 +145,7 @@ def plot(fig):
 
 compose(plot, "China is at the door of high income",
         "GNI per capita as a percentage of the World Bank high-income threshold",
-        "Source: World Bank, World Development Indicators (GNI per capita, Atlas method) and income classification thresholds, July 2026.\nNote: Lines for Brazil, Mexico and Malaysia start in the year each became upper-middle-income. China's starts in 1997.\nmovingfrontiers.substack.com/ten-questions-china-economy",
+        "Source: World Bank, World Development Indicators (GNI per capita, Atlas method) and income classification thresholds, July 2026.\nNote: Lines for Brazil, Mexico and Malaysia start in the year each became upper-middle-income. China's starts in 1997.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for iso, name, col in SER:

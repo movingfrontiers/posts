@@ -154,7 +154,7 @@ def plot(fig):
 
 compose(plot, "Four perspectives on China and the US",
         "China's GDP and GDP per capita as a percentage of the United States",
-        "Source: IMF, World Economic Outlook, October 2026.\nNote: PPP is purchasing power parity. Dotted lines are IMF projections.\nmovingfrontiers.substack.com/ten-questions-china-economy",
+        "Source: IMF, World Economic Outlook, October 2026.\nNote: PPP is purchasing power parity. Dotted lines are IMF projections.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "GDP PPP (% of US)", "GDP market rates (% of US)", "GDP per capita PPP (% of US)",

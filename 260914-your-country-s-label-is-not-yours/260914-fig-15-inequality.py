@@ -152,6 +152,6 @@ def plot(fig):
 compose(plot, "What the income classification doesn't capture", "Global inequality in daily welfare by level, mean log deviation, 1990 and 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: An exact decomposition that uses the income groups published for each year. The classification captures only inequality between income groups. Within-country inequality is understated because the survey bins are averages.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -161,7 +161,7 @@ def plot(fig):
 
 compose(plot, "India ranks fourth of eight in South Asia, as it did in 2011",
         "Human Development Index in South Asia, 2011 to 2025",
-        "Source: UNDP, Human Development Report 2026.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year"] + list(HDI),
           [[x] + [HDI[c][i] for c in HDI] for i, x in enumerate(X)])

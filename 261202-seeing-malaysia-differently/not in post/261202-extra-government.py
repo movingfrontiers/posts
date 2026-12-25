@@ -132,7 +132,7 @@ def plot(fig):
 compose(plot, "Government effectiveness has stagnated",
         "World Bank governance score for Malaysia, 0 to 100",
         "Source: World Bank, Worldwide Governance Indicators.\n"
-        "Read more: movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "government effectiveness, governance score (0 to 100)"],
           [[y, s] for y, s in zip(YEARS, SCORE)])

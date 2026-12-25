@@ -173,6 +173,6 @@ def plot(fig):
 compose(plot, "The Belíndia matrix", "Millions of people by country income group and living standard, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). 8.21 billion people in 218 economies. Belíndia is Edmar Bacha's 1974 fable of a small Belgium inside a large India.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

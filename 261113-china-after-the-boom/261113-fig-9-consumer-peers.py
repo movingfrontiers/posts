@@ -126,6 +126,6 @@ def plot(fig):
 
 compose(plot, "Chinese consumption lags its peers",
         "Household consumption, percent of GDP, 2024",
-        "Source: World Bank, World Development Indicators.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["economy", "household consumption (% GDP, 2024)"], [[k, PE[k]] for k in ORDER])

@@ -171,6 +171,6 @@ def plot(fig):
 compose(plot, "Making income surveys look more like consumption surveys", "Typicality lines and fit of the income label, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. Every income-measured distribution is compressed towards its median with the elasticity shown; the first row leaves the data unchanged. The last two columns are the label fit in upper-middle-income economies, 39 with consumption surveys and 16 with income surveys.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

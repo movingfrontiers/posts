@@ -311,6 +311,6 @@ def plot(fig): lines(fig, {"FJI": "Fiji", "SAU": "Saudi Arabia", "MDA": "Moldova
 
 compose(plot, "Fiji, Saudi Arabia and Moldova led the ten biggest gains in social progress since 2011", "Social Progress Index and its change in points, 2011 to 2025",
         "Source: Social Progress Imperative, 2026 Global Social Progress Index.\n"
-        "movingfrontiers.substack.com/social-progress-index",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -137,6 +137,6 @@ def plot(fig):
 compose(plot, "Four scenarios send the neutral rate down four different paths", "Stylised path of r* relative to its level before AI, percentage points",
         "Source: Author's illustration of the scenarios in the BIS Annual Economic Report 2026, Box C.\n"
         "Note: A sketch of the directions the BIS describes, not model output and not a forecast.\n"
-        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["years_after_take_off"] + list(PATHS), list(zip(YEARS, *PATHS.values())))

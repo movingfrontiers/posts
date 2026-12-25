@@ -303,7 +303,7 @@ def plot(fig):
 
 compose(plot, "For its HDI, India lags most on environmental quality",
         "India's 2025 SPI component scores minus the score its HDI predicts, points",
-        "Source: UNDP, Human Development Report 2026; Social Progress Imperative, 2026 Global Social Progress Index.\nNote: The predicted score comes from a regression of each component on the HDI across 169 countries.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026; Social Progress Imperative, 2026 Global Social Progress Index.\nNote: The predicted score comes from a regression of each component on the HDI across 169 countries.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["component", "India 2025", "predicted from HDI", "gap", "correlation with HDI"],
           [[COMPS[k], SC[K, k], round(PRED[k], 2), round(GAP[k], 2), round(float(np.corrcoef(HD, SC[:, k])[0, 1]), 3)]

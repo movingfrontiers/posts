@@ -148,6 +148,6 @@ def plot(fig):
 compose(plot, "The AI boom is increasingly financed with debt", "Debt financing of AI firms, billions of US dollars",
         "Source: Aldasoro, Gambacorta, Kharroubi and Rottner (2026), BIS Bulletin No 130; OECD (2026).\n"
         "Note: Private credit to AI-related firms was near zero in 2016. Its share of all private credit rose from under 2 percent to 8 percent.\n"
-        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

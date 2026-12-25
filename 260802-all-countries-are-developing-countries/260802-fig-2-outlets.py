@@ -175,6 +175,6 @@ compose(plot, "How major news outlets label countries", "Stories using each term
         "Source: Media Cloud story index, January 2016 to July 2026.\n"
         "Note: Stories in English that match the exact phrase, singular or plural. The Japan Times, Punch and TASS have gaps in daily coverage (87 to 93 "
         "percent of days covered); a balanced sample gives similar results.\n"
-        "movingfrontiers.substack.com/all-countries-are-developing-countries",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), list(ROWS[0]), [list(r.values()) for r in ROWS])

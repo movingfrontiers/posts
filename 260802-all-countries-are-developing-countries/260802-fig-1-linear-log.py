@@ -428,6 +428,6 @@ compose(plot, "The world classified by income group",
         "Note: Atlas method, current US dollars. The left panel stops at $90,000, which leaves out Bermuda, Liechtenstein, Switzerland, "
         "Norway and Luxembourg. Argentina and Türkiye are still classified as upper-middle income. Economies under 1 million people are "
         "drawn as 1 million.\n"
-        "movingfrontiers.substack.com/all-countries-are-developing-countries",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), list(ROWS[0]), [list(r.values()) for r in ROWS])

@@ -199,6 +199,6 @@ def plot(fig):
 compose(plot, "After a rapid fall, extreme poverty reduction has stalled", "Millions of people living on less than $3.00 a day, 1990 to 2026",
         "Source: World Bank, Poverty and Inequality Platform, March 2026 release.\n"
         "Note: 2021 PPP dollars. 2025 and 2026 are World Bank nowcasts. The Middle East and North Africa includes Afghanistan and Pakistan.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

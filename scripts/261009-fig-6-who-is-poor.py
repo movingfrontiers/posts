@@ -148,6 +148,6 @@ def plot(fig):
 compose(plot, "Only a third of the world's extreme poor are workers", "Millions of people living on less than $3.00 a day",
         "Source: World Bank; UNICEF; ILO estimates in the UN SDG Report 2026.\n"
         "Note: Children refer to 2024, workers to 2025. Other adults (older, disabled, carers, unemployed) are the residual. Working poverty counts people aged 15 and over, so some working 15- to 17-year-olds are in both of the first two groups.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

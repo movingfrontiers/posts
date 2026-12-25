@@ -138,7 +138,7 @@ def plot(fig):
 
 compose(plot, "China's social progress is up nine points",
         "Social Progress Index and GDP per capita (log scale), 2011 to 2025",
-        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nNote: The index runs from 0 to 100. Open dots mark 2011 and solid dots 2025. GDP per capita is in international dollars.\nmovingfrontiers.substack.com/ten-questions-china-economy",
+        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nNote: The index runs from 0 to 100. Open dots mark 2011 and solid dots 2025. GDP per capita is in international dollars.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["economy", "year", "Social Progress Index", "GDP per capita (international $)"],
           [[name, y, D[iso][y][0], D[iso][y][1]] for iso, name, col, _ in SER for y in sorted(D[iso])])

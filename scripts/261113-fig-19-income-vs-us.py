@@ -137,7 +137,7 @@ def plot(fig):
 
 compose(plot, "China slows at a third of US income",
         "GDP per capita relative to the United States, percent",
-        "Source: Maddison Project Database 2023, via Our World in Data.\nNote: Purchasing power parity, 2011 international dollars. The series ends in 2022.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: Maddison Project Database 2023, via Our World in Data.\nNote: Purchasing power parity, 2011 international dollars. The series ends in 2022.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for iso in ["JPN", "CHN"]:

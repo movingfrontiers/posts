@@ -198,6 +198,6 @@ compose(plot, "Agriculture absorbs a quarter of Sri Lanka's workers and a twelft
         "Source: World Bank, World Development Indicators.\n"
         "Note: Employment is for 2025 (modelled estimates of the International Labour Organization), value added for 2024. Structural peers are closest "
         "to Sri Lanka in size, income, governance, market access and openness, not in farming.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

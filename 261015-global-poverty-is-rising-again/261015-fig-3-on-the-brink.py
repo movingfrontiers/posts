@@ -172,6 +172,6 @@ def plot(fig):
 compose(plot, "2.2 billion people are multidimensionally poor or vulnerable to it", "Millions of people, by region, 2026",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: A deprivation score of a third or more is poor, of a half or more severely poor, and of 20 to 33 percent vulnerable. In the 108 countries covered, 1,198 million people are poor, 534 million of them severely, and 952 million are vulnerable, together 34 percent of the population.\n"
-        "movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

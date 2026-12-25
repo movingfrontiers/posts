@@ -172,6 +172,6 @@ def plot(fig):
 compose(plot, "Two-thirds of the world's youth never reach basic skills, and a third are not even in secondary school", "Percent of children, by world region",
         "Source: Gust, Hanushek and Woessmann (2024), Journal of Development Economics 166.\n"
         "Note: Basic skills in mathematics and science are PISA Level 1, one level below the baseline Level 2. Estimates cover 159 countries with 98 percent of the world population and include children out of school, whose skills are imputed.\n"
-        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

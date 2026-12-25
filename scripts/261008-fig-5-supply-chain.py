@@ -148,6 +148,6 @@ def plot(fig):
 compose(plot, "The AI supply chain sits in a handful of hands", "Percent held by one firm, or by a few, at each layer of the AI economy",
         "Source: IDC; Mercury Research; TrendForce; Synergy Research Group; Goldman Sachs Research.\n"
         "Note: Estimates of NVIDIA's share run from 75 to 88 percent, depending on whether chips made by the hyperscalers are counted. The five hyperscalers are Amazon, Microsoft, Alphabet, Meta and Oracle.\n"
-        "movingfrontiers.substack.com/central-banking-in-the-age-of-ai",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

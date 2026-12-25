@@ -461,7 +461,7 @@ compose(plot, "Two views of global income dispersion",
         "GNI per capita in 2025 against the income thresholds, sized by population",
         "Source: World Bank WDI. Current US dollars (Atlas method).\n"
         "Note: Bubble area shows population (1 million minimum). Bermuda: 2024.\n"
-        "movingfrontiers.substack.com/p/one-ladder-not-two-worlds",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["economy", "GNI per capita 2025 (Atlas US$)", "population 2025 (million)", "income group FY27",

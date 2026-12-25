@@ -182,7 +182,7 @@ compose(plot, "A high-income majority in Malaysia",
         "Note: Colors show living standards, not country groups: people are sorted by daily welfare against lines of "
         "$3.80, $9.21 and $26.86 (2021 PPP), which separate the standards typical of low, lower-middle, upper-middle "
         "and high-income countries. The bottom four rows are population-weighted averages for those country groups.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["row", "survey", "population (million)", "median welfare ($ a day)", "low standard (%)",

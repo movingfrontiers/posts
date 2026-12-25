@@ -150,6 +150,6 @@ def plot(fig):
 
 compose(plot, "Governance: how governments lead, decide and deliver", "Dividends and disruptions from AI",
         "Source: UNDP, The Next Great Divergence.\n"
-        "movingfrontiers.substack.com/ai-divergence",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["side", "heading", "text"], [["dividend", *r] for r in DIV] + [["disruption", *r] for r in DIS])

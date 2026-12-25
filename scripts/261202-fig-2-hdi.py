@@ -439,7 +439,7 @@ def plot(fig):
 compose(plot, "Ahead on the Human Development Index",
         "Index value in 2023, by World Bank income group",
         "Source: UNDP, Human Development Report 2025; World Bank income classification and population data.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["iso3", "economy", "income group 2023", "HDI 2023", "population 2023 (million)"],
           [[r["code"], r["economy"], r["income_group"], r["hdi"], r["population_m"]] for r in ROWS])

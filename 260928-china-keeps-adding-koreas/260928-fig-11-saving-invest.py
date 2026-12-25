@@ -198,6 +198,6 @@ def plot(fig):
 compose(plot, "China saves more than it invests, the United States invests more than it saves", "Gross national saving and total investment, percent of GDP, 2000 to 2031",
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: The gap between saving and investment equals the current account balance, up to the statistical discrepancy.\n"
-        "movingfrontiers.substack.com/a-bigger-china",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

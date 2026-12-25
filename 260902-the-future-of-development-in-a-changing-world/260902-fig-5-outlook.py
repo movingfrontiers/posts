@@ -171,6 +171,6 @@ def plot(fig):
 
 compose(plot, "Many see the long-term outlook as anything but calm", "Global outlook over the next 2 and 10 years, percent of survey respondents",
         "Source: World Economic Forum, Global Risks Perception Survey 2025.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
