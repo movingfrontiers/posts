@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1940, 150, 200
+W, H, M, DPI = 2160, 1831, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -246,7 +246,7 @@ def plot(fig):
     panel(b, "Percent of world population", S("income_share_of_world_percent", 1), lambda v: f"{v:.0f}%", 95, N + [("l", 1987, 1, -24), ("m", 2050, -1, 30)])
     key(a, [("Low income", RED, "l"), ("Middle income", GOLD, "l"), ("High income", NAVY, "l")], up=130)
 
-compose(plot, "Where people live by country income group", "Population of each broad income group",
+compose(plot, "Where people live by income group", "Population of each broad income group",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
         "Note: Projections extend each economy's median growth in GNI per capita over the decade to 2025, with thresholds rising 1.244 percent a "
         "year. The lines step when large economies are reclassified.\n"
