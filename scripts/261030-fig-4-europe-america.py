@@ -5088,7 +5088,7 @@ d['region'] = d.code.map(REGION); d['name'] = d.code.map(NAME)
 SPEC = {
  'asia-pacific': ('Asia-Pacific', ['Japan and Solomon Islands beat their', 'income most; Afghanistan trails it most'],
      f'Covers the {len(R["asia-pacific"])} Asia-Pacific economies ranked in 2025 with GDP data. DPR Korea has no GDP data; other Pacific island states are not ranked.',
-     'movingfrontiers.substack.com/more-than-money-can-explain'),
+     'Read more: movingfrontiers.substack.com'),
  'arab-states': ('Arab States', None,
      f'Covers the {len(R["arab-states"])} members of the League of Arab States ranked in 2025 with GDP data; Yemen is not ranked.', None),
  'eastern-europe-central-asia': ('Eastern Europe and Central Asia', None,
@@ -5134,7 +5134,7 @@ def make(key):
     caption = ('Source: Social Progress Imperative, 2026 Global Social Progress Index; Moving Frontiers calculations.\n'
                f'Note: Predicted score from a regression of the 2025 SPI on log GDP per capita (PPP) across all {len(d)} ranked countries with '
                f'GDP data (R² = {r2:.2f}). {note}\n'
-               f'{link or "movingfrontiers.substack.com/more-than-money-can-explain"}')
+               f'{link or "Read more: movingfrontiers.substack.com"}')
     stem = f'chart-spi-vs-income-{key}'
     H = 2700 + (N - 28) * 57
     size = mf.compose(plot, title, f'SPI score minus the score predicted by GDP per capita, {label}, 2025, points', caption, f'{stem}.png',

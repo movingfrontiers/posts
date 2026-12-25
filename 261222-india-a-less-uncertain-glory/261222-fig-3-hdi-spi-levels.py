@@ -365,7 +365,7 @@ def plot(fig):
 
 compose(plot, "The HDI and the SPI agree on where countries stand",
         "Human Development Index and Social Progress Index, 169 countries, 2025",
-        "Source: UNDP, Human Development Report 2026; Social Progress Imperative, 2026 Global Social Progress Index.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026; Social Progress Imperative, 2026 Global Social Progress Index.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["iso3", "country", "HDI 2025", "SPI 2025", "SPI fitted on HDI", "HDI rank", "SPI rank"],

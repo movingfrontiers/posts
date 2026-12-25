@@ -198,6 +198,6 @@ def plot(fig):
 compose(plot, "Label fitness varies under alternative definitions of the yardstick", "Percent of people whose label fits their living standard, 1990 to 2026",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Lines re-estimated each year follow whoever is in the group, so that series dips when China moves between low and lower-middle income in 1997 to 1999. The pooled lines are $3.78, $7.72 and $23.29 a day (2021 PPP).\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

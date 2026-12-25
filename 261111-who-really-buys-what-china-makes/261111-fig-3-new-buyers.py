@@ -138,7 +138,7 @@ compose(plot, "Who bought China's extra $700 billion?",
         "Source: General Administration of Customs of China, preliminary release of 10 November 2026.\n"
         "Note: Increases are derived from January to October 2026 levels and reported growth rates. "
         "ASEAN is the ten members in the customs grouping. EU is the 27 members.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
         expl="ASEAN and Hong Kong SAR took 43 percent of the increase. The US ranks sixth, level with Africa.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["destination", "increase (US$ bn)", "share of increase (%)"],

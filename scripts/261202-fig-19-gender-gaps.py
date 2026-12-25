@@ -146,7 +146,7 @@ compose(plot, "Ahead in school, behind at work",
         "Women relative to men in Malaysia, men = 100",
         "Source: UNDP, Human Development Report 2025; World Bank, World Development Indicators.\n"
         "Note: Latest year available between 2021 and 2024.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["indicator", "women", "men", "women relative to men (men = 100)"],
           [[n.replace("\n", " "), w, m, round(r, 1)] for (n, w, m, _), r in zip(DATA, REL)])

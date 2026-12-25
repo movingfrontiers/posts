@@ -163,6 +163,6 @@ compose(plot, "Comparisons against the frontier", "Stochastic frontier estimate,
         "Note: The frontier is the inflow of the best performers with given fundamentals. The model splits what the determinants leave unexplained into "
         "noise (σv) and a one-sided shortfall (σu); γ is the part due to shortfall, and the test rejects the absence of a frontier. Efficiency is the "
         "share of frontier FDI attained. *** p < 0.01.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["statistic", "value"], DATA)

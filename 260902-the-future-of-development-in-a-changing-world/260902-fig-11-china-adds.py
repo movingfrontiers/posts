@@ -185,6 +185,6 @@ compose(plot, "China's slower growth still adds a Korea to the global economy ev
         "Source: World Bank, World Development Indicators.\n"
         "Note: Current US dollars, three-year centred averages, so the lines reflect output, inflation and the exchange rate together. Each economy is "
         "measured in the same year as China's increase.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

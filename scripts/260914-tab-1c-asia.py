@@ -228,6 +228,6 @@ def plot(fig):
 compose(plot, "Asia: Distribution of living standards by country", "Percent of the population living at each standard, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Bold marks the economy's own income group: low (L), lower-middle (LM), upper-middle (UM) or high (H). The survey measures consumption (c) or income (i); n marks no survey (imputed). Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). UN subregions.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

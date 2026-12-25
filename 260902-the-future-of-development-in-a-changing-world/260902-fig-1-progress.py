@@ -193,6 +193,6 @@ compose(plot, "The world has made long-term progress", "Education from 1990 to t
         "Source: World Bank, World Development Indicators.\n"
         "Note: Literacy covers people aged 15 and above. Tertiary completion covers people aged 25 and above with at least a short-cycle programme, "
         "bachelor's and higher degrees included. The latest year differs by economy.\n"
-        "movingfrontiers.substack.com/reframing-development",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

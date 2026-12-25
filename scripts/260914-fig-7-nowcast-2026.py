@@ -174,6 +174,6 @@ def plot(fig):
 compose(plot, "As of the 2026 nowcast, the income label fits only five people in ten", "Percent of each group's population, by living standard, 2026 nowcast",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Measured against the 2025 typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). China crosses the high-income threshold in 2026 in the projection of The Great Income Inversion.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

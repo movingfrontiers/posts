@@ -135,7 +135,7 @@ def plot(fig):
 
 compose(plot, "Women's HDI is 14 years behind men's",
         "Human Development Index by sex, India, 1990 to 2025",
-        "Source: UNDP, Human Development Report 2026.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["year", "HDI men", "HDI women", "ratio women to men"],
           [[x, a, b, round(b / a, 3)] for x, a, b in zip(X, MEN, WOMEN)])

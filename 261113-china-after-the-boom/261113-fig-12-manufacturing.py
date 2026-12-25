@@ -133,7 +133,7 @@ def plot(fig):
 
 compose(plot, "China makes 27 percent of manufactures",
         "Share of world manufacturing value added, percent, current US dollars",
-        "Source: World Bank, World Development Indicators.\nNote: China's series starts in 2004. The US series ends in 2021, the latest year in the source.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators.\nNote: China's series starts in 2004. The US series ends in 2021, the latest year in the source.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for iso, name, col in SER:

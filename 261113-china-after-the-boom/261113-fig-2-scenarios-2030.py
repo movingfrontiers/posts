@@ -142,7 +142,7 @@ def plot(fig):
 
 compose(plot, "Growth ran below the reform scenario",
         "China's real GDP growth, percent a year: China 2030 scenarios and outcome",
-        "Source: World Bank and Development Research Center of the State Council, China 2030 (2013); IMF, World Economic Outlook, October 2026.\nNote: The scenario ranges were published as decade averages for 2010 to 2020 and 2020 to 2030. The outcome for 2026 to 2030 is the IMF projection.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank and Development Research Center of the State Council, China 2030 (2013); IMF, World Economic Outlook, October 2026.\nNote: The scenario ranges were published as decade averages for 2010 to 2020 and 2020 to 2030. The outcome for 2026 to 2030 is the IMF projection.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["period", "reform scenario", "low-growth scenario", "high-growth scenario", "outcome", "outcome status"],
           [[p, r, l, h, round(a, 2), "IMF projection" if p == "2026-30" else "actual"] for p, r, l, h, a in zip(PER, REFORM, LOW, HIGH, ACT)])

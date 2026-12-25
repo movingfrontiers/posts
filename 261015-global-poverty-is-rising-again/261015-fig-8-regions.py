@@ -169,6 +169,6 @@ def plot(fig):
 compose(plot, "Poverty has a different face in each region", "Contribution of each dimension to the MPI, percent, 2026",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: Each dimension has a third of the weight, so a contribution above a third means that the poor are deprived in it more often than in the others. Europe and Central Asia has only 1.2 million poor people.\n"
-        "movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

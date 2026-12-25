@@ -166,7 +166,7 @@ compose(plot, "Where the typicality lines come from",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Each curve is scaled to the same area, so the curves compare shapes, not group sizes. The lines "
         "fall where the highest curve changes.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["daily welfare (2021 PPP $)"] + ["density " + CSV_NAME[g].lower() for g, _, _ in GROUPS],

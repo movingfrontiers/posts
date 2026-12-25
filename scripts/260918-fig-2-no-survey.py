@@ -2,7 +2,7 @@
 #
 # World Bank PIP 1000-bin lined-up distributions (March 2026 vintage, 2021 PPP) and World Bank income classifications (OGHIST, July 2026).
 # Standards are separated by the typicality lines of $3.80, $9.21 and $26.86 per person per day; on their derivation see
-# movingfrontiers.substack.com/world-bank-income-classification-living-standards.
+# Read more: movingfrontiers.substack.com.
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -219,6 +219,6 @@ def plot(fig):
 compose(plot, "The 46 economies whose living standards are imputed", "Economies with no household survey in the World Bank data, by region, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: UN regions; the largest population comes first within each income group. The 46 economies hold about 205 million people: 94 million in low-income economies, 18 million in Cambodia, 19 million in upper-middle- and 74 million in high-income economies.\n"
-        "movingfrontiers.substack.com/north-korea",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

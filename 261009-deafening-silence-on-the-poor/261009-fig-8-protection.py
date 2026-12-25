@@ -156,6 +156,6 @@ def plot(fig):
 compose(plot, "Social protection reaches one in ten people in low-income countries", "Percent of people covered by at least one cash benefit, 2023",
         "Source: ILO, World Social Protection Report 2024-26.\n"
         "Note: People who receive a benefit or contribute to a scheme, excluding health. 3.8 billion people had no benefit in 2023. Low-income countries spend 0.8 percent of GDP on social protection excluding health, high-income countries 16.2 percent.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

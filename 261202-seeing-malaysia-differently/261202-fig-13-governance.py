@@ -144,7 +144,7 @@ def plot(fig):
 compose(plot, "What it takes to make change happen",
         "The capabilities and conditions of governance for the future",
         "Source: UNDP (2024), Making Our Future: New Directions for Human Development in Asia and the Pacific.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["layer", "element", "description"],
           [[DO[0], h, b.replace("\n", " ")] for h, b in DO[2]] + [[WILL[0], h, ""] for h in WILL[2]] + [["Core", CORE, ""]])

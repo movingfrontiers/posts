@@ -175,6 +175,6 @@ def plot(fig):
 compose(plot, "Dropping India and China moves the middle lines, not the result", "Typicality lines and fit of the income label, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. Economies left out of the group curves are still counted in the shares; those without a household survey have imputed distributions.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

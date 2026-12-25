@@ -392,7 +392,7 @@ compose(plot, "Malaysia in the mirror",
         "Source: World Bank income classifications and World Development Indicators.\n"
         "Note: Atlas method, current US dollars, on a log scale. Bermuda's value is for 2024. The median high-income "
         "economy is taken over the 59 that report a 2025 value.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["poorer economy", "GNI per capita 2025 (Atlas US$)", "times poorer than Malaysia", "richer economy",

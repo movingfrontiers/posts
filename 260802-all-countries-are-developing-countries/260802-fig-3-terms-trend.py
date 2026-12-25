@@ -277,6 +277,6 @@ compose(plot, "\"Developed\" and \"developing\" still rule the news", "Stories p
         "Source: Media Cloud story index, January 2016 to July 2026.\n"
         "Note: Dotted lines mark the April 2016 World Development Indicators, which dropped the developed and developing distinction, and the "
         "start of the pandemic in March 2020.\n"
-        "movingfrontiers.substack.com/all-countries-are-developing-countries",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), list(ROWS[0]), [list(r.values()) for r in ROWS])

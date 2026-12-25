@@ -182,6 +182,6 @@ def plot(fig):
 compose(plot, "Nominal GDP per capita growth has run below real growth since 2023", "Growth of China's GDP per capita, percent a year, 1995 to 2025",
         "Source: World Bank, World Development Indicators, July 2026 release.\n"
         "Note: Nominal growth is in current yuan. Real growth per capita is real GDP growth less population growth at mid-year.\n"
-        "movingfrontiers.substack.com/a-bigger-china",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

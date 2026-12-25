@@ -171,6 +171,6 @@ compose(plot, "Two in three people live in a country poorer than the world avera
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024.\n"
         "Note: White numbers count the economies. World GNI per capita is $14,801 in 2026. Values for 2026 extend each economy's median growth "
         "over the decade to 2025. Inequality within countries is not shown.\n"
-        "movingfrontiers.substack.com/the-world-turns-rich-this-year",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

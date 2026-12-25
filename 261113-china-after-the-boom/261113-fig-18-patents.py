@@ -134,7 +134,7 @@ def plot(fig):
 
 compose(plot, "China files six in ten patents",
         "Patent applications by residents, thousands",
-        "Source: World Bank, World Development Indicators (World Intellectual Property Organization).\nNote: Counts measure the number of filings, not their quality or value.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, World Development Indicators (World Intellectual Property Organization).\nNote: Counts measure the number of filings, not their quality or value.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = []
 for iso, name, _ in SER + [("WLD", "World", None)]:

@@ -920,6 +920,6 @@ compose(plot, "Household data show that today 84% of individuals live below 40% 
         "Millions of people by daily income or consumption, 2025",
         "Source: World Bank, 1000 Binned Global Distribution (Poverty and Inequality Platform, March 2026 vintage); author's calculations.\n"
         "Note: Household surveys lined up to 2025. The frontier is the weighted mean income of the US, Canada, Australia and New Zealand.\n"
-        "movingfrontiers.substack.com/ai-divergence",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

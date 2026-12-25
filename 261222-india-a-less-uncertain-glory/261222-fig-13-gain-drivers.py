@@ -143,7 +143,7 @@ def plot(fig):
 
 compose(plot, "Education drove half of India's HDI gain",
         "Cumulative change in India's HDI since 1990 by dimension, index points",
-        "Source: UNDP, Human Development Report 2026.\nNote: The change in the HDI is split across its three dimension indices in proportion to the log change of each.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nNote: The change in the HDI is split across its three dimension indices in proportion to the log change of each.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"),
           ["year", "HDI (recomputed)", "health index", "education index", "income index",

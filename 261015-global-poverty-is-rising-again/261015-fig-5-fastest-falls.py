@@ -162,6 +162,6 @@ def plot(fig):
 compose(plot, "34 of 89 countries halved their MPI between surveys", "Percent of the population that is multidimensionally poor",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
         "Note: The 15 steepest falls, ranked by the points lost per year between the first and the latest survey in the trend series. Harmonised estimates.\n"
-        "movingfrontiers.substack.com/global-poverty-is-rising-again",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

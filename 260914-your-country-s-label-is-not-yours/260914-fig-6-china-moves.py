@@ -175,6 +175,6 @@ def plot(fig):
 compose(plot, "As China moves to high income, the high-income label loses much of its fit", "Percent of each group, by living standard, 2025 and the 2026 nowcast",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Both years are measured against the 2025 typicality lines of $3.80, $9.21 and $26.86 a day (2021 PPP). In the nowcast China is classified as high income and moves 1.4 billion people between the groups.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

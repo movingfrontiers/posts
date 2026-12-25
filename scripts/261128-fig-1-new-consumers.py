@@ -133,7 +133,7 @@ def plot(fig):
 compose(plot, "Four in five new consumers will be in Asia",
         "New members of the global consumer class in 2027, millions",
         "Source: World Data Lab, World Consumer Outlook 2027.\n"
-        "movingfrontiers.substack.com/consumer-class-asia",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["region", "new consumers 2027 (million)", "derived"],
           [[c, round(v, 1), c in ("Rest of Asia", "Rest of world")] for c, v in zip(CATS, VALS)])

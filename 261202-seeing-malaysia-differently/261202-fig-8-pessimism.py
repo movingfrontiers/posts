@@ -151,7 +151,7 @@ def plot(fig):
 compose(plot, "Polycrisis pessimism galore",
         "Global outlook over the next 2 and 10 years, percent of survey respondents",
         "Source: World Economic Forum, Global Risks Perception Survey 2025-2026.\n"
-        "movingfrontiers.substack.com/seeing-malaysia-differently",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["horizon"] + [c.lower() for c in CATS],
           [[h] + DATA[h] for h in HORIZONS])

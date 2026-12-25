@@ -363,6 +363,6 @@ compose(plot, "Poverty appears once in 174 Annual Meetings event titles",
         "Words sized by the number of event titles they appear in, 2026",
         "Source: IMF Connect, calendar of the 2026 Annual Meetings of the IMF and the World Bank Group.\n"
         "Note: Words in at least three titles, plus poverty. Related forms count as one word (job and jobs). Names of event series and of the two institutions are left out.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["word", "event_titles"], WORDS)

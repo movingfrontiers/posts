@@ -256,6 +256,6 @@ compose(plot, "World GNI per capita crosses the high-income line in 2026",
         "Source: World Bank OGHIST and WDI, July 2026 release; UN World Population Prospects 2024, from 2026.\n"
         "Note: Projections extend each economy's median growth over the decade to 2025. The threshold lines rise 1.244 percent a year after 2025, "
         "their median annual increase over the same decade.\n"
-        "movingfrontiers.substack.com/the-world-turns-rich-this-year",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

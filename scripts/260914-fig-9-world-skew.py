@@ -293,6 +293,6 @@ def plot(fig):
 compose(plot, "Most of the global population lives below the average", "Distribution of daily welfare across the world population, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: All 218 economies, 8.21 billion people. The figure stops at $100 a day; the top 1 percent live above $165.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -132,7 +132,7 @@ def plot(fig):
 
 compose(plot, "Property investment has nearly halved",
         "China's property sector, index (2021 = 100)",
-        "Source: National Bureau of Statistics of China; Bank for International Settlements.\nNote: Investment is in current yuan. The BIS price index builds on new-home prices and likely understates the fall in resale prices.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: National Bureau of Statistics of China; Bank for International Settlements.\nNote: Investment is in current yuan. The BIS price index builds on new-home prices and likely understates the fall in resale prices.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = [[y, "investment (RMB tn)", INV[y], round(100 * INV[y] / I21, 1)] for y in sorted(INV)] + \
        [[q, "real house price index (2010=100)", BQ[q], round(100 * BQ[q] / P21, 1)] for q in sorted(BQ)]

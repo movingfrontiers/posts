@@ -208,6 +208,6 @@ compose(plot, "Four perspectives on China and the United States", "China as a mu
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: PPP is purchasing power parity; dotted lines are IMF projections. The Maddison Project dates the crossing to 2014, because it measures "
         "GDP in constant 2011 international dollars.\n"
-        "movingfrontiers.substack.com/when-did-china-become-the-worlds",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

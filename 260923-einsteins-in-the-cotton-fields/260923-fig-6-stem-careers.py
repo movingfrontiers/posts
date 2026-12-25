@@ -182,6 +182,6 @@ def plot(fig):
 compose(plot, "Only about a third of top science performers in B-S-J-Z expect a STEM career, half the US rate", "Percent of top science performers who expect a STEM job at 30, 2025",
         "Source: OECD (2026), PISA 2025 Results (Volume I); author's calculations.\n"
         "Note: Implied by published shares with one decimal, so systems with under 2 percent of the pool can be off by several points. Expectations are self-reported at 15 and refer to a job at age 30; non-response may be treated differently across systems.\n"
-        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

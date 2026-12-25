@@ -130,6 +130,6 @@ def plot(fig):
 
 compose(plot, "China makes most clean-energy hardware",
         "China's share of the global total, 2025, percent",
-        "Source: IEA, Global EV Outlook 2026; IEA PVPS, Trends in Photovoltaic Applications 2026; Rhodium Group.\nNote: Solar cells and wind nacelles are shares of manufacturing capacity at end-2025. Battery cells, solar modules and electric cars are shares of 2025 production. The IEA reports battery cells as over 80 percent.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: IEA, Global EV Outlook 2026; IEA PVPS, Trends in Photovoltaic Applications 2026; Rhodium Group.\nNote: Solar cells and wind nacelles are shares of manufacturing capacity at end-2025. Battery cells, solar modules and electric cars are shares of 2025 production. The IEA reports battery cells as over 80 percent.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["technology", "China share (%)", "measure", "source"], [list(r) for r in R])

@@ -192,6 +192,6 @@ compose(plot, "Year-by-year results against the benchmark", "Net FDI inflows of 
         "Source: World Bank WDI and Worldwide Governance Indicators; CEPII GeoDist; UCDP/PRIO Armed Conflict Dataset v26.1.\n"
         "Note: The benchmark applies the pooled regression, estimated without Sri Lanka, to Sri Lanka's own characteristics. Years with incomplete data "
         "are omitted. The positive gaps of 2018 and 2022 come from a lower benchmark: in 2022 growth was −7.3 percent and inflation 50 percent.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

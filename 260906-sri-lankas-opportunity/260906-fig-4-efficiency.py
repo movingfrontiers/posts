@@ -182,6 +182,6 @@ compose(plot, "Sri Lanka trails both its structural peers and its region", "FDI 
         "Note: The frontier is the largest inflow observed for economies with the same fundamentals (stochastic frontier model, 124 economies). "
         "Structural peers are closest to Sri Lanka in size, income, governance, market access and openness; the region is shown for context. Sri "
         "Lanka ranks 103rd of 124.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

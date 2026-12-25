@@ -160,6 +160,6 @@ def plot(fig): squares(fig, 5, lambda v: f"{v:.1f}", "One square is one Korea, m
 compose(plot, "Over the last two decades, Chinese growth has added between two and three Koreas per five-year plan", "Increase in China's GDP over five years, in multiples of Korea's GDP",
         "Source: World Bank, World Development Indicators; IMF, World Economic Outlook, April 2026.\n"
         "Note: Current US dollars. The increase is measured in the dollars of the final year, except for China's starting level, which is in the dollars of the year before the period.\n"
-        "movingfrontiers.substack.com/a-bigger-china",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

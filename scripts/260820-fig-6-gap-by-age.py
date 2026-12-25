@@ -139,7 +139,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STEM = os.path.splitext(os.path.basename(__file__))[0]
 def OUT(ext): return os.path.join(HERE, STEM + ext)
 SRC = 'Source: United Nations, World Population Prospects 2024.'
-READ = 'movingfrontiers.substack.com/india-longevity-gap'
+READ = 'Read more: movingfrontiers.substack.com'
 
 DATA = {"groups": ["0-4", "5-14", "15-29", "30-44", "45-59", "60-74", "75+"], "India": [-0.04, 0.02, 0.19, 0.64, 0.95, 1.03, 0.28], "Vietnam": [0.54, 0.46, 1.27, 1.21, 1.71, 2.54, 1.67]}
 

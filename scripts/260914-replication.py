@@ -54,7 +54,7 @@ which China crosses the high-income threshold. All 218 classified economies are
 counted, including the 46 without a household survey, whose distributions the
 Bank imputes; those 46 never contribute to estimating the lines.
 
-Author: Philip Schellekens, movingfrontiers.substack.com
+Author: Philip Schellekens, Read more: movingfrontiers.substack.com
 Licence: CC BY 4.0 for the text and results; the underlying data are the World
 Bank's, under its own terms.
 """

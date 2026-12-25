@@ -196,6 +196,6 @@ def plot(fig):
 compose(plot, "Four Chinese provinces and the United States hold half the world's top science performers", "Students at Level 5 or 6 in PISA 2025",
         "Source: OECD (2026), PISA 2025 Results (Volume I).\n"
         "Note: The left panel counts top performers in science, reading or mathematics, the right panel in science only, across all 91 participants. B-S-J-Z is Beijing, Shanghai, Jiangsu and Zhejiang.\n"
-        "movingfrontiers.substack.com/einsteins-in-the-cotton-fields",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

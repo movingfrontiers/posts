@@ -164,7 +164,7 @@ def plot(fig):
 
 compose(plot, "India\u2019s 2025 Social Progress Index",
         "",
-        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nNote: Each small square is one indicator. Scores run from 0 to 100.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nNote: Each small square is one indicator. Scores run from 0 to 100.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["level", "item", "indicators", "India 2025"],
           [["component", n, N_IND[i], v] for i, (n, v) in enumerate(COMP)]

@@ -136,7 +136,7 @@ def plot(fig):
 
 compose(plot, "The HDI sees neither India's biggest gains nor its losses",
         "Change in India's SPI component scores, 2011 to 2025, points",
-        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: Social Progress Imperative, 2026 Global Social Progress Index.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["component", "India 2011", "India 2025", "change", "measured by an HDI dimension"],
           [[COMPS[k], IND11[k], IND25[k], round(D[k], 2), "yes" if COMPS[k] in HDI_LINK else "no"] for k in range(12)])

@@ -133,7 +133,7 @@ compose(plot, "Chips and servers drive the boom",
         "Note: Computers and parts are automatic data processing equipment, which includes AI servers. "
         "Labour-intensive goods are furniture, toys, bags, apparel and footwear. Integrated circuit export "
         "volume fell 2.4 percent on the year while the average price rose 143 percent.\n"
-        "movingfrontiers.substack.com",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
         expl="Chip exports rose 137 percent in value while the number of chips shipped fell. This is a price boom.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["product group", "contribution (points)", "share of growth (%)"],

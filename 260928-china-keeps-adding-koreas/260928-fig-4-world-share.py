@@ -160,6 +160,6 @@ def plot(fig): squares(fig, 7, lambda v: f"{v:.1f}%", "One square is one percent
 compose(plot, "Every five years, China has been adding 4 to 7 percent of world GDP to the global economy", "Increase in China's GDP over five years, percent of world GDP",
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: Current US dollars. The increase is measured in the dollars of the final year, except for China's starting level, which is in the dollars of the year before the period.\n"
-        "movingfrontiers.substack.com/a-bigger-china",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

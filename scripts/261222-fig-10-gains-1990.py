@@ -279,6 +279,6 @@ def plot(fig):
 
 compose(plot, "India\u2019s HDI gain since 1990 is the seventh largest of 145 countries",
         "Human Development Index in 1990 and change from 1990 to 2025",
-        "Source: UNDP, Human Development Report 2026.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["iso3", "economy", "HDI 1990", "change 1990-2025"], [list(r) for r in ROWS])

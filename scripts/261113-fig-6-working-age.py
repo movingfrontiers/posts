@@ -138,7 +138,7 @@ def plot(fig):
 
 compose(plot, "China's workforce follows Japan's path",
         "Population aged 15 to 64, index (peak year = 100), by years since the peak",
-        "Source: World Bank, Population Estimates and Projections, July 2026 update.\nNote: Japan's working-age population peaked in 1995 and China's in 2015. Dotted lines are projections.\nmovingfrontiers.substack.com/china-after-the-boom",
+        "Source: World Bank, Population Estimates and Projections, July 2026 update.\nNote: Japan's working-age population peaked in 1995 and China's in 2015. Dotted lines are projections.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 rows = [[y, "Japan", JPN[y], round(100 * JPN[y] / JPN[1995], 2), y - 1995] for y in sorted(JPN)] + \
        [[y, "China", CHN[y], round(100 * CHN[y] / CHN[2015], 2), y - 2015] for y in sorted(CHN)]

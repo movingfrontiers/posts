@@ -165,6 +165,6 @@ compose(plot, "What the data look like", "Descriptive statistics, estimation sam
         "Note: Annual panel of 130 economies of more than one million people, without offshore financial centres. FDI is winsorised at the 1st and 99th "
         "percentiles. Market potential sums other economies' GDP over their distance. War means 1,000 or more battle deaths in the year. Years since "
         "conflict are capped at 30.\n"
-        "movingfrontiers.substack.com/sri-lankas-opportunity",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["variable", "n", "mean", "sd", "min", "max"], DATA)

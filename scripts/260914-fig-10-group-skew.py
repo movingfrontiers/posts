@@ -316,6 +316,6 @@ def plot(fig):
 compose(plot, "Across income groups, two thirds of people live below the mean", "Daily welfare within each income group, 2021 PPP dollars per person, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Each panel has its own dollar scale, drawn from $0.50 a day.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

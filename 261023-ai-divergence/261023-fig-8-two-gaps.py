@@ -156,6 +156,6 @@ def plot(fig):
 
 compose(plot, "AI threatens to open two gaps between rich and poor countries", "How the gaps play out for people, economy and governance",
         "Source: UNDP, The Next Great Divergence.\n"
-        "movingfrontiers.substack.com/ai-divergence",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["area", "capability_gap", "vulnerability_gap"], [list(r) for r in ROWS])

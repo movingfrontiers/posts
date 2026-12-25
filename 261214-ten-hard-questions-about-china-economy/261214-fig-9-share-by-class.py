@@ -107,7 +107,7 @@ def write_csv(path, header, rows):
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
 import json
-READ = "movingfrontiers.substack.com/ten-questions-china-economy"
+READ = "Read more: movingfrontiers.substack.com"
 SRC = "Source: CEPII BACI (HS six-digit products)."
 REDS = ["#F6D9D3", "#EBAA9F", "#DE7566", RED]
 NAVS = ["#D3D8E8", "#9BA6CC", "#5568A6", NAVY]

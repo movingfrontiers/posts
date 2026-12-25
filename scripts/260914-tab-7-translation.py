@@ -182,6 +182,6 @@ def plot(fig):
 compose(plot, "Converting the thresholds instead: every step is a choice", "Lines and label fit when GNI thresholds are translated into welfare, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. A line is the threshold times the median ratio of welfare to GNI per capita among the survey economies whose GNI lies within the window: a factor of 1.25 to 4 on either side. Economies is the number that set each line.\n"
-        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

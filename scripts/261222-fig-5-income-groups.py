@@ -366,7 +366,7 @@ def plot(fig):
 
 compose(plot, "India is above the average of its income group",
         "Human Development Index in 2025, by World Bank income group",
-        "Source: UNDP, Human Development Report 2026; World Bank.\nNote: One bubble per economy, sized by population. Income groups and population are those of 2023. Group averages are population-weighted. The dotted line marks 0.700, the threshold for high human development. Economies above 100 million people are labelled.\nmovingfrontiers.substack.com/india-a-less-uncertain-glory",
+        "Source: UNDP, Human Development Report 2026; World Bank.\nNote: One bubble per economy, sized by population. Income groups and population are those of 2023. Group averages are population-weighted. The dotted line marks 0.700, the threshold for high human development. Economies above 100 million people are labelled.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 write_csv(os.path.join(HERE, NAME + ".csv"), ["iso3", "economy", "income group 2023", "region", "HDI 2025", "population 2023 (millions)"],
           [list(r) for r in ROWS])

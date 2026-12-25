@@ -378,6 +378,6 @@ compose(plot, "Despite convergence, 90% of the world has lived in regions below 
         "Source: Bolt and van Zanden, Maddison Project Database 2023.\n"
         "Note: Constant 2011 international dollars. The Western offshoots are the US, Canada, Australia and New Zealand. The 90 percent is the share of "
         "the population outside Western Europe and the offshoots in 2022.\n"
-        "movingfrontiers.substack.com/ai-divergence",
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
