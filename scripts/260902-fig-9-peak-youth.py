@@ -233,11 +233,11 @@ year,panel,series,billions
 ROWS = list(csv.DictReader(CSV.splitlines()))
 S = {}
 for r in ROWS: S.setdefault((r["panel"], r["series"]), []).append((int(r["year"]), float(r["billions"])))
-PANELS = [("under", "Younger age groups", [("Under 25", "Under 25", NAVY), ("Under 15", "Under 15", SKY), ("Under 5", "Under 5", "#8FA9CF")]),
-          ("aged", "Older age groups", [("Aged 60 plus", "60 and over", RED), ("Aged 70 plus", "70 and over", "#E08878"), ("Aged 80 plus", "80 and over", "#C9962B")])]
+PANELS = [("under", "Younger age groups", [("Under 25", "25-", NAVY), ("Under 15", "15-", SKY), ("Under 5", "5-", "#8FA9CF")]),
+          ("aged", "Older age groups", [("Aged 60 plus", "60+", RED), ("Aged 70 plus", "70+", "#E08878"), ("Aged 80 plus", "80+", "#C9962B")])]
 
 def plot(fig):
-    axes = fig.subplots(1, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, wspace=0.42))
+    axes = fig.subplots(1, 2, gridspec_kw=dict(left=0, right=1, bottom=0, top=1, wspace=0.17))
     for k, (ax, (p, head, ser)) in enumerate(zip(axes, PANELS)):
         style_axes(ax, yticks=True); ax.fill_between([2025, 2100], 0, 3.6, color=BAND, lw=0, zorder=0)
         T(ax, 2097, 0.07, "UN projection", LABEL, 40 * PX, "right", "bottom", bold=False)
@@ -246,7 +246,7 @@ def plot(fig):
             T(ax, 2103, y[-1], lab, c, ha="left")
             if p == "under":
                 i = int(np.argmax(y)); ax.plot(x[i], y[i], "o", color=c, ms=13, zorder=4); T(ax, x[i], y[i] + 0.08, f"Peak {x[i]}", c, 42 * PX, va="bottom")
-        ax.set_xlim(1948, 2100); ax.set_ylim(0, 3.6); ax.set_yticks(range(4)); ax.set_xticks([1950, 2000, 2050, 2100])
+        ax.set_xlim(1948, 2100); ax.set_ylim(0, 3.6); ax.set_yticks(range(4)); ax.set_yticklabels(range(4) if k == 0 else []); ax.set_xticks([1950, 2000, 2050, 2100])
         ax.text(0, 1.03, head, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="bottom")
 
 compose(plot, "The world has reached Peak Youth, with elderly cohorts expanding rapidly", "World population by age group, billions",

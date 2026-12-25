@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1780, 150, 200
+W, H, M, DPI = 2160, 1671, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -128,7 +128,7 @@ CLUSTERS = [               # name, fill, ink for heading and bullets, heading, i
     ("Existential threats", RED, RED, "EXISTENTIAL\nTHREATS",
      ["Climate change", "Biodiversity loss", "Pandemics", "Antimicrobial resistance",
       "Artificial intelligence"]),
-    ("Growing governance risks", NAVY, NAVY, "GROWING\nGOVERNANCE\nRISKS",
+    ("Governance risks", NAVY, NAVY, "GOVERNANCE\nRISKS",
      ["Shrinking civic space", "Democratic backsliding", "Erosion of institutional norms",
       "State capture and corruption", "Polarisation and inequality", "Mis- and disinformation"]),
 ]
@@ -161,7 +161,7 @@ def plot(fig):
         ax.text(x + ox * R, y + oy * R, head, color=ink, fontfamily=CALIBRI, fontweight="bold",
                 fontsize=46 * PX, ha="center", va="center", linespacing=1.15, zorder=4)
 
-compose(plot, "Three clusters of risks are driving turbulence",
+compose(plot, "Three clusters of risks drive turbulence",
         "Risks shaping development prospects in Asia and the Pacific",
         "Source: UNDP 2024 Regional Human Development Report for Asia and the Pacific.\n"
         "Read more: movingfrontiers.substack.com/reframing-development",

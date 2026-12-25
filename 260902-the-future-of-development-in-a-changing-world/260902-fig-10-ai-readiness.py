@@ -371,8 +371,8 @@ def plot(fig):
     lg.plot([x + 0.20, x + 0.75], [base + rmax] * 2, color=INK, lw=3, solid_capstyle="butt", clip_on=False)
     T(lg, x + 0.88, base + rmax, "Group average, weighted by population", LABEL, 40 * PX, "left", bold=False)
 
-compose(plot, "Major AI preparedness gaps exist between countries", "IMF AI Preparedness Index (0 to 1), by World Bank income group in 2023",
-        "Source: IMF, AI Preparedness Index; World Bank income classification and population data.\n"
+compose(plot, "Major AI preparedness gaps exist", "IMF AI Preparedness Index (0 to 1), by World Bank income group in 2023",
+        "Source: IMF; World Bank income classification and population data.\n"
         "Note: Bubble area is proportional to population. Codes mark economies of more than 50 million people and the three highest and lowest "
         "of each group.\n"
         "Read more: movingfrontiers.substack.com/reframing-development",

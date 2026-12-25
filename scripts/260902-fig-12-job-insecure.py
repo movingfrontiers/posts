@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1680, 150, 200
+W, H, M, DPI = 2160, 1946, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -127,7 +127,7 @@ DATA = [("Pakistan", 62, 21, 10, 7), ("Viet Nam", 61, 27, 9, 3), ("Myanmar", 56,
         ("Singapore", 30, 24, 31, 15), ("Bangladesh", 30, 29, 16, 25), ("China", 26, 37, 27, 10),
         ("Mongolia", 23, 40, 23, 14), ("Iran", 23, 32, 15, 30), ("Korea", 21, 52, 21, 6)]
 ORANGE = "#EE8A45"
-CATS = [("Very much", RED, "white"), ("A great deal", ORANGE, INK), ("Not much", SKY, INK), ("Not at all", NAVY, "white")]
+CATS = [("Very much", RED, "white"), ("A great deal", ORANGE, "white"), ("Not much", SKY, "white"), ("Not at all", NAVY, "white")]
 MIN_LABEL = 6
 ROWS = sorted(DATA, key=lambda r: -(r[1] + r[2]))        # most worried first
 
@@ -139,7 +139,7 @@ def plot(fig):
     for yi, r in zip(y, ROWS):
         left = 0
         for (name, col, ink), v in zip(CATS, r[1:]):
-            ax.barh(yi, v, 0.74, left=left, color=col, lw=0, zorder=3)
+            ax.barh(yi, v, 0.82, left=left, color=col, lw=0, zorder=3)
             if v >= MIN_LABEL:
                 ax.text(left + v / 2, yi, f"{v}", color=ink, fontfamily=CALIBRI, fontweight="bold",
                         fontsize=40 * PX, ha="center", va="center_baseline", zorder=4)
