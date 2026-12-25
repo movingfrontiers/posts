@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2130, 150, 200
+W, H, M, DPI = 2160, 2021, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -360,7 +360,7 @@ def plot(fig):
     ax.set_xlim(1814, 2073); ax.set_ylim(20, 90000); ax.set_xticks(range(1820, 2021, 40))
     ax.set_yticks([100, 1000, 10000]); ax.set_yticklabels(["100", "1,000", "10,000"]); ax.minorticks_off(); ax.tick_params(axis="y", which="both", length=0)
 
-compose(plot, "Two centuries of China and the United States", "GDP, billions of 2011 international dollars, log scale, 1820 to 2022",
+compose(plot, "Two centuries of China and the US", "GDP, billions of 2011 international dollars, log scale, 1820 to 2022",
         "Source: Maddison Project Database 2023.\n"
         "Note: China has no annual estimates for most years before 1950.\n"
         "Read more: movingfrontiers.substack.com/when-did-china-become-the-worlds",
