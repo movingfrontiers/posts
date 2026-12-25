@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2000, 150, 200
+W, H, M, DPI = 2160, 2144, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -194,7 +194,7 @@ def plot(fig):
         ax.text(0, 1.015, head, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="bottom")
     key(axes[0], [("Share of value added", NAVY, "o"), ("Share of employment", RED, "o")], up=125)
 
-compose(plot, "Agriculture represents a quarter of Sri Lanka's workers and a twelfth of its output", "Agriculture's share of value added and employment, percent",
+compose(plot, "Agriculture absorbs a quarter of Sri Lanka's workers and a twelfth of its output", "Agriculture's share of value added and employment, percent",
         "Source: World Bank, World Development Indicators.\n"
         "Note: Employment is for 2025 (modelled estimates of the International Labour Organization), value added for 2024. Structural peers are closest "
         "to Sri Lanka in size, income, governance, market access and openness, not in farming.\n"
