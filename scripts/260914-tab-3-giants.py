@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1560, 150, 200
+W, H, M, DPI = 2160, 1507, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -175,6 +175,6 @@ def plot(fig):
 compose(plot, "Dropping India and China moves the middle lines, not the result", "Typicality lines and fit of the income label, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. Economies left out of the group curves are still counted in the shares; those without a household survey have imputed distributions.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

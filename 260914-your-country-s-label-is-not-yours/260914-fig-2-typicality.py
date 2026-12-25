@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2580, 150, 200
+W, H, M, DPI = 2160, 2233, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -316,12 +316,12 @@ AXT = dict(fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=INK, lab
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax); D = {g: np.array([float(r["density_" + g]) for r in ROWS]) for g, _, _ in GROUPS}
     curves(ax, D, 0.3, 600); strip(ax, 0.3, 600, 0.86, 0.96); tags(ax, 0, (0.79,) * 3, 0.86)
-    T(ax, 0.3, 0.97, "Most typical living standard at each level of welfare", LABEL, 40 * PX, "left", "bottom", bold=False)
+    T(ax, 0.3, 0.97, "Most typical living standard at each level of welfare", LABEL, 50 * PX, "left", "bottom", bold=False)
     log_axis(ax); ax.set_ylim(0, 0.98); ax.set_xlabel("Dollars per person per day, 2021 PPP, log scale", **AXT)
 
 compose(plot, "Where the typicality lines come from", "Distribution of daily welfare of the people living in each income group, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: Each curve is scaled to the same area, so the curves compare shapes, not group sizes. The lines fall where the highest curve changes; they move by less than 4 percent for any smoothing bandwidth between 0.05 and 0.4.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

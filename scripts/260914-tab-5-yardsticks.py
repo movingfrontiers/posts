@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1490, 150, 200
+W, H, M, DPI = 2160, 1437, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -171,6 +171,6 @@ def plot(fig):
 compose(plot, "Holding the yardstick still or letting it move", "Label fit under three definitions of the standards, selected years",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: L, LM, UM and H are low, lower-middle, upper-middle and high income. Pooled lines come from all years at once: $3.78, $7.72 and $23.29 a day (2021 PPP). Each year uses the income groups published for it.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

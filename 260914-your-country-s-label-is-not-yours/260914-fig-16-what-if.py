@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2330, 150, 200
+W, H, M, DPI = 2160, 2277, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -300,6 +300,6 @@ def plot(fig):
 compose(plot, "What the world distribution would look like with one kind of inequality removed", "Distribution of daily welfare across the world population, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: All three curves have the same mean. Red places each person at their country's mean welfare. Gold scales each country's distribution so that its mean equals the world mean, which keeps its shape.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

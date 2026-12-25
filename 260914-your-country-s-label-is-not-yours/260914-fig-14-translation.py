@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2460, 150, 200
+W, H, M, DPI = 2160, 2407, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -337,6 +337,6 @@ def plot(fig):
 compose(plot, "How the thresholds would be translated into daily welfare", "Survey welfare as a ratio of GNI per capita, 166 economies, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: The ratio is mean daily welfare times 365 over GNI per capita. Shaded bands hold the economies within a factor of two of each threshold ($1,175, $4,635 and $14,375); diamonds mark their median ratio. Threshold times ratio over 365 gives the line.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2160, 150, 200
+W, H, M, DPI = 2160, 2107, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -293,6 +293,6 @@ def plot(fig):
 compose(plot, "Most of the global population lives below the average", "Distribution of daily welfare across the world population, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
         "Note: All 218 economies, 8.21 billion people. The figure stops at $100 a day; the top 1 percent live above $165.\n"
-        "Read more: movingfrontiers.substack.com/world-bank-income-classification-living-standards",
+        "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
