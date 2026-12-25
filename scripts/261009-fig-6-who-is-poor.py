@@ -1,8 +1,7 @@
-# Figure 4: Acute multidimensional poverty and income poverty in the same country
+# Figure 6: Composition of the 847 million people living on less than $3.00 a day
 #
-# UNDP and OPHI, 2026 global Multidimensional Poverty Index statistical update (October 2026), Table 1, which pairs the MPI headcount of each
-# country with the World Bank headcount below $3.00 a day (2021 PPP). The 20 countries with an MPI headcount of at least 20 percent and the
-# largest gap, sorted by the $3.00 rate.
+# World Bank Poverty and Inequality Platform (March 2026); UNICEF and World Bank, Global Trends in Child Monetary Poverty (2025); ILO estimates
+# in the UN Sustainable Development Goals Report 2026. Total and children refer to 2024, the working poor to 2025.
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -12,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2640, 150, 200
+W, H, M, DPI = 2160, 1840, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -119,28 +118,11 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261009-fig-4-mpi-vs-income"
+NAME = "261009-fig-6-who-is-poor"
 def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
     """Label inside the plot, in the house label font."""
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
                    ha=ha, va=va, **k)
-
-def key(ax, items, y=1.04, size=42, step=44, x0=0.0, up=None):
-    """One row of colour keys above the plot, laid out in pixels (up: pixels above the axes). Items are (label, colour, mark); mark is s, o, l, t, d or D."""
-    fig = ax.figure; fig.canvas.draw(); box = ax.get_window_extent(); r = fig.canvas.get_renderer()
-    y = y if up is None else 1 + up / box.height
-    x = x0 * box.width; tr = ax.transAxes; X = lambda p: p / box.width
-    for lab, col, mark in items:
-        if mark == "s":
-            ax.add_patch(plt.Rectangle((X(x), y - 13 / box.height), X(26), 26 / box.height, transform=tr, facecolor=col,
-                                       edgecolor="none", clip_on=False)); x += 37
-        elif mark in "ltd":
-            ax.plot([X(x), X(x + 62)], [y, y], transform=tr, color=col, lw=2 if mark == "t" else 5, clip_on=False, solid_capstyle="butt",
-                    dashes=(1.6, 1.0) if mark == "d" else (None, None)); x += 76
-        else:
-            ax.plot(X(x + 13), y, mark, transform=tr, mfc=col, mec=INK if mark == "D" else "none", ms=9, clip_on=False); x += 37
-        t = ax.text(X(x), y, lab, transform=tr, color=LABEL, fontfamily=CALIBRI, fontsize=size * PX, ha="left", va="center_baseline")
-        x = t.get_window_extent(r).x1 - box.x0 + step
 
 def save_csv(text):
     """Write the embedded data next to the figure."""
@@ -148,42 +130,24 @@ def save_csv(text):
         f.write(text)
 
 CSV = """\
-country,mpi_survey,acute_mpi_headcount_pct,below_3_dollars_pct,gap_pp
-Guatemala,2014/2015 D,28.88,9.7,19.18
-Sudan,2014 M,52.33,10.1,42.23
-Mauritania,2019/2021 D,58.45,10.2,48.25
-Myanmar,2015/2016 D,38.32,10.3,28.02
-Guinea,2018 D,66.21,11.7,54.51
-Senegal,2023 D,45.08,17.9,27.18
-Côte d'Ivoire,2021 D,42.77,20.8,21.97
-Gambia,2019/2020 D,41.71,22.0,19.71
-Pakistan,2017/2018 D,38.33,23.0,15.33
-Cameroon,2018 D,43.59,26.7,16.89
-Benin,2021/2022 M,55.92,27.2,28.72
-Liberia,2019/2020 D,52.32,33.6,18.72
-Mali,2023/2024 D,64.4,36.1,28.3
-Rwanda,2019/2020 D,48.82,38.6,10.22
-Ethiopia,2019 D,68.74,38.6,30.14
-Chad,2019 M,84.17,39.5,44.67
-Guinea-Bissau,2018/2019 M,64.4,39.9,24.5
-Sierra Leone,2019 D,59.22,41.5,17.72
-Burkina Faso,2021 D,64.47,42.1,22.37
-Niger,2021 N,79.89,60.5,19.39
+group,millions,share
+Children under 18,412.0,0.487
+Adults who work,284.0,0.335
+"Other adults (older, disabled, carers, unemployed)",150.8,0.178
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-ROWS = ROWS[::-1]
+NAMES = ["Children\nunder 18", "Adults\nwho work", "Other\nadults"]; COL = [RED, SKY, NAVY]
 
 def plot(fig):
-    ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
-    for y, r in zip(range(n - 1, -1, -1), ROWS):
-        a, b = float(r["below_3_dollars_pct"]), float(r["acute_mpi_headcount_pct"]); ax.plot([a, b], [y, y], color="#B4BAC4", lw=5, zorder=2)
-        for v, c, s in ((a, NAVY, -1), (b, RED, 1)): ax.plot(v, y, "o", color=c, ms=14, zorder=4); T(ax, v + 1.9 * s, y, f"{v:.0f}", c, S_VALUE, "left" if s > 0 else "right", "center_baseline")
-    ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([r["country"] for r in ROWS], fontsize=S_TICK); ax.set_xlim(0, 90); ax.set_ylim(-0.6, n - 0.4); ax.set_xticks(range(0, 81, 20))
-    key(ax, [("Below $3.00 a day", NAVY, "o"), ("In acute multidimensional poverty", RED, "o")], y=1.02)
+    ax = fig.add_subplot(111); style_axes(ax); left = 0.0
+    for r, n, c in zip(ROWS, NAMES, COL):
+        v = float(r["millions"]); ax.barh(0, v, 0.8, left=left, color=c, lw=0, zorder=3); T(ax, left + v / 2, 0.06, f"{100 * float(r['share']):.0f}%", "white", 100 * PX, zorder=4); T(ax, left + v / 2, -0.10, f"{v:,.0f} million", "white", S_LABEL, zorder=4, bold=False)
+        T(ax, left + v / 2, 0.43, n, c, 58 * PX, va="bottom", linespacing=1.0); left += v
+    ax.set_xlim(0, left); ax.set_ylim(-0.46, 0.64); ax.set_xticks([0, 200, 400, 600, 800])
 
-compose(plot, "The 20 largest gaps between the MPI and income poverty", "Percent of the population that is poor on each measure",
-        "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026; World Bank.\n"
-        "Note: Countries with an MPI headcount of at least 20 percent and the largest gap. The two measures come from different surveys, both the latest between 2014 and 2025. Acute poverty is more than double income poverty in 15 of the 91 countries with both measures and an MPI headcount of at least 10 percent.\n"
+compose(plot, "Only a third of the world's extreme poor are workers", "Millions of people living on less than $3.00 a day",
+        "Source: World Bank; UNICEF; ILO estimates in the UN SDG Report 2026.\n"
+        "Note: Children refer to 2024, workers to 2025. Other adults (older, disabled, carers, unemployed) are the residual. Working poverty counts people aged 15 and over, so some working 15- to 17-year-olds are in both of the first two groups.\n"
         "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

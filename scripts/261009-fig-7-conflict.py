@@ -1,7 +1,7 @@
-# Figure 3: People in acute multidimensional poverty, 2026
+# Figure 7: People living on less than $3.00 a day in economies affected by conflict or instability
 #
-# UNDP and OPHI, 2026 global Multidimensional Poverty Index statistical update (October 2026), Table 1; children from the UNDP release.
-# Headcounts of the latest survey (2014 to 2025) applied to the 2024 population of 108 countries. The categories overlap.
+# World Bank, Fragility and Conflict: On the Front Lines of the Fight against Poverty (June 2025); Poverty and Inequality Platform (March 2026)
+# for the world total.
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 1970, 150, 200
+W, H, M, DPI = 2160, 1741, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -118,7 +118,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261009-fig-3-mpi-groups"
+NAME = "261009-fig-7-conflict"
 def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
     """Label inside the plot, in the house label font."""
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
@@ -130,28 +130,25 @@ def save_csv(text):
         f.write(text)
 
 CSV = """\
-group,poor_millions_2024_population
-All in acute multidimensional poverty,1198
-Live in middle-income countries,779
-Are children under 18,617
-Live in Sub-Saharan Africa,616
-Are in severe multidimensional poverty,534
-Live in South Asia,393
+group,poor_millions_2025
+conflict or instability affected economies,421.0
+all other economies,416.2
+"conflict affected economies, 2030 projection",435.0
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-NAMES = {"All in acute multidimensional poverty": "All multi-\ndimensionally poor", "Live in middle-income countries": "In middle-income\ncountries", "Are children under 18": "Children\nunder 18", "Live in Sub-Saharan Africa": "In Sub-Saharan\nAfrica",
-         "Are in severe multidimensional poverty": "In severe\npoverty", "Live in South Asia": "In South Asia"}
+LAB = [("Conflict or\ninstability, 2025", "half of the world", RED), ("All other\neconomies, 2025", "half of the world", NAVY), ("Conflict or\ninstability, 2030", "nearly 60 percent, projection", RED)]
 
 def plot(fig):
-    ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
-    for y, r in zip(range(n - 1, -1, -1), ROWS):
-        v = float(r["poor_millions_2024_population"]); c = NAVY if y == n - 1 else RED if "children" in r["group"] or "severe" in r["group"] else SKY
-        ax.barh(y, v, 0.7, color=c, lw=0, zorder=3); T(ax, v - 14, y, f"{v:,.0f}", "white", 58 * PX, "right", "center_baseline", zorder=4)
-    ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([NAMES[r["group"]] for r in ROWS], fontsize=S_LABEL, linespacing=1.05); ax.set_xlim(0, 1210); ax.set_ylim(-0.55, n - 0.45); ax.set_xticks(range(0, 1201, 300)); ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    ax = fig.add_subplot(111); style_axes(ax, yticks=True)
+    for y, r, (n, s, c) in zip((2, 1, 0), ROWS, LAB):
+        v = float(r["poor_millions_2025"]); p = "projection" in s
+        ax.barh(y, v, 0.66, color="white" if p else c, edgecolor=c if p else "none", hatch="//" if p else None, lw=2 if p else 0, zorder=3)
+        T(ax, v / 2, y, f"{v:,.0f}", c if p else "white", 72 * PX, va="center_baseline", zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=2.5) if p else None); T(ax, v + 9, y, s.replace(", ", ",\n"), c, S_VALUE, "left", linespacing=1.05)
+    ax.set_yticks([2, 1, 0]); ax.set_yticklabels([n for n, _, _ in LAB], fontsize=S_LABEL, linespacing=1.05); ax.set_xlim(0, 570); ax.set_ylim(-0.5, 2.5); ax.set_xticks(range(0, 501, 100))
 
-compose(plot, "Acute multidimensional poverty: 1.2 billion people, half of them children, and rising for the first time", "Millions of people in acute multidimensional poverty, 108 countries, 2026",
-        "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
-        "Note: Acute poverty is a deprivation score of a third or more across ten indicators of health, education and living standards, severe poverty of a half or more. The categories overlap. UNDP reports the first rise since the index began in 2010.\n"
+compose(plot, "Half the extreme poor live in economies affected by conflict or instability", "Millions of people living on less than $3.00 a day, 2025 and 2030",
+        "Source: World Bank, Fragility and Conflict (June 2025) and Poverty and Inequality Platform.\n"
+        "Note: The 39 economies on the World Bank's 2025 list of fragile and conflict-affected situations, 21 of them in active conflict.\n"
         "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

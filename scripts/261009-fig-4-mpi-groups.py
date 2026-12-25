@@ -1,7 +1,7 @@
-# Figure 1: People living on less than $3.00 a day by region, 1990 to 2026
+# Figure 4: People in acute multidimensional poverty, 2026
 #
-# World Bank Poverty and Inequality Platform, March 2026 release ($3.00 line, 2021 PPP), millions of people. 2025 and 2026 are nowcasts. The
-# rest of the world is the residual after the four regions.
+# UNDP and OPHI, 2026 global Multidimensional Poverty Index statistical update (October 2026), Table 1; children from the UNDP release.
+# Headcounts of the latest survey (2014 to 2025) applied to the 2024 population of 108 countries. The categories overlap.
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2300, 150, 200
+W, H, M, DPI = 2160, 1861, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -118,24 +118,11 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261009-fig-1-by-region"
+NAME = "261009-fig-4-mpi-groups"
 def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
     """Label inside the plot, in the house label font."""
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
                    ha=ha, va=va, **k)
-
-def spread(vals, gap):
-    """Move label positions apart until neighbours are at least `gap` apart, keeping their order (high to low)."""
-    p = list(vals)
-    for _ in range(600):
-        moved = False
-        for i in range(len(p) - 1):
-            d = gap - (p[i] - p[i + 1])
-            if d > 1e-9:
-                p[i] += d / 2; p[i + 1] -= d / 2; moved = True
-        if not moved:
-            break
-    return p
 
 def save_csv(text):
     """Write the embedded data next to the figure."""
@@ -143,62 +130,28 @@ def save_csv(text):
         f.write(text)
 
 CSV = """\
-year,world,sub_saharan_africa,south_asia,east_asia_pacific,mena_afg_pak,rest
-1990,2300.59,320.62,503.36,1218.39,131.18,127.04
-1991,2323.39,336.15,513.7,1217.19,126.03,130.32
-1992,2328.28,351.33,517.33,1204.14,114.44,141.04
-1993,2340.34,365.06,519.47,1189.78,118.17,147.86
-1994,2301.76,375.25,522.53,1134.64,110.12,159.22
-1995,2260.42,384.35,529.3,1081.89,111.24,153.64
-1996,2216.92,391.16,536.23,1022.37,103.93,163.23
-1997,2226.83,399.16,546.1,1019.47,104.68,157.42
-1998,2272.78,409.6,555.73,1038.22,109.23,160.0
-1999,2268.8,418.62,561.85,997.69,113.11,177.53
-2000,2230.9,425.25,570.41,955.14,117.93,162.17
-2001,2201.68,428.47,580.0,911.5,124.53,157.18
-2002,2134.9,437.3,589.72,835.15,125.2,147.53
-2003,2061.05,441.91,594.61,762.16,117.84,144.53
-2004,1964.86,431.63,596.51,697.1,108.21,131.41
-2005,1862.92,431.55,583.85,616.6,104.79,126.13
-2006,1797.69,434.88,556.72,596.29,100.56,109.24
-2007,1705.36,437.38,528.59,541.91,97.69,99.79
-2008,1648.77,439.12,517.99,510.62,87.82,93.22
-2009,1594.98,447.31,493.32,469.61,93.29,91.45
-2010,1469.14,441.99,439.27,417.49,83.53,86.86
-2011,1353.78,445.15,403.48,340.58,82.91,81.66
-2012,1279.3,445.68,374.34,297.89,80.25,81.14
-2013,1126.5,448.11,342.17,203.76,77.63,54.83
-2014,1066.89,452.14,304.43,177.3,78.23,54.79
-2015,998.79,465.13,263.32,139.38,78.67,52.29
-2016,946.66,475.2,223.47,116.22,80.2,51.57
-2017,898.0,482.06,187.86,96.55,79.49,52.04
-2018,855.84,489.9,158.02,77.15,80.75,50.02
-2019,837.17,499.85,139.89,60.96,86.43,50.04
-2020,896.38,537.75,152.22,64.53,95.33,46.55
-2021,897.15,554.12,128.66,62.25,103.13,48.99
-2022,869.96,561.86,101.01,57.38,105.28,44.43
-2023,856.26,575.07,77.74,52.11,110.82,40.52
-2024,846.76,582.13,63.44,47.16,116.85,37.18
-2025,837.21,585.32,52.19,42.48,121.28,35.94
-2026,826.02,586.59,42.9,39.15,122.06,35.32
+group,poor_millions_2024_population
+All in acute multidimensional poverty,1198
+Live in middle-income countries,779
+Are children under 18,617
+Live in Sub-Saharan Africa,616
+Are in severe multidimensional poverty,534
+Live in South Asia,393
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-X = np.array([int(r["year"]) for r in ROWS])
-SER = [("sub_saharan_africa", "Sub-Saharan\nAfrica", RED, RED), ("south_asia", "South Asia", NAVY, NAVY), ("east_asia_pacific", "East Asia\nand Pacific", SKY, "#3E6FA8"), ("mena_afg_pak", "Middle East and\nNorth Africa", GOLD, "#8A6612"), ("rest", "Rest of\nthe world", "#B4BAC4", "#666666")]
+NAMES = {"All in acute multidimensional poverty": "All multi-\ndimensionally poor", "Live in middle-income countries": "In middle-income\ncountries", "Are children under 18": "Children\nunder 18", "Live in Sub-Saharan Africa": "In Sub-Saharan\nAfrica",
+         "Are in severe multidimensional poverty": "In severe\npoverty", "Live in South Asia": "In South Asia"}
 
 def plot(fig):
-    ax = fig.add_subplot(111); style_axes(ax, yticks=True); up = np.zeros(len(X)); end = []
-    for c, lab, col, tc in SER:
-        v = np.array([float(r[c]) for r in ROWS]); ax.fill_between(X, up, up + v, color=col, lw=0, zorder=2); end.append((up[-1] + v[-1] / 2, lab, tc, v[-1])); up = up + v
-    ax.fill_between([2024.5, 2026], 0, 2500, color="white", alpha=0.45, lw=0, zorder=3); T(ax, 2025.9, 1010, "Nowcast", LABEL, 40 * PX, "right", bold=False, rotation=90, va="bottom")
-    end = end[::-1]
-    for (m, lab, tc, v), y in zip(end, spread([e[0] for e in end], 215)): T(ax, 2026.8, y, f"{lab} {v:,.0f}" if "\n" not in lab else f"{lab}: {v:,.0f}".replace(":", ""), tc, ha="left", linespacing=1.0)
-    T(ax, 1990.2, up[0] + 70, f"{up[0]:,.0f}", INK, S_HEAD, "left", "bottom"); T(ax, 2026, up[-1] + 30, f"{up[-1]:,.0f}", INK, S_HEAD, "right", "bottom", zorder=5)
-    ax.set_xlim(1990, 2026.1); ax.set_ylim(0, 2500); ax.set_yticks(range(0, 2501, 500)); ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}")); ax.set_xticks([1990, 2000, 2010, 2020])
+    ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
+    for y, r in zip(range(n - 1, -1, -1), ROWS):
+        v = float(r["poor_millions_2024_population"]); c = NAVY if y == n - 1 else RED if "children" in r["group"] or "severe" in r["group"] else SKY
+        ax.barh(y, v, 0.7, color=c, lw=0, zorder=3); T(ax, v - 14, y, f"{v:,.0f}", "white", 58 * PX, "right", "center_baseline", zorder=4)
+    ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([NAMES[r["group"]] for r in ROWS], fontsize=S_LABEL, linespacing=1.05); ax.set_xlim(0, 1210); ax.set_ylim(-0.55, n - 0.45); ax.set_xticks(range(0, 1201, 300)); ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:,.0f}"))
 
-compose(plot, "After a rapid fall, extreme poverty reduction has stalled", "Millions of people living on less than $3.00 a day, 1990 to 2026",
-        "Source: World Bank, Poverty and Inequality Platform, March 2026 release.\n"
-        "Note: 2021 PPP dollars. 2025 and 2026 are World Bank nowcasts. The Middle East and North Africa includes Afghanistan and Pakistan.\n"
+compose(plot, "1.2 billion people are multidimensionally poor, half of them children", "Millions of people in acute multidimensional poverty, 108 countries, 2026",
+        "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"
+        "Note: Acute poverty is a deprivation score of a third or more across ten indicators of health, education and living standards, severe poverty of a half or more. The categories overlap. UNDP reports the first rise since the index began in 2010.\n"
         "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)
