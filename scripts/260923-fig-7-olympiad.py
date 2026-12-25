@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2420, 150, 200
+W, H, M, DPI = 2160, 2180, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -156,8 +156,8 @@ def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     for i, r in enumerate(ROWS):
         v = float(r[V])
-        for x, y, c in ((i - 0.21, 100, RED), (i + 0.21, v, NAVY)): ax.bar(x, y, 0.4, color=c, lw=0, zorder=3); T(ax, x, y + 1, f"{y:.0f}", c, 66 * PX, va="bottom")
-        T(ax, i + 0.21, v / 2, f"−{100 - v:.0f}%", "white", 72 * PX, va="center_baseline", zorder=4)
+        for x, y, c in ((i - 0.21, 100, RED), (i + 0.21, v, NAVY)): ax.bar(x, y, 0.4, color=c, lw=0, zorder=3); T(ax, x, y + 1, f"{y:.0f}", c, 48 * PX, va="bottom")
+        T(ax, i + 0.21, v / 2, f"−{100 - v:.0f}%", "white", 48 * PX, va="center_baseline", zorder=4)
     ax.set_xticks([0, 1]); ax.set_xticklabels([r["output"] for r in ROWS], fontsize=S_LABEL); ax.set_xlim(-0.5, 1.5); ax.set_ylim(0, 112); ax.set_yticks(range(0, 101, 20))
     key(ax, [("From a high-income country", RED, "s"), ("From a low-income country", NAVY, "s")], up=44)
 
