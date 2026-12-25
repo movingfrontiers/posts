@@ -1,4 +1,4 @@
-# Figure 7: Population covered by at least one social protection cash benefit, 2023
+# Figure 8: Population covered by at least one social protection cash benefit, 2023
 #
 # ILO, World Social Protection Report 2024-26 (SDG indicator 1.3.1). Effective coverage counts people who receive a benefit or contribute to a
 # scheme, excluding health.
@@ -118,7 +118,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261009-fig-7-protection"
+NAME = "261009-fig-8-protection"
 def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
     """Label inside the plot, in the house label font."""
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,

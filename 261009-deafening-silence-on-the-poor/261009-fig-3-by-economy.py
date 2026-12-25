@@ -1,4 +1,4 @@
-# Figure 2: Extreme poverty rate by economy, each bar as wide as the population
+# Figure 3: Extreme poverty rate by economy, each bar as wide as the population
 #
 # World Bank Poverty and Inequality Platform, country estimates at the $3.00 line (2021 PPP), latest national survey of each economy: 171
 # economies with 7.7 billion people. Survey years run from 1992 to 2025, with a median of 2021.
@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2550, 150, 200
+W, H, M, DPI = 2160, 2441, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -118,7 +118,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261009-fig-2-by-economy"
+NAME = "261009-fig-3-by-economy"
 def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
     """Label inside the plot, in the house label font."""
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
@@ -336,7 +336,7 @@ def plot(fig):
     ax.set_xlim(0, left); ax.set_ylim(0, 100); ax.set_yticks(range(0, 101, 25)); ax.set_xticks(range(0, 8)); ax.set_xlabel("Billions of people, from the highest to the lowest poverty rate", fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=INK, labelpad=16)
     key(ax, [(l, c, "s") for _, l, c in CLASS], y=1.03, step=36)
 
-compose(plot, "In 12 economies most people live on less than $3.00 a day; in 56, at least one in ten does", "Percent of the population living on less than $3.00 a day, latest survey",
+compose(plot, "In 12 economies, most people live on less than $3.00 a day", "Percent of the population living on less than $3.00 a day, latest survey",
         "Source: World Bank, Poverty and Inequality Platform, March 2026 release.\n"
         "Note: 171 economies with 7.7 billion people. Surveys run from 1992 to 2025 (median 2021), so the area of the bars, about 730 million people, is below the current World Bank count.\n"
         "movingfrontiers.substack.com",
