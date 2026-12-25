@@ -161,7 +161,7 @@ year,real_idx,yuan_idx,usd_idx
 2025,251.6,334.4,314.9
 """
 ROWS = list(csv.DictReader(CSV.splitlines())); X = [int(r["year"]) for r in ROWS]
-SER = [("yuan_idx", "Current yuan", GOLD, "#8A6612"), ("usd_idx", "Current dollars", RED, RED), ("real_idx", "Constant prices", NAVY, NAVY)]
+SER = [("yuan_idx", "Current yuan", SKY, "#3E6FA8"), ("usd_idx", "Current dollars", RED, RED), ("real_idx", "Constant prices", NAVY, NAVY)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.fill_between([2021, 2023], 90, 365, color=BAND, lw=0, zorder=0)

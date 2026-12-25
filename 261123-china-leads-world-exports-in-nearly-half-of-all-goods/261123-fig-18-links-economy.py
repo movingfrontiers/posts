@@ -12,6 +12,7 @@ W, H, M, DPI = 2160, 2160, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 FD = "/usr/share/fonts/truetype/"
@@ -200,7 +201,7 @@ def ends(ax, x, items, gap, size=None, fmt="{:.0f}", dx=14):
 NAME, DATA = "261123-fig-18-links-economy", "261123-fig-18-links-economy"
 # Change between 2001 and 2024, in percentage points, of China's share of each economy's goods imports and goods exports.
 D = [r for r in rows(DATA) if r["share_of_imports_2001"] and r["share_of_exports_2001"]]
-COL = {"High income": NAVY, "Upper middle income": SKY, "Lower middle income": GOLD, "Low income": RED}
+COL = {"High income": NAVY, "Upper middle income": GREEN, "Lower middle income": ORANGE, "Low income": RED}
 TAG = ["VNM", "NGA", "RUS", "BRA", "AUS", "USA", "JPN", "IDN", "BGD", "CHL", "PER", "KAZ", "GHA", "KHM"]
 def plot(fig):
     ax = fig.add_axes([0.1, 0.1, 0.87, 0.88]); style_axes(ax, yticks=True); ax.plot([-5, 50], [-5, 50], color=INK, lw=2.2, dashes=(1, 1.6), zorder=1); ax.axhline(0, color=INK, lw=1.2, zorder=1)
@@ -212,7 +213,7 @@ def plot(fig):
     ax.set_xlim(-3, 53); ax.set_ylim(-14, 53); ax.set_xticks([0, 10, 20, 30, 40, 50]); ax.set_yticks([-10, 0, 10, 20, 30, 40, 50]); ax.spines["bottom"].set_visible(False)
     ax.set_xlabel("Change in China's share of their imports, percentage points", fontsize=S_LABEL, color=LABEL, labelpad=12)
     lab(ax, -2.5, 52.5, "Change in China's share of their exports, percentage points", LABEL, bold=False, size=S_LABEL, va="top")
-    for i, (k, c) in enumerate(COL.items()): ax.plot(-1.5, 45.5 - i * 3.4, "o", clip_on=False, color=c, ms=12); lab(ax, 0, 45.5 - i * 3.4, k, c, size=S_TICK)
+    for i, (k, c) in enumerate(COL.items()): ax.plot(-1.5, 45.5 - i * 3.4, "o", clip_on=False, color=c, ms=12); lab(ax, 0, 45.5 - i * 3.4, k, "#B8860B" if c == ORANGE else c, size=S_TICK)
     lab(ax, 38, 43.5, "Equal change", GREY_TXT, bold=False, size=S_TICK * 0.85, ha="right")
     lab(ax, 30, -9.5, f"{n_above} of {len(D)} economies lie below the line", RED, size=S_LABEL)
 compose(plot, "Imports from China rose faster", "Change in China's share of each economy's trade, 2001 to 2024",

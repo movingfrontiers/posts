@@ -12,6 +12,7 @@ W, H, M, DPI = 2160, 2160, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 FD = "/usr/share/fonts/truetype/"
@@ -305,7 +306,7 @@ ROWS = [
     ("ZMB", "Zambia", "LM", "Sub-Saharan Africa", 0.600, 20.724),
     ("ZWE", "Zimbabwe", "LM", "Sub-Saharan Africa", 0.626, 16.341)
 ]
-GROUPS = [("H", "High\nincome", SKY), ("UM", "Upper-middle\nincome", GOLD), ("LM", "Lower-middle\nincome", "#8A93A6"), ("L", "Low\nincome", RED)]
+GROUPS = [("H", "High\nincome", NAVY), ("UM", "Upper-middle\nincome", GREEN), ("LM", "Lower-middle\nincome", ORANGE), ("L", "Low\nincome", RED)]
 S_PER_MILLION = 6.6     # scatter area, points squared, per million people
 YLIM = (0.36, 1.0)
 LABEL_POP = 100
@@ -340,7 +341,7 @@ def plot(fig):
                 path_effects=[pe.Stroke(linewidth=6.5, foreground="white"), pe.Normal()])
         for j, r in enumerate(g):
             if r[0] == "IND":
-                ax.scatter([x[j]], [ys[j]], s=s[j], facecolors=NAVY, edgecolors="none", zorder=4)
+                ax.scatter([x[j]], [ys[j]], s=s[j], facecolors=INK, edgecolors="none", zorder=4)
                 ax.text(x[j], ys[j], "India", color="white", fontsize=S_TICK, fontweight="bold", ha="center", va="center", zorder=7)
             elif r[5] >= LABEL_POP:
                 ax.text(x[j], ys[j], r[0], color=INK, fontsize=S_TICK * 0.72, ha="center", va="center", zorder=6,

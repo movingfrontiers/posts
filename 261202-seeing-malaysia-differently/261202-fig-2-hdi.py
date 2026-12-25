@@ -12,6 +12,7 @@ W, H, M, DPI = 2160, 2160, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 FD = "/usr/share/fonts/truetype/"
@@ -313,8 +314,8 @@ ROWS = list(csv.DictReader(io.StringIO(RAW)))
 for r in ROWS:
     r["hdi"] = float(r["hdi"]); r["population_m"] = float(r["population_m"])
 FOCUS, FORCE = "MYS", {"SGP", "HKG", "KOR"}
-GROUPS = [("H", "High\nincome", NAVY), ("UM", "Upper-middle\nincome", SKY),
-          ("LM", "Lower-middle\nincome", GOLD), ("L", "Low\nincome", RED)]
+GROUPS = [("H", "High\nincome", NAVY), ("UM", "Upper-middle\nincome", GREEN),
+          ("LM", "Lower-middle\nincome", ORANGE), ("L", "Low\nincome", RED)]
 S_PER_MILLION, FACE_ALPHA = 3.6, 0.72
 LEGEND_POPS, LABEL_POP, LABEL_TAIL, BAR_LW = [1, 10, 100, 1000], 50, 3, 3.0
 XLIM, YLIM = (-0.58, 3.58), (0.36, 1.0)
@@ -413,7 +414,7 @@ def plot(fig):
     ax.set_xticks(range(len(GROUPS))); ax.set_xticklabels([n for _, n, _ in GROUPS])
     ax.tick_params(axis="x", length=0, pad=14)
     for tl, (_, _, colr) in zip(ax.get_xticklabels(), GROUPS):
-        tl.set_fontfamily(CALIBRI); tl.set_fontweight("bold"); tl.set_fontsize(S_HEAD); tl.set_color(colr)
+        tl.set_fontfamily(CALIBRI); tl.set_fontweight("bold"); tl.set_fontsize(S_HEAD); tl.set_color("#B8860B" if colr == ORANGE else colr)
         tl.set_linespacing(1.05); tl.set_va("top")
     # legend strip: the circles use the scatter scale of the chart, so they are to size
     LH = LEG_PX / DPI; lg = fig.add_axes([L, 0, R - L, LEG_PX / h]); LW = w * (R - L) / DPI

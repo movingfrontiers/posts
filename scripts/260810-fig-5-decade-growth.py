@@ -583,7 +583,7 @@ economy,,2016-25,2016,2025,Zimbabwe,ZWE,LM,L,False,10,10.7815,16.951,2025,True,,
 """
 ROWS = [r for r in csv.DictReader(CSV.splitlines()) if r["record_type"] == "chart_series"]
 DEC = ["1988-95", "1996-2005", "2006-15", "2016-25"]
-SER = [("Unweighted median", SKY), ("Population-weighted median", NAVY)]
+SER = [("Unweighted median", NAVY), ("Population-weighted median", RED)]
 V = {(r["series"], r["decade"]): float(r["decade_median_growth_pct"]) for r in ROWS}
 assert len(V) == 8
 

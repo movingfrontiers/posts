@@ -151,12 +151,12 @@ def plot(fig):
     ys = np.arange(len(DATA))[::-1]
     ax.set_xlim(0, 30.5); ax.set_ylim(-0.6, len(DATA) - 0.4)
     for y, (name, lab, v) in zip(ys, DATA):
-        col = SKY if name.rsplit("(", 1)[1][:-1] in WEST else NAVY
+        col = RED if name.rsplit("(", 1)[1][:-1] in WEST else NAVY
         ax.barh(y, v, 0.62, color=col, lw=0, zorder=3)
         T(ax, v + 0.35, y, lab, col, ha="left", va="center_baseline")
     ax.plot([1, 1], [-0.6, len(DATA) - 0.4], color=INK, lw=2.6, dashes=(1, 1.6), zorder=4)
     ax.set_yticks(ys); ax.set_yticklabels([d[0] for d in DATA], fontsize=S_TICK); ax.set_xticks(range(0, 31, 5))
-    key(ax, [("Non-Western outlet", NAVY, "s"), ("Western outlet", SKY, "s")], y=1.03)
+    key(ax, [("Non-Western outlet", NAVY, "s"), ("Western outlet", RED, "s")], y=1.03)
 
 compose(plot, "Non-Western media favor \"developed\" over \"high income\" more strongly",
         "\"Developed country\" stories per \"high-income country\" story, 2016 to 2026",

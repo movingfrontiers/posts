@@ -14,6 +14,7 @@ W, H, M, DPI = 2160, 1910, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -211,7 +212,7 @@ def plot(fig):
     for k, (ax, (c, head, rate)) in enumerate(zip(axes, PANELS)):
         style_axes(ax, yticks=True); ax.set_yscale("log"); v = {x: float(r[c]) for x, r in zip(X, ROWS)}
         edges = [[YLO] * len(X)] + TH + [[YHI] * len(X)]
-        for col, lo, hi in zip((RED, GOLD, SKY, NAVY), edges, edges[1:]): ax.fill_between(X, lo, hi, color=col, lw=0, zorder=0)
+        for col, lo, hi in zip((RED, ORANGE, GREEN, NAVY), edges, edges[1:]): ax.fill_between(X, lo, hi, color=col, lw=0, zorder=0)
         for e in TH: ax.plot(X, e, color="white", lw=2, alpha=0.85, dashes=(4, 2), zorder=2)
         ax.plot([2025.5] * 2, [YLO, YHI], color="white", lw=2.6, dashes=(1, 1.6), zorder=2)
         halo = [pe.Stroke(linewidth=9, foreground=INK), pe.Normal()]; a, p = [x for x in X if x <= 2025], [x for x in X if x >= 2025]
@@ -230,7 +231,7 @@ def plot(fig):
         px = 1 / ax.get_window_extent().height
         ax.text(0, 1 + 72 * px, head, transform=ax.transAxes, color=INK, fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, ha="left", va="baseline")
         T(ax, 0, 1 + 20 * px, rate, LABEL, 44 * PX, "left", "baseline", bold=False, transform=ax.transAxes)
-    for s, col, lo, hi in (("High", NAVY, TH[2][-1], YHI), ("Upper-\nmiddle", SKY, TH[1][-1], TH[2][-1]), ("Lower-\nmiddle", "#8A6612", TH[0][-1], TH[1][-1]), ("Low", RED, YLO, TH[0][-1])):
+    for s, col, lo, hi in (("High", NAVY, TH[2][-1], YHI), ("Upper-\nmiddle", GREEN, TH[1][-1], TH[2][-1]), ("Lower-\nmiddle", "#B8860B", TH[0][-1], TH[1][-1]), ("Low", RED, YLO, TH[0][-1])):
         T(axes[1], 2051.5, (lo * hi) ** 0.5, s, col, ha="left", linespacing=1.0)
 
 compose(plot, "Sri Lanka’s path to high income", "GNI per capita extrapolated on past growth, US dollars, log scale",

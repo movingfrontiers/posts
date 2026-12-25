@@ -122,14 +122,14 @@ def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     x = np.arange(len(YEARS)); bw = 0.38
     ax.bar(x - bw / 2 - 0.02, GRADS, bw, color=NAVY, lw=0, zorder=3)
-    ax.bar(x + bw / 2 + 0.02, VACS, bw, color=GOLD, lw=0, zorder=3)
+    ax.bar(x + bw / 2 + 0.02, VACS, bw, color=RED, lw=0, zorder=3)
     for xi, g, v in zip(x, GRADS, VACS):
         ax.text(xi - bw / 2 - 0.02, g + 5, f"{g}", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
                 ha="center", va="bottom")
-        ax.text(xi + bw / 2 + 0.02, v + 5, f"{v}", color=GOLD, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
+        ax.text(xi + bw / 2 + 0.02, v + 5, f"{v}", color=RED, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
                 ha="center", va="bottom")
     ax.set_xlim(-0.62, len(YEARS) - 0.38); ax.set_ylim(0, 395)
-    for xk, col, name in ((-0.55, NAVY, "Tertiary graduates"), (1.75, GOLD, "High-skilled job vacancies")):
+    for xk, col, name in ((-0.55, NAVY, "Tertiary graduates"), (1.75, RED, "High-skilled job vacancies")):
         ax.bar(xk + 0.07, 16, 0.14, bottom=368, color=col, lw=0)
         ax.text(xk + 0.22, 376, name, color=LABEL, fontfamily=CALIBRI, fontsize=44 * PX, ha="left", va="center_baseline")
     ax.set_xticks(x); ax.set_xticklabels([str(y) for y in YEARS]); ax.set_yticks([0, 100, 200, 300])

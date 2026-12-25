@@ -167,11 +167,11 @@ year = lambda s: s if "/" not in s else s[:4] + "/" + s[-2:]
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
     for y, r in zip(range(n - 1, -1, -1), ROWS):
-        v = float(r["change_m"]); up = float(r["rate_latest_pct"]) > float(r["rate_first_pct"]); c = RED if up else GOLD; ax.barh(y, v, 0.72, color=c, lw=0, zorder=3)
-        T(ax, v + 0.35, y, f"+{v:.1f}", RED if up else "#8A6612", S_HEAD, "left", "center_baseline")
+        v = float(r["change_m"]); up = float(r["rate_latest_pct"]) > float(r["rate_first_pct"]); c = RED if up else NAVY; ax.barh(y, v, 0.72, color=c, lw=0, zorder=3)
+        T(ax, v + 0.35, y, f"+{v:.1f}", RED if up else NAVY, S_HEAD, "left", "center_baseline")
         T(ax, v + 4.1, y, f"{float(r['poor_first_m']):.0f} to {float(r['poor_latest_m']):.0f} million, {year(r['survey_first'])} to {year(r['survey_latest'])}", LABEL, 41 * PX, "left", "center_baseline", bold=False)
     ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([r["country"] for r in ROWS], fontsize=S_LABEL); ax.set_xlim(0, 43); ax.set_ylim(-0.6, n - 0.4); ax.set_xticks(range(0, 21, 5)); ax.spines["bottom"].set_bounds(0, 20)
-    key(ax, [("Poverty rate also rose", RED, "s"), ("Rate fell, but the population grew faster", GOLD, "s")], y=1.03)
+    key(ax, [("Poverty rate also rose", RED, "s"), ("Rate fell, but the population grew faster", NAVY, "s")], y=1.03)
 
 compose(plot, "The count of the multidimensionally poor rose in 26 of the 89 countries with trend data", "Change in the number of multidimensionally poor people, millions",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"

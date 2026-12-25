@@ -119,7 +119,7 @@ D = {"ASEAN": [383.7, 483.7, 567.3, 523.7, 586.5, 665.2],
      "US": [451.8, 576.1, 581.8, 500.3, 524.7, 420.05]}
 for k in D:
     D[k].append(D[k][-1] + JO25[k] * G26[k])
-COL = {"ASEAN": NAVY, "EU": GOLD, "US": RED}
+COL = {"ASEAN": NAVY, "EU": SKY, "US": RED}
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)

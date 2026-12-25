@@ -117,11 +117,11 @@ P = list(D); X_ = [D[p][0] for p in P]; M_ = [D[p][1] for p in P]
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
     y = np.arange(len(P))[::-1]; h = 0.36
-    for off, v, c in ((h / 2, X_, NAVY), (-h / 2, M_, GOLD)):
+    for off, v, c in ((h / 2, X_, NAVY), (-h / 2, M_, RED)):
         ax.barh(y + off, v, h * 0.94, color=c, zorder=3)
         for yi, vi in zip(y + off, v):
             ax.text(vi + (1.2 if vi >= 0 else -1.2), yi, f"{vi:+.0f}".replace("\u2212", "-"),
-                    color=NAVY if c == NAVY else "#8A6410", fontfamily=CALIBRI, fontweight="bold",
+                    color=NAVY if c == NAVY else RED, fontfamily=CALIBRI, fontweight="bold",
                     fontsize=S_VALUE, va="center", ha="left" if vi >= 0 else "right")
     ax.axhline(0.5, color=GREY_TXT, lw=1.0, zorder=1)
     ax.plot([0, 0], [-0.6, len(P) - 0.4], color=INK, lw=2.6, dashes=(1, 1.6), zorder=1)
@@ -137,6 +137,6 @@ compose(plot, "China's trade with ASEAN runs both ways",
         "The six members shown are those the release reports separately.\n"
         "movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"),
-        expl="China's exports to each member (navy) and its imports from them (gold). Imports from Vietnam are up 55 percent.")
+        expl="China's exports to each member (navy) and its imports from them (red). Imports from Vietnam are up 55 percent.")
 write_csv(os.path.join(HERE, NAME + ".csv"), ["partner", "China exports growth (%)", "China imports growth (%)"],
           [[p, D[p][0], D[p][1]] for p in P])

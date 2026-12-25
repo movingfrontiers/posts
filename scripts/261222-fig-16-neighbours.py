@@ -120,7 +120,7 @@ HDI = {
     "Pakistan": [0.500, 0.504, 0.507, 0.516, 0.522, 0.530, 0.531, 0.532, 0.539, 0.538, 0.544, 0.547, 0.552, 0.559, 0.560],
     "Sri Lanka": [0.754, 0.762, 0.766, 0.770, 0.772, 0.775, 0.779, 0.783, 0.780, 0.782, 0.775, 0.772, 0.771, 0.776, 0.779]
 }
-GREEN, SLATE = "#00897B", "#7A7F8A"
+GREEN, SLATE = "#2E8B57", "#7A7A7A"
 COL = {"India": NAVY, "Bangladesh": RED, "Bhutan": GREEN, "Sri Lanka": GOLD, "Maldives": SKY,
        "Nepal": SLATE, "Pakistan": SLATE, "Afghanistan": SLATE}
 Z = {"India": 4, "Bangladesh": 7, "Bhutan": 6, "Sri Lanka": 5, "Maldives": 5.2}

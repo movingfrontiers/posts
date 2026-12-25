@@ -14,6 +14,7 @@ W, H, M, DPI = 2160, 2620, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -218,7 +219,7 @@ YLO, YHI = 230, 72000
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.set_yscale("log")
     edges = [[YLO] * len(X)] + TH + [[YHI] * len(X)]
-    for col, lo, hi in zip((RED, GOLD, SKY, NAVY), edges, edges[1:]):
+    for col, lo, hi in zip((RED, ORANGE, GREEN, NAVY), edges, edges[1:]):
         ax.fill_between(X, lo, hi, color=col, lw=0, zorder=0)
     for e in TH:
         ax.plot(X, e, color="white", lw=2, alpha=0.85, dashes=(4, 2), zorder=2)
@@ -235,8 +236,8 @@ def plot(fig):
           bbox=dict(boxstyle="round,pad=0.25", facecolor="white" if on_white else INK, edgecolor="none"))
     tag(2024.4, 29500, "2026: the world average\nreaches high income", True, "right")
     tag(1999.8, 545, "1998: China", False, "left"); tag(2011.2, 2750, "2010: China", False, "right"); tag(2020.2, 2750, "2020 to 22: Indonesia", False, "left")
-    for s, col, lo, hi in (("High\nincome", NAVY, TH[2][-1], YHI), ("Upper-\nmiddle\nincome", SKY, TH[1][-1], TH[2][-1]),
-                           ("Lower-\nmiddle\nincome", "#8A6612", TH[0][-1], TH[1][-1]), ("Low\nincome", RED, YLO, TH[0][-1])):
+    for s, col, lo, hi in (("High\nincome", NAVY, TH[2][-1], YHI), ("Upper-\nmiddle\nincome", GREEN, TH[1][-1], TH[2][-1]),
+                           ("Lower-\nmiddle\nincome", "#B8860B", TH[0][-1], TH[1][-1]), ("Low\nincome", RED, YLO, TH[0][-1])):
         T(ax, 2051, (lo * hi) ** 0.5, s, col, ha="left", linespacing=1.0)
     T(ax, 2026.5, 60000, "Projected", "white", va="top", ha="left")
     ax.set_xlim(1987, 2050); ax.set_ylim(YLO, YHI); ax.set_xticks([1990, 2000, 2010, 2020, 2030, 2040, 2050])

@@ -227,7 +227,7 @@ CSV = """\
 2026-08-01,93.8,127.2,107.4,114.9,88.4,102.5
 """
 ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([int(r[""][:4]) + (int(r[""][5:7]) - 1) / 12 for r in ROWS])
-SER = [("Korea", RED, RED), ("ASEAN", GOLD, "#8A6612"), ("Taiwan", "#3A8F85", "#2E7A71"), ("Australia", "#9AA3AF", "#666666"), ("Japan", NAVY, NAVY), ("India", SKY, "#3E6FA8")]
+SER = [("Korea", SKY, "#3E6FA8"), ("ASEAN", RED, RED), ("Taiwan", "#2E8B57", "#2E8B57"), ("Australia", "#7A7A7A", "#7A7A7A"), ("Japan", NAVY, NAVY), ("India", GOLD, "#8A6612")]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.fill_between([2022, 2025.95], 55, 132, color=BAND, lw=0, zorder=0); T(ax, 2023.97, 131, "2022 to 2025", LABEL, 40 * PX, va="top", bold=False); end = []

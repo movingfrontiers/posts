@@ -190,10 +190,10 @@ def ends(ax, items, gap, x=2031.6):
 def plot(fig):
     ax = fig.add_subplot(111); frame(ax, 28, 91, range(30, 91, 10), 90.5)
     ax.plot(X, D["us_consumption"], color=NAVY, lw=4, dashes=(2.2, 1.2), zorder=3)
-    for c, col, tc, up in (("china_consumption", RED, RED, 1), ("china_investment", GOLD, "#8A6612", -1)):
+    for c, col, tc, up in (("china_consumption", RED, RED, 1), ("china_investment", SKY, "#3E6FA8", -1)):
         ax.plot(X, D[c], color=col, lw=5.5, solid_capstyle="round", zorder=4)
         for y in (2010, 2025): v = D[c][X == y][0]; ax.plot(y, v, "o", color=col, ms=15, zorder=5); T(ax, y, v + 2.2 * up, f"{v:.0f}", tc, S_HEAD, va="bottom" if up > 0 else "top")
-    ends(ax, [(D["us_consumption"][-1], "US,\nconsumption", NAVY), (D["china_consumption"][-1], "China,\nconsumption", RED), (D["china_investment"][-1], "China,\ninvestment", "#8A6612")], 7)
+    ends(ax, [(D["us_consumption"][-1], "US,\nconsumption", NAVY), (D["china_consumption"][-1], "China,\nconsumption", RED), (D["china_investment"][-1], "China,\ninvestment", "#3E6FA8")], 7)
 
 compose(plot, "China's consumption share has risen by seven points since 2010, and still sits far below the US", "Consumption and investment, percent of GDP, 2000 to 2031",
         "Source: IMF, World Economic Outlook, April 2026; author's calculations.\n"

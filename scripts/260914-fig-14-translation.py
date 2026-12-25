@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2407, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -317,10 +318,10 @@ ZMB,LM,1200.0,21.9,0.909
 ZWE,LM,2660.0,17.0,0.7512
 """
 from matplotlib.colors import to_rgba
-ROWS = list(csv.DictReader(CSV.splitlines())); COL = {"L": RED, "LM": GOLD, "UM": SKY, "H": NAVY}
+ROWS = list(csv.DictReader(CSV.splitlines())); COL = {"L": RED, "LM": ORANGE, "UM": GREEN, "H": NAVY}
 G = np.array([float(r["gni_2025"]) for r in ROWS]); R = np.array([float(r["rho_mean"]) for r in ROWS]); P = np.array([float(r["pop_m"]) for r in ROWS])
 #        threshold, median ratio, translated line, colour, type colour, height of the label
-CUT = [(1175, 1.472, 4.74, RED, RED, 2.55), (4635, 0.867, 11.01, GOLD, "#8A6612", 2.25), (14375, 0.665, 26.19, SKY, "#3F6FAE", 1.95)]
+CUT = [(1175, 1.472, 4.74, RED, RED, 2.55), (4635, 0.867, 11.01, ORANGE, "#B8860B", 2.25), (14375, 0.665, 26.19, GREEN, "#00695C", 1.95)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.set_xscale("log"); ax.set_xlim(400, 150000); ax.set_ylim(0, 2.75)
@@ -332,7 +333,7 @@ def plot(fig):
     for i in np.argsort(-P): ax.scatter(G[i], R[i], s=max(P[i], 1) * 3.6, facecolors=to_rgba(COL[ROWS[i]["group"]], 0.6), edgecolors="none", zorder=3)
     t = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]; ax.set_xticks(t); ax.set_xticklabels([f"{v:,}" for v in t]); ax.minorticks_off(); ax.set_yticks([0, 0.5, 1, 1.5, 2, 2.5])
     ax.set_xlabel("GNI per capita in 2025, US dollars (Atlas method), log scale", fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=INK, labelpad=16)
-    key(ax, [("Low income", RED, "o"), ("Lower-middle", GOLD, "o"), ("Upper-middle", SKY, "o"), ("High income", NAVY, "o")], y=1.03)
+    key(ax, [("Low income", RED, "o"), ("Lower-middle", ORANGE, "o"), ("Upper-middle", GREEN, "o"), ("High income", NAVY, "o")], y=1.03)
 
 compose(plot, "How the thresholds would be translated into daily welfare", "Survey welfare as a ratio of GNI per capita, 166 economies, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"

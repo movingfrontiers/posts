@@ -168,11 +168,11 @@ ROWS = ROWS[::-1]; year = lambda s: s if "/" not in s else s[:4] + "/" + s[-2:]
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); n = len(ROWS)
     for y, r in zip(range(n - 1, -1, -1), ROWS):
-        a, b = float(r["severe_pct"]), float(r["poor_pct"]); ax.barh(y, a, 0.74, color=RED, lw=0, zorder=3); ax.barh(y, b - a, 0.74, left=a, color=GOLD, lw=0, zorder=3)
+        a, b = float(r["severe_pct"]), float(r["poor_pct"]); ax.barh(y, a, 0.74, color=RED, lw=0, zorder=3); ax.barh(y, b - a, 0.74, left=a, color=NAVY, lw=0, zorder=3)
         T(ax, a / 2, y, f"{a:.0f}%", "white", S_VALUE, va="center_baseline", zorder=5); T(ax, b + 1, y, f"{b:.0f}%", INK, S_VALUE, "left", "center_baseline")
     ax.plot([50, 50], [-0.6, n - 0.4], color=INK, lw=2.6, dashes=(1, 1.6), zorder=4)
     ax.set_yticks(range(n - 1, -1, -1)); ax.set_yticklabels([f"{r['country'].replace('Central African Rep.', 'Central Afr. Rep.')} ({year(r['survey'])})" for r in ROWS], fontsize=S_TICK); ax.set_xlim(0, 100); ax.set_ylim(-0.6, n - 0.4); ax.set_xticks(range(0, 101, 20))
-    key(ax, [("Severely poor", RED, "s"), ("Poor but not severely", GOLD, "s"), ("Half the population", INK, "d")], y=1.03)
+    key(ax, [("Severely poor", RED, "s"), ("Poor but not severely", NAVY, "s"), ("Half the population", INK, "d")], y=1.03)
 
 compose(plot, "In 13 countries most people are multidimensionally poor", "Percent of the population in multidimensional poverty, latest survey",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"

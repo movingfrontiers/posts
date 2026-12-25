@@ -14,6 +14,7 @@ W, H, M, DPI = 2160, 2270, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -301,7 +302,7 @@ ROWS = list(csv.DictReader(CSV.splitlines()))
 VAR, YLIM, YT = "aipi", (0.155, 0.83), [0.2, 0.4, 0.6, 0.8]
 for r in ROWS:
     r[VAR] = float(r[VAR]); r["population_m"] = float(r["population_m"])
-GROUPS = [("H", "High\nincome", NAVY), ("UM", "Upper-middle\nincome", SKY), ("LM", "Lower-middle\nincome", GOLD), ("L", "Low\nincome", RED)]
+GROUPS = [("H", "High\nincome", NAVY), ("UM", "Upper-middle\nincome", GREEN), ("LM", "Lower-middle\nincome", ORANGE), ("L", "Low\nincome", RED)]
 PER_MILLION, LEG_PX, CODE_PX, XLIM = 3.6, 300, 34, (-0.58, 3.58)      # bubble area per million people; legend height; code size
 def group(code): return sorted([r for r in ROWS if r["income_group"] == code], key=lambda r: -r[VAR])
 def col(g, k): return np.array([r[k] for r in g])
@@ -358,7 +359,7 @@ def plot(fig):
     style_axes(ax, yticks=True); ax.spines["bottom"].set_visible(False); ax.set_yticks(YT)
     ax.set_xticks(range(4)); ax.set_xticklabels([n for _, n, _ in GROUPS]); ax.tick_params(axis="x", length=0, pad=14)
     for t, (code, _, c) in zip(ax.get_xticklabels(), GROUPS):
-        t.set_fontfamily(CALIBRI); t.set_fontweight("bold"); t.set_fontsize(S_HEAD); t.set_color("#8A6612" if code == "LM" else c); t.set_linespacing(1.05)
+        t.set_fontfamily(CALIBRI); t.set_fontweight("bold"); t.set_fontsize(S_HEAD); t.set_color("#B8860B" if code == "LM" else c); t.set_linespacing(1.05)
     # legend strip: the circles use the scale of the chart, so they are to size
     lg = fig.add_axes([L, 0, R - L, LEG_PX / h]); lg.set_xlim(0, w * (R - L) / DPI); lg.set_ylim(0, LEG_PX / DPI); lg.axis("off")
     rmax = np.sqrt(1000 * PER_MILLION / np.pi) / 72.0; base = LEG_PX / DPI - 2 * rmax - 0.02

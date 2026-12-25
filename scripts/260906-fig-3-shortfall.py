@@ -136,7 +136,7 @@ Full period,1996-2024,-1.847,-2.247,-1.448,0.204,0.0,3097
 War period,1996-2009,-2.27,-2.838,-1.702,0.29,0.0,1268
 Post-war,2010-2024,-1.058,-1.713,-0.402,0.335,0.002,1829
 """
-ROWS = list(csv.DictReader(CSV.splitlines())); COL = [NAVY, RED, GOLD]
+ROWS = list(csv.DictReader(CSV.splitlines())); COL = [NAVY, RED, SKY]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
@@ -144,7 +144,7 @@ def plot(fig):
     for y, r, c in zip((2, 1, 0), ROWS, COL):
         v, lo, hi = (float(r[k]) for k in ("coef", "ci_low", "ci_high"))
         ax.plot([lo, hi], [y, y], color=c, lw=8, solid_capstyle="round", zorder=3); ax.plot(v, y, "o", color=c, ms=22, zorder=4)
-        T(ax, v, y + 0.2, f"−{abs(v):.2f}", "#8A6612" if c == GOLD else c, S_HEAD, va="bottom")
+        T(ax, v, y + 0.2, f"−{abs(v):.2f}", c, S_HEAD, va="bottom")
     ax.set_yticks([2, 1, 0]); ax.set_yticklabels([f"{r['sample']}\n{r['years'].replace('-', ' to ')}" for r in ROWS], fontsize=S_LABEL, linespacing=1.1)
     ax.set_xlim(-3.1, 0.12); ax.set_ylim(-0.5, 2.6); t = [-3, -2.5, -2, -1.5, -1, -0.5, 0]; ax.set_xticks(t); ax.set_xticklabels([f"{v:g}" for v in t])
 

@@ -259,7 +259,7 @@ Tuvalu,2.11,38.24,0.0,Other
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
 from matplotlib.colors import to_rgba
-COL = {"Sub-Saharan Africa": RED, "South Asia": NAVY, "Other": GOLD}; K = 12.5                         # square points per million poor people
+COL = {"Sub-Saharan Africa": RED, "South Asia": NAVY, "Other": SKY}; K = 12.5                         # square points per million poor people
 #          label positions: rate, intensity, alignment
 AT = {"India": (24.5, 40.4, "left"), "Nigeria": (48.7, 57.6, "center"), "Pakistan": (34.5, 53.4, "right"), "Ethiopia": (73.6, 53.4, "left"), "DR Congo": (73.0, 50.3, "left"), "China": (3.9, 43.9, "center"), "Afghanistan": (64.9, 58.3, "center"), "Bangladesh": (13.9, 46.4, "center"), "Chad": (82.0, 62.6, "right"),
       "Niger": (77.6, 59.9, "right")}
@@ -271,7 +271,7 @@ def plot(fig):
     for m, x in ((200, 63), (50, 74), (10, 82)): ax.scatter(x, 39.4, s=m * K, facecolors="none", edgecolors=GREY_TXT, linewidths=2, zorder=4); T(ax, x, 35.2, f"{m}", GREY_TXT, 42 * PX, bold=False)
     T(ax, 72, 43.4, "Millions of poor people", GREY_TXT, 42 * PX, bold=False); ax.set_yticks(range(35, 66, 5)); ax.set_xticks(range(0, 81, 20))
     AX = dict(fontfamily=ARIAL, fontweight="bold", fontsize=46 * PX, color=INK); ax.set_xlabel("Percent of the population that is poor", labelpad=16, **AX); ax.set_ylabel("Average intensity among the poor, percent", labelpad=14, **AX)
-    key(ax, [("Sub-Saharan Africa", RED, "o"), ("South Asia", NAVY, "o"), ("Other regions", GOLD, "o")], y=1.025)
+    key(ax, [("Sub-Saharan Africa", RED, "o"), ("South Asia", NAVY, "o"), ("Other regions", SKY, "o")], y=1.025)
 
 compose(plot, "Where multidimensional poverty is the deepest it is also the broadest", "Rate and intensity of multidimensional poverty, 108 countries, 2026",
         "Source: UNDP and OPHI, global Multidimensional Poverty Index 2026.\n"

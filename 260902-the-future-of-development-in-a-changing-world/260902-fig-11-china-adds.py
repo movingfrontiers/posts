@@ -169,7 +169,7 @@ year,china_added_bn,korea_gdp_bn,brazil_gdp_bn,japan_gdp_bn,germany_gdp_bn,korea
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
 X = [int(r["year"]) for r in ROWS]
-SER = [("korea", "Korea", NAVY, 1.5), ("brazil", "Brazil", RED, -1.5), ("japan", "Japan", SKY, 3.0), ("germany", "Germany", GOLD, -2.5)]
+SER = [("korea", "Korea", SKY, 1.5), ("brazil", "Brazil", RED, -1.5), ("japan", "Japan", NAVY, 3.0), ("germany", "Germany", GOLD, -2.5)]
 V = {k: [float(r[k + "_pct_3yr"]) for r in ROWS] for k, *_ in SER}
 assert round(V["korea"][-1]) == 33, "about a third of a Korea a year: one Korea every three years"
 

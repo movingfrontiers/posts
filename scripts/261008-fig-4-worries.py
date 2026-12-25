@@ -142,7 +142,7 @@ ROWS = [(r[0], float(r[1])) for r in list(csv.reader(CSV.splitlines()))[1:]]
 def plot(fig):
     ax = fig.add_subplot(111); ax.axis("off"); n = len(ROWS)
     for y, (lab, v) in zip(range(n - 1, -1, -1), ROWS):
-        ax.barh(y, v, 0.46, color=RED, lw=0); T(ax, v + 1.2, y, f"{v:.0f}%", RED, 62 * PX, "left", "center_baseline")
+        ax.barh(y, v, 0.46, color=NAVY, lw=0); T(ax, v + 1.2, y, f"{v:.0f}%", NAVY, 62 * PX, "left", "center_baseline")
         ax.text(0, y + 0.30, lab, ha="left", va="bottom", fontfamily=ARIAL, fontsize=S_LABEL, color=INK)
     ax.set_xlim(0, 107); ax.set_ylim(-0.24, n - 0.38)
 

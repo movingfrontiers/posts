@@ -159,7 +159,7 @@ quarter,manufacturing,tertiary,real_estate
 2026Q1,-0.14,0.38,-3.95
 2026Q2,3.82,1.2,0.58
 """
-ROWS = list(csv.DictReader(CSV.splitlines())); SER = [("manufacturing", "Manufacturing", RED, RED), ("tertiary", "Services", NAVY, NAVY), ("real_estate", "Real estate", GOLD, "#8A6612")]
+ROWS = list(csv.DictReader(CSV.splitlines())); SER = [("manufacturing", "Manufacturing", RED, RED), ("tertiary", "Services", NAVY, NAVY), ("real_estate", "Real estate", SKY, "#3E6FA8")]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.fill_between([0.5, 12.5], -5.4, 4.6, color=BAND, lw=0, zorder=0); T(ax, 6.5, 4.35, "GDP deflator falls", LABEL, 40 * PX, va="top", bold=False); end = []

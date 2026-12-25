@@ -184,7 +184,7 @@ year,year_lines,fixed_2025_lines,pooled_lines,b1_year,b2_year,b3_year
 2026,0.5683095851551865,0.5427316943015416,0.5351832891573922,3.898407215567154,9.223064715509977,18.76009427237973
 """
 ROWS = list(csv.DictReader(CSV.splitlines())); X = [int(r["year"]) for r in ROWS]
-SER = [("year_lines", "Lines re-estimated\neach year", RED, 0.9), ("fixed_2025_lines", "2025 lines\nheld fixed", NAVY, 0.7), ("pooled_lines", "Lines from all\nyears pooled", GOLD, -1.4)]
+SER = [("year_lines", "Lines re-estimated\neach year", RED, 0.9), ("fixed_2025_lines", "2025 lines\nheld fixed", NAVY, 0.7), ("pooled_lines", "Lines from all\nyears pooled", SKY, -1.4)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True); ax.fill_between([2025.5, 2026.5], 40, 76, color=BAND, lw=0, zorder=0); T(ax, 2026.4, 75.6, "Nowcast", LABEL, 40 * PX, "right", "top", bold=False)
@@ -192,7 +192,7 @@ def plot(fig):
     for c, lab, col, _ in SER:
         v = [100 * float(r[c]) for r in ROWS]; ax.plot(X, v, color=col, lw=5, solid_capstyle="round", zorder=3); ax.plot(X[-1], v[-1], "o", color=col, ms=12, zorder=4); end[c] = v[-1]
     o = sorted(SER, key=lambda s: -end[s[0]])
-    for (c, lab, col, _), p in zip(o, spread([end[s[0]] for s in o], 5.6)): T(ax, 2027.1, p, lab, "#8A6612" if col == GOLD else col, ha="left", linespacing=1.0)
+    for (c, lab, col, _), p in zip(o, spread([end[s[0]] for s in o], 5.6)): T(ax, 2027.1, p, lab, col, ha="left", linespacing=1.0)
     ax.set_xlim(1989.6, 2026.5); ax.set_ylim(40, 76); ax.set_yticks(range(40, 76, 10)); ax.set_xticks(range(1990, 2026, 5))
 
 compose(plot, "Label fitness varies under alternative definitions of the yardstick", "Percent of people whose label fits their living standard, 1990 to 2026",

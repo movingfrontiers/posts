@@ -157,7 +157,7 @@ year,built_from,group,group_name,group_population_bn,already_in_group_bn,already
 2050,2025,HIC,High income,3.5949,1.4235,39.6,2.2826,63.5,-0.1113,-3.1,87,37,1.4235,0.0146,2.253,0.0296,-0.1258,0.0,0.0
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-PARTS = [("already_in_group", "Already in the group", NAVY, "white"), ("arrived_by_upward_reclassification", "Arrived from below", GOLD, "white"),
+PARTS = [("already_in_group", "Already in the group", NAVY, "white"), ("arrived_by_upward_reclassification", "Arrived from below", RED, "white"),
          ("population_growth", "Population growth", SKY, "white")]
 HEAD = {2025: "2025, built from 2000", 2050: "2050, projected from 2025"}
 

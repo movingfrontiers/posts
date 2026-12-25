@@ -12,6 +12,7 @@ W, H, M, DPI = 2160, 2160, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 FD = "/usr/share/fonts/truetype/"
@@ -127,7 +128,7 @@ ECON = [("Malaysia", "i", 36.0, 34.46, 0.04, 2.32, 34.53, 63.11),
 # the four country income groups (rows), as distinct from the four living standards (colors)
 AVG = [("Low-income countries", 64.8, 29.0, 5.8, 0.4), ("Lower-middle-income countries", 21.9, 58.4, 18.3, 1.5),
        ("Upper-middle-income countries", 3.8, 26.1, 52.2, 17.9), ("High-income countries", 0.7, 1.2, 14.3, 83.8)]
-STD = [("Low", RED, "white"), ("Lower-middle", GOLD, "white"), ("Upper-middle", SKY, "white"), ("High", NAVY, "white")]
+STD = [("Low", RED, "white"), ("Lower-middle", ORANGE, "white"), ("Upper-middle", GREEN, "white"), ("High", NAVY, "white")]
 KEY_LEAD = "Living standard:"
 MIN_LABEL = 6
 

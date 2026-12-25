@@ -150,7 +150,7 @@ year,source_edition,line_set,column_flag,published_low,published_mid,published_h
 2028,April 2026,2021 PPP,f,6.2,18.9,63.4,6.2,18.9,63.4
 """
 ROWS = list(csv.DictReader(l for l in CSV.splitlines() if l and not l.startswith("#"))); X = np.array([int(r["year"]) for r in ROWS])
-SER = [("poverty_rate_830eq_percent", "$8.30 a day", NAVY, NAVY), ("poverty_rate_420eq_percent", "$4.20 a day", GOLD, "#8A6612"), ("poverty_rate_300eq_percent", "$3.00 a day", RED, RED)]
+SER = [("poverty_rate_830eq_percent", "$8.30 a day", NAVY, NAVY), ("poverty_rate_420eq_percent", "$4.20 a day", SKY, "#3E6FA8"), ("poverty_rate_300eq_percent", "$3.00 a day", RED, RED)]
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)

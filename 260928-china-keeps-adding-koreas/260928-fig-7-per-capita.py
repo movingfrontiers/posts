@@ -173,10 +173,10 @@ R, N = np.array([float(r["real_pc_growth"]) for r in ROWS]), np.array([float(r["
 
 def plot(fig):
     ax = fig.add_subplot(111); style_axes(ax, yticks=True)
-    ax.fill_between(X, R, N, where=N >= R, interpolate=True, color=GOLD, alpha=0.35, lw=0, zorder=1); ax.fill_between(X, R, N, where=N < R, interpolate=True, color=RED, alpha=0.25, lw=0, zorder=1)
+    ax.fill_between(X, R, N, where=N >= R, interpolate=True, color=SKY, alpha=0.35, lw=0, zorder=1); ax.fill_between(X, R, N, where=N < R, interpolate=True, color=RED, alpha=0.25, lw=0, zorder=1)
     for v, c in ((R, NAVY), (N, RED)): ax.plot(X, v, color=c, lw=5.5, solid_capstyle="round", zorder=3); ax.plot(X[-1], v[-1], "o", color=c, ms=13, zorder=4, clip_on=False)
     T(ax, 2025.7, R[-1] + 1.0, f"Real: {R[-1]:.1f}", NAVY, ha="left"); T(ax, 2025.7, N[-1] - 1.0, f"Nominal: {N[-1]:.1f}", RED, ha="left")
-    T(ax, 2011.5, 20.5, "The gap is the\nGDP deflator", "#8A6612", ha="left", linespacing=1.05)
+    T(ax, 2011.5, 20.5, "The gap is the\nGDP deflator", "#3E6FA8", ha="left", linespacing=1.05)
     ax.set_xlim(1995, 2025.2); ax.set_ylim(0, 25.4); ax.set_yticks(range(0, 26, 5)); ax.set_xticks(range(1995, 2026, 5))
 
 compose(plot, "Nominal GDP per capita growth has run below real growth since 2023", "Growth of China's GDP per capita, percent a year, 1995 to 2025",

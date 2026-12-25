@@ -109,7 +109,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "261113-fig-16-governance"
 COLS = [("Anticipate", NAVY, ["Foresight and long-term planning", "Scenario and contingency planning", "Risk sensing"]),
         ("Adapt", SKY, ["Learning and unlearning", "Experimentation and iterative policy", "Feedback loops and shared data"]),
-        ("Act with agility", GOLD, ["Flexible budgets", "Coordination across\ngovernment", "Disciplined, digital\ndelivery"])]
+        ("Act with agility", RED, ["Flexible budgets", "Coordination across\ngovernment", "Disciplined, digital\ndelivery"])]
 ENABLERS = ["Political will", "Collaborative leadership", "Civic engagement"]
 LEVELS = ["Formal authorisation", "Implementation", "Outcomes"]
 from matplotlib.patches import FancyBboxPatch

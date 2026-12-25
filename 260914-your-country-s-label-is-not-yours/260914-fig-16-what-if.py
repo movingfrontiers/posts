@@ -286,7 +286,7 @@ welfare,actual,between_only,within_only
 585.47,0.00097,0.0,0.0002
 """
 ROWS = list(csv.DictReader(CSV.splitlines())); X = np.array([float(r["welfare"]) for r in ROWS]); MEAN = 21.9      # dollars per person per day
-SER = [("actual", "Actual: 74%\nbelow the mean", NAVY, NAVY), ("between_only", "Everyone at their country's\nmean: 77% below", RED, RED), ("within_only", "Every country at the\nworld mean: 65% below", GOLD, "#8A6612")]
+SER = [("actual", "Actual: 74%\nbelow the mean", NAVY, NAVY), ("between_only", "Everyone at their country's\nmean: 77% below", RED, RED), ("within_only", "Every country at the\nworld mean: 65% below", SKY, "#3E6FA8")]
 AT = {"actual": (2.4, 0.33, "right"), "between_only": (4.6, 0.56, "right"), "within_only": (45, 0.52, "left")}
 
 def plot(fig):
@@ -299,7 +299,7 @@ def plot(fig):
 
 compose(plot, "What the world distribution would look like with one kind of inequality removed", "Distribution of daily welfare across the world population, 2025",
         "Source: World Bank Poverty and Inequality Platform and income classifications.\n"
-        "Note: All three curves have the same mean. Red places each person at their country's mean welfare. Gold scales each country's distribution so that its mean equals the world mean, which keeps its shape.\n"
+        "Note: All three curves have the same mean. Red places each person at their country's mean welfare. Blue scales each country's distribution so that its mean equals the world mean, which keeps its shape.\n"
         "movingfrontiers.substack.com/world-bank-income-classification-living-standards",
         os.path.join(HERE, NAME + ".png"))
 save_csv(CSV)

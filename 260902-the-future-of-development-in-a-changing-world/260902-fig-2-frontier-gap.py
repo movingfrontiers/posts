@@ -357,9 +357,9 @@ year,region,gdp_per_capita_2011_intl_usd,pct_of_western_offshoots
 2022,Sub Saharan Africa,3436.5957,6.0752
 """
 ROWS = list(csv.DictReader(CSV.splitlines()))
-REG = {"Western Europe": ("Western Europe", SKY), "East Asia": ("East Asia", RED), "Eastern Europe": ("Eastern Europe", "#9DBCE3"),
-       "Middle East and North Africa": ("Middle East & N. Africa", "#E9998A"), "Latin America": ("Latin America", "#8C6A1C"),
-       "South and South East Asia": ("South & Southeast Asia", GOLD), "Sub Saharan Africa": ("Sub-Saharan Africa", "#4A4A4A")}
+REG = {"Western Europe": ("Western Europe", SKY), "East Asia": ("East Asia", RED), "Eastern Europe": ("Eastern Europe", "#8E7CC3"),
+       "Middle East and North Africa": ("Middle East & N. Africa", "#2E8B57"), "Latin America": ("Latin America", "#9C6B3F"),
+       "South and South East Asia": ("South & Southeast Asia", GOLD), "Sub Saharan Africa": ("Sub-Saharan Africa", "#7A7A7A")}
 PLACE = {"East Asia": 41.2, "Eastern Europe": 36.3, "Middle East and North Africa": 31.4}   # labels moved apart
 S = {k: sorted((int(r["year"]), float(r["pct_of_western_offshoots"])) for r in ROWS if r["region"] == k and r["pct_of_western_offshoots"]) for k in REG}
 assert [k for k in S if S[k][-1][1] > 40] == ["Western Europe"], "the only region above 40 percent in 2022"

@@ -16,6 +16,7 @@ W, H, M, DPI = 2160, 2460, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
+GREEN, ORANGE = "#00897B", "#F9A825"          # upper-middle and lower-middle income
 INK, GREY_TXT, LABEL, BAND = "#111111", "#555555", "#333333", "#E6EAF2"
 T_TITLE, T_UNIT, T_SOFT = (17, 17, 17), (34, 34, 34), (95, 95, 95)
 def _font(*names):
@@ -139,8 +140,8 @@ X = list(range(1990, 2051))
 cn, ind, th = dict(GNI_CN), dict(GNI_IN), {y: list(v) for y, v in TH.items()}
 for y in range(2026, 2051):
     cn[y] = cn[y - 1] * (1 + G_CN); ind[y] = ind[y - 1] * (1 + G_IN); th[y] = [v * (1 + DRIFT) for v in th[y - 1]]
-COL = {"L": RED, "LM": GOLD, "UM": SKY, "H": NAVY}
-TXT = dict(COL, LM="#8A6612")                       # a darker gold, for type on white
+COL = {"L": RED, "LM": ORANGE, "UM": GREEN, "H": NAVY}
+TXT = dict(COL, LM="#B8860B")                       # a darker shade, for type on white
 YLO, YHI = 190, 62000
 
 def plot(fig):
