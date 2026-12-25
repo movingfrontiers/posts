@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
-W, H, M, DPI = 2160, 2200, 150, 200
+W, H, M, DPI = 2160, 2091, 150, 200
 PX = 72 / DPI
 GAP_TITLE_UNIT, GAP_UNIT_EXPL, GAP_HEAD_PLOT, GAP_PLOT_CAP, GAP_CAP_MARK = 34, 22, 70, 70, 90
 NAVY, RED, SKY, GOLD = "#0B2265", "#D0412F", "#5B8FCC", "#C9962B"
@@ -174,7 +174,7 @@ def plot(fig):
             T(ax, x + (0.01 if side else -0.01), y, f"{NAME_OF.get(k, k)} {D[k][side]:.1f}", "#6F7683", 40 * PX, "left" if side else "right", bold=False)
     ax.set_xticks([0, 1]); ax.set_xticklabels(["Market\nexchange rates", "Purchasing\npower parity"], fontsize=S_LABEL, linespacing=1.1)
 
-compose(plot, "The global GDP share at PPP and market prices", "Percent of world GDP, 2025",
+compose(plot, "GDP share at PPP and market prices", "Percent of world GDP, 2025",
         "Source: IMF, World Economic Outlook, April 2026.\n"
         "Note: PPP is purchasing power parity. The figure shows the ten largest economies at PPP.\n"
         "movingfrontiers.substack.com/when-did-china-become-the-worlds",
