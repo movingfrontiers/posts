@@ -12,7 +12,7 @@ inp=json.load(open('repl/inputs.json'))
 codes=sorted(inp, key=lambda c: (inp[c]['reg'], inp[c]['sub'], inp[c]['name']))
 N=len(codes); R0=5; R1=R0+N-1
 pop=pd.read_pickle('typ_data.pkl')['E']
-OUT='/home/claude/260914-workbook.xlsx'
+OUT='260914-workbook.xlsx'
 wb=Workbook(); wb.remove(wb.active)
 A=lambda **k: Font(name='Calibri', size=k.pop('size',11), **k)
 TITLE,BOLD,NORM,BLUE,ITAL,GREEN=A(size=13,bold=True),A(bold=True),A(),A(color='FF0000FF'),A(italic=True,color='FF555555'),A(color='FF008000')
