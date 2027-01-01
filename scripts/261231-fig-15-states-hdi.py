@@ -1,4 +1,4 @@
-# 261231-fig-16-steadiness
+# Figure 15: Subnational HDI of Indian states
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -68,7 +68,8 @@ def compose(plot_fn, title, unit, caption, out, expl=None):
     fc, fw = ImageFont.truetype(F_REG, 37), ImageFont.truetype(F_BOLD, 48)
     cw = W - 2 * M
     y = _block(d, _wrap(d, title, ft, cw), ft, 1.18, M, T_TITLE)
-    y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
+    if unit:
+        y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
     if expl:
         y = _block(d, _wrap(d, expl, fe, cw), fe, 1.42, y + GAP_UNIT_EXPL, T_SOFT)
     mark = "Moving Frontiers"
@@ -106,49 +107,32 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261231-fig-16-steadiness"
-# Contribution of growing years and of shrinking years to average annual growth of GDP per capita, 1950 to 2011,
-# by level of GDP per capita: Broadberry and Wallis (2017), "Growing, Shrinking, and Long Run Economic Performance",
-# NBER Working Paper 23343, as printed on the source chart. Each contribution is the share of years an economy
-# grew (or shrank) times its average rate of change in those years; the net is the sum of the two.
-#        income level, growing, shrinking
-DATA = [("Over $20,000", 3.22, -0.38), ("$10,000 to $20,000", 3.80, -0.85), ("$5,000 to $10,000", 4.00, -1.10),
-        ("$2,000 to $5,000", 3.28, -1.25), ("Under $2,000", 2.45, -1.65)]
-NET = [round(g + s, 2) for _, g, s in DATA]
-
-assert NET == [2.84, 2.95, 2.90, 2.03, 0.80]
-assert DATA[0][1] < DATA[2][1] and abs(DATA[0][2]) < abs(DATA[-1][2]) / 4, \
-    "the rich do not grow faster when they grow; they shrink far less"
+NAME = "261231-fig-15-states-hdi"
+# Subnational Human Development Index, India, 2023: the 20 most populous states and territories (2011 census).
+# Global Data Lab, Subnational HDI database version 10.2, which is scaled to the national values of the Human
+# Development Report 2025 (India 0.685 in 2023). All 36 states and territories range from 0.614 (Bihar) to 0.806 (Goa).
+import matplotlib.patheffects as pe
+DATA = [("Uttar Pradesh", 0.648), ("Maharashtra", 0.738), ("Bihar", 0.614), ("West Bengal", 0.674), ("Madhya Pradesh", 0.649), ("Tamil Nadu", 0.734), ("Rajasthan", 0.692), ("Karnataka", 0.715), ("Gujarat", 0.686), ("Andhra Pradesh", 0.681), ("Odisha", 0.648), ("Telangana", 0.700), ("Kerala", 0.804), ("Jharkhand", 0.638), ("Assam", 0.654), ("Punjab", 0.740), ("Chhattisgarh", 0.664), ("Haryana", 0.738), ("Delhi", 0.779), ("Jammu and Kashmir", 0.763)]
+INDIA = 0.685
 
 def plot(fig):
-    ax = fig.add_subplot(111); style_axes(ax, yticks=True)
-    y = np.arange(len(DATA))[::-1]
-    for yi, (name, g, s), n in zip(y, DATA, NET):
-        ax.barh(yi, g, 0.62, color=NAVY, lw=0, zorder=3); ax.barh(yi, s, 0.62, color=RED, lw=0, zorder=3)
-        ax.text(g + 0.07, yi, f"+{g:.2f}", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
-                ha="left", va="center_baseline")
-        ax.text(s - 0.07, yi, f"−{abs(s):.2f}", color=RED, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
-                ha="right", va="center_baseline")
-        ax.plot(n, yi, "D", ms=17, mfc="white", mec=INK, mew=2.6, zorder=5)
-        ax.text(5.35, yi, f"{n:.2f}", color=INK, fontfamily=CALIBRI, fontweight="bold", fontsize=S_HEAD, ha="center",
-                va="center_baseline")
-    top = len(DATA) - 0.42
-    ax.text(5.35, top, "Net", color=INK, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="center", va="bottom")
-    ax.text(0.06, top, "Growing years", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="left", va="bottom")
-    ax.text(-0.06, top, "Shrinking years", color=RED, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="right", va="bottom")
-    ax.plot([0, 0], [-0.55, len(DATA) - 0.5], color=INK, lw=1.6, zorder=4)
-    ax.set_yticks(y); ax.set_yticklabels([d[0].replace("$", r"\$") for d in DATA], fontsize=S_LABEL)
-    ax.set_xlim(-2.45, 5.75); ax.set_ylim(-0.55, len(DATA) + 0.05)
-    ax.set_xticks([-2, -1, 0, 1, 2, 3, 4]); ax.set_xticklabels(["−2", "−1", "0", "1", "2", "3", "4"])
-    ax.spines["bottom"].set_bounds(-2.45, 4.6)
+    ax = fig.add_subplot(111); style_axes(ax)
+    rows = sorted(DATA, key=lambda r: r[1])
+    for y, (nm, v) in enumerate(rows):
+        c = NAVY if v >= INDIA else RED
+        ax.plot([0.56, v], [y, y], color=c, lw=5, solid_capstyle="butt", zorder=2)
+        ax.plot(v, y, "o", ms=17, color=c, zorder=3)
+        ax.text(0.553, y, nm, color=LABEL, fontsize=S_TICK, ha="right", va="center")
+        ax.text(v + 0.007, y, f"{v:.3f}", color=c, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="left", va="center",
+                zorder=5, path_effects=[pe.withStroke(linewidth=7, foreground="white")])
+    ax.plot([INDIA, INDIA], [-0.6, len(rows) + 0.25], color=INK, lw=2.6, dashes=(1, 1.6), zorder=1)
+    ax.text(INDIA, len(rows) + 0.45, "India 0.685", color=INK, fontsize=S_TICK, fontweight="bold", ha="center", va="bottom")
+    ax.set_xlim(0.455, 0.84); ax.set_ylim(-0.7, len(rows) + 1.4)
+    ax.spines["bottom"].set_bounds(0.56, 0.84)
+    ax.set_xticks([0.6, 0.65, 0.7, 0.75, 0.8]); ax.set_xticklabels(["0.60", "0.65", "0.70", "0.75", "0.80"])
 
-compose(plot, "Slow and steady wins the race",
-        "Contributions to annual growth by income level, percentage points",
-        "Source: Broadberry and Wallis (2017).\n"
-        "Note: 1950 to 2011; income level is GDP per capita. Each bar is the share of years in which economies grew "
-        "(or shrank) times their average rate of change in those years. The net is the sum of the two.\n"
-        "Read more: movingfrontiers.substack.com",
+compose(plot, "Kerala and Bihar are 0.19 apart on the HDI",
+        "Subnational Human Development Index, 20 most populous Indian states and territories, 2023",
+        "Source: Global Data Lab, Subnational HDI database (version 10.2).\nNote: Values are for 2023 and consistent with the Human Development Report 2025, when India stood at 0.685. State values for 2025 are not yet available.\nRead more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
-write_csv(os.path.join(HERE, NAME + ".csv"),
-          ["GDP per capita", "contribution of growing years (pp)", "contribution of shrinking years (pp)", "net (pp)"],
-          [[n, g, s, net] for (n, g, s), net in zip(DATA, NET)])
+write_csv(os.path.join(HERE, NAME + ".csv"), ["state or territory", "subnational HDI 2023"], [list(r) for r in DATA])

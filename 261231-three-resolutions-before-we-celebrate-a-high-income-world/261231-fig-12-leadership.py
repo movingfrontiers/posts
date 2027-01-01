@@ -1,4 +1,4 @@
-# 261231-fig-11-leadership
+# 261231-fig-12-leadership
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -197,7 +197,7 @@ def ends(ax, x, items, gap, size=None, fmt="{:.0f}", dx=14):
     for (v, col, text), p in zip(items, pos):
         ax.annotate(text, (x, p), xytext=(dx, 0), textcoords="offset points", color=col, fontfamily=CALIBRI, fontweight="bold",
                     fontsize=size or S_VALUE, va="center", annotation_clip=False)
-NAME, DATA = "261231-fig-11-leadership", "261231-fig-11-leadership"
+NAME, DATA = "261231-fig-12-leadership", "261231-fig-12-leadership"
 # Share of HS six-digit products (1992 nomenclature) in which each economy is the world's largest exporter by value.
 D = rows(DATA); X = [int(r["year"]) for r in D]
 def plot(fig):

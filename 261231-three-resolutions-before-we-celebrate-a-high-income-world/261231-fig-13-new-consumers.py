@@ -1,4 +1,4 @@
-# 261231-fig-12-new-consumers
+# 261231-fig-13-new-consumers
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -106,7 +106,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261231-fig-12-new-consumers"
+NAME = "261231-fig-13-new-consumers"
 # New members of the global consumer class in 2027, millions. World Data Lab, World Consumer
 # Outlook 2027 (launch, November 2026): 135 million in total, four in five in Asia; India 50,
 # China 31, ASEAN 14. Rest of Asia is 80% of 135 less the three named; rest of world is the remainder.

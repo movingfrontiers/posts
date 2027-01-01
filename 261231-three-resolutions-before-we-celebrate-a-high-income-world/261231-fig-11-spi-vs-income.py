@@ -1,4 +1,4 @@
-# Figure 10: Social Progress Index and GDP per capita, seven economies, 2011 to 2025
+# Figure 11: Social Progress Index and GDP per capita, seven economies, 2011 to 2025
 #
 # Social Progress Imperative, 2026 Global Social Progress Index (ranked countries), October 2026. GDP per capita in constant 2021
 # international dollars, from the same release.
@@ -118,7 +118,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261231-fig-10-spi-vs-income"
+NAME = "261231-fig-11-spi-vs-income"
 def T(ax, x, y, s, color=LABEL, size=S_VALUE, ha="center", va="center", bold=True, **k):
     """Label inside the plot, in the house label font."""
     return ax.text(x, y, s, color=color, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,

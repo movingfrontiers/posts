@@ -1,4 +1,4 @@
-# Figure 14: Subnational HDI of Indian states
+# 261231-fig-16-governance
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -68,8 +68,7 @@ def compose(plot_fn, title, unit, caption, out, expl=None):
     fc, fw = ImageFont.truetype(F_REG, 37), ImageFont.truetype(F_BOLD, 48)
     cw = W - 2 * M
     y = _block(d, _wrap(d, title, ft, cw), ft, 1.18, M, T_TITLE)
-    if unit:
-        y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
+    y = _block(d, _wrap(d, unit, fu, cw), fu, 1.3, y + GAP_TITLE_UNIT, T_UNIT)
     if expl:
         y = _block(d, _wrap(d, expl, fe, cw), fe, 1.42, y + GAP_UNIT_EXPL, T_SOFT)
     mark = "Moving Frontiers"
@@ -107,32 +106,45 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261231-fig-14-states-hdi"
-# Subnational Human Development Index, India, 2023: the 20 most populous states and territories (2011 census).
-# Global Data Lab, Subnational HDI database version 10.2, which is scaled to the national values of the Human
-# Development Report 2025 (India 0.685 in 2023). All 36 states and territories range from 0.614 (Bihar) to 0.806 (Goa).
-import matplotlib.patheffects as pe
-DATA = [("Uttar Pradesh", 0.648), ("Maharashtra", 0.738), ("Bihar", 0.614), ("West Bengal", 0.674), ("Madhya Pradesh", 0.649), ("Tamil Nadu", 0.734), ("Rajasthan", 0.692), ("Karnataka", 0.715), ("Gujarat", 0.686), ("Andhra Pradesh", 0.681), ("Odisha", 0.648), ("Telangana", 0.700), ("Kerala", 0.804), ("Jharkhand", 0.638), ("Assam", 0.654), ("Punjab", 0.740), ("Chhattisgarh", 0.664), ("Haryana", 0.738), ("Delhi", 0.779), ("Jammu and Kashmir", 0.763)]
-INDIA = 0.685
+NAME = "261231-fig-16-governance"
+from matplotlib.patches import FancyBboxPatch
+# A schematic, not a plot of data. UNDP (2024), Making Our Future: New Directions for Human Development
+# in Asia and the Pacific, the framework of governance for the future.
+DO = ("Executing course corrections", NAVY,
+      [("Anticipation", "From exploring future\nscenarios to planning\ncontingencies"),
+       ("Adaptability", "Adjusting plans and\nactions to changing\nconditions"),
+       ("Agility", "Mobilizing action\nwith speed and\nefficiency")])
+WILL = ("Fostering the spirit of change", SKY, ["Political will", "Collaborative leadership", "Civic engagement"])
+CORE = "Governance for the future"
+
+def box(ax, x, y, w, h, fc, ec=None, lw=0):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.012", fc=fc, ec=ec or fc, lw=lw, zorder=2))
+
+def txt(ax, x, y, s, col=INK, size=S_VALUE, bold=False, va="center"):
+    ax.text(x, y, s, color=col, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
+            ha="center", va=va, zorder=3, linespacing=1.12)
 
 def plot(fig):
-    ax = fig.add_subplot(111); style_axes(ax)
-    rows = sorted(DATA, key=lambda r: r[1])
-    for y, (nm, v) in enumerate(rows):
-        c = NAVY if v >= INDIA else RED
-        ax.plot([0.56, v], [y, y], color=c, lw=5, solid_capstyle="butt", zorder=2)
-        ax.plot(v, y, "o", ms=17, color=c, zorder=3)
-        ax.text(0.553, y, nm, color=LABEL, fontsize=S_TICK, ha="right", va="center")
-        ax.text(v + 0.007, y, f"{v:.3f}", color=c, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="left", va="center",
-                zorder=5, path_effects=[pe.withStroke(linewidth=7, foreground="white")])
-    ax.plot([INDIA, INDIA], [-0.6, len(rows) + 0.25], color=INK, lw=2.6, dashes=(1, 1.6), zorder=1)
-    ax.text(INDIA, len(rows) + 0.45, "India 0.685", color=INK, fontsize=S_TICK, fontweight="bold", ha="center", va="bottom")
-    ax.set_xlim(0.455, 0.84); ax.set_ylim(-0.7, len(rows) + 1.4)
-    ax.spines["bottom"].set_bounds(0.56, 0.84)
-    ax.set_xticks([0.6, 0.65, 0.7, 0.75, 0.8]); ax.set_xticklabels(["0.60", "0.65", "0.70", "0.75", "0.80"])
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+    gap = 0.022; w = (1 - 2 * gap) / 3
+    name, col, items = DO
+    box(ax, 0, 0.885, 1, 0.115, col); txt(ax, 0.5, 0.9425, name, "white", S_HEAD, True)
+    for i, (head, body) in enumerate(items):
+        x = i * (w + gap); box(ax, x, 0.555, w, 0.305, BAND)
+        txt(ax, x + w / 2, 0.795, head, NAVY, S_HEAD, True); txt(ax, x + w / 2, 0.655, body, INK, 44 * PX)
+    box(ax, 0.17, 0.395, 0.66, 0.115, "white", RED, 3.4); txt(ax, 0.5, 0.4525, CORE, RED, S_HEAD, True)
+    for x in (0.5,):                                     # the two halves both feed the core
+        ax.annotate("", xy=(x, 0.515), xytext=(x, 0.552), arrowprops=dict(arrowstyle="-|>", color=GREY_TXT, lw=3, mutation_scale=30), zorder=3)
+        ax.annotate("", xy=(x, 0.390), xytext=(x, 0.353), arrowprops=dict(arrowstyle="-|>", color=GREY_TXT, lw=3, mutation_scale=30), zorder=3)
+    name, col, items = WILL
+    box(ax, 0, 0.235, 1, 0.115, col); txt(ax, 0.5, 0.2925, name, "white", S_HEAD, True)
+    for i, head in enumerate(items):
+        x = i * (w + gap); box(ax, x, 0.0, w, 0.21, BAND); txt(ax, x + w / 2, 0.105, head.replace(" ", "\n", 1) if len(head) > 16 else head, NAVY, S_HEAD, True)
 
-compose(plot, "Kerala and Bihar are 0.19 apart on the HDI",
-        "Subnational Human Development Index, 20 most populous Indian states and territories, 2023",
-        "Source: Global Data Lab, Subnational HDI database (version 10.2).\nNote: Values are for 2023 and consistent with the Human Development Report 2025, when India stood at 0.685. State values for 2025 are not yet available.\nRead more: movingfrontiers.substack.com",
+compose(plot, "What it takes to make change happen",
+        "The capabilities and conditions of governance for the future",
+        "Source: UNDP (2024), Making Our Future: New Directions for Human Development in Asia and the Pacific.\n"
+        "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
-write_csv(os.path.join(HERE, NAME + ".csv"), ["state or territory", "subnational HDI 2023"], [list(r) for r in DATA])
+write_csv(os.path.join(HERE, NAME + ".csv"), ["layer", "element", "description"],
+          [[DO[0], h, b.replace("\n", " ")] for h, b in DO[2]] + [[WILL[0], h, ""] for h in WILL[2]] + [["Core", CORE, ""]])

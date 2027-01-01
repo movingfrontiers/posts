@@ -1,4 +1,4 @@
-# Figure 13: global current account balances
+# Figure 14: global current account balances
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -106,7 +106,7 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261231-fig-13-imbalances"
+NAME = "261231-fig-14-imbalances"
 # Current account balances, percent of world GDP. IMF World Economic Outlook, October 2026 (BCA and NGDPD,
 # DataMapper API); projections from 2026. Discrepancy is minus the sum of all recorded balances.
 CA_YEARS = [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031]

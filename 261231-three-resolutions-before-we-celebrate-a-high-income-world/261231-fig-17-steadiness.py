@@ -1,4 +1,4 @@
-# 261231-fig-15-governance
+# 261231-fig-17-steadiness
 # ---- house style (inlined) -------------------------------------------------
 import csv, os, sys
 import numpy as np
@@ -106,45 +106,49 @@ def write_csv(path, header, rows):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # ---- end house style -------------------------------------------------------
-NAME = "261231-fig-15-governance"
-from matplotlib.patches import FancyBboxPatch
-# A schematic, not a plot of data. UNDP (2024), Making Our Future: New Directions for Human Development
-# in Asia and the Pacific, the framework of governance for the future.
-DO = ("Executing course corrections", NAVY,
-      [("Anticipation", "From exploring future\nscenarios to planning\ncontingencies"),
-       ("Adaptability", "Adjusting plans and\nactions to changing\nconditions"),
-       ("Agility", "Mobilizing action\nwith speed and\nefficiency")])
-WILL = ("Fostering the spirit of change", SKY, ["Political will", "Collaborative leadership", "Civic engagement"])
-CORE = "Governance for the future"
+NAME = "261231-fig-17-steadiness"
+# Contribution of growing years and of shrinking years to average annual growth of GDP per capita, 1950 to 2011,
+# by level of GDP per capita: Broadberry and Wallis (2017), "Growing, Shrinking, and Long Run Economic Performance",
+# NBER Working Paper 23343, as printed on the source chart. Each contribution is the share of years an economy
+# grew (or shrank) times its average rate of change in those years; the net is the sum of the two.
+#        income level, growing, shrinking
+DATA = [("Over $20,000", 3.22, -0.38), ("$10,000 to $20,000", 3.80, -0.85), ("$5,000 to $10,000", 4.00, -1.10),
+        ("$2,000 to $5,000", 3.28, -1.25), ("Under $2,000", 2.45, -1.65)]
+NET = [round(g + s, 2) for _, g, s in DATA]
 
-def box(ax, x, y, w, h, fc, ec=None, lw=0):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.012", fc=fc, ec=ec or fc, lw=lw, zorder=2))
-
-def txt(ax, x, y, s, col=INK, size=S_VALUE, bold=False, va="center"):
-    ax.text(x, y, s, color=col, fontfamily=CALIBRI, fontweight="bold" if bold else "normal", fontsize=size,
-            ha="center", va=va, zorder=3, linespacing=1.12)
+assert NET == [2.84, 2.95, 2.90, 2.03, 0.80]
+assert DATA[0][1] < DATA[2][1] and abs(DATA[0][2]) < abs(DATA[-1][2]) / 4, \
+    "the rich do not grow faster when they grow; they shrink far less"
 
 def plot(fig):
-    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-    gap = 0.022; w = (1 - 2 * gap) / 3
-    name, col, items = DO
-    box(ax, 0, 0.885, 1, 0.115, col); txt(ax, 0.5, 0.9425, name, "white", S_HEAD, True)
-    for i, (head, body) in enumerate(items):
-        x = i * (w + gap); box(ax, x, 0.555, w, 0.305, BAND)
-        txt(ax, x + w / 2, 0.795, head, NAVY, S_HEAD, True); txt(ax, x + w / 2, 0.655, body, INK, 44 * PX)
-    box(ax, 0.17, 0.395, 0.66, 0.115, "white", RED, 3.4); txt(ax, 0.5, 0.4525, CORE, RED, S_HEAD, True)
-    for x in (0.5,):                                     # the two halves both feed the core
-        ax.annotate("", xy=(x, 0.515), xytext=(x, 0.552), arrowprops=dict(arrowstyle="-|>", color=GREY_TXT, lw=3, mutation_scale=30), zorder=3)
-        ax.annotate("", xy=(x, 0.390), xytext=(x, 0.353), arrowprops=dict(arrowstyle="-|>", color=GREY_TXT, lw=3, mutation_scale=30), zorder=3)
-    name, col, items = WILL
-    box(ax, 0, 0.235, 1, 0.115, col); txt(ax, 0.5, 0.2925, name, "white", S_HEAD, True)
-    for i, head in enumerate(items):
-        x = i * (w + gap); box(ax, x, 0.0, w, 0.21, BAND); txt(ax, x + w / 2, 0.105, head.replace(" ", "\n", 1) if len(head) > 16 else head, NAVY, S_HEAD, True)
+    ax = fig.add_subplot(111); style_axes(ax, yticks=True)
+    y = np.arange(len(DATA))[::-1]
+    for yi, (name, g, s), n in zip(y, DATA, NET):
+        ax.barh(yi, g, 0.62, color=NAVY, lw=0, zorder=3); ax.barh(yi, s, 0.62, color=RED, lw=0, zorder=3)
+        ax.text(g + 0.07, yi, f"+{g:.2f}", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
+                ha="left", va="center_baseline")
+        ax.text(s - 0.07, yi, f"−{abs(s):.2f}", color=RED, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE,
+                ha="right", va="center_baseline")
+        ax.plot(n, yi, "D", ms=17, mfc="white", mec=INK, mew=2.6, zorder=5)
+        ax.text(5.35, yi, f"{n:.2f}", color=INK, fontfamily=CALIBRI, fontweight="bold", fontsize=S_HEAD, ha="center",
+                va="center_baseline")
+    top = len(DATA) - 0.42
+    ax.text(5.35, top, "Net", color=INK, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="center", va="bottom")
+    ax.text(0.06, top, "Growing years", color=NAVY, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="left", va="bottom")
+    ax.text(-0.06, top, "Shrinking years", color=RED, fontfamily=CALIBRI, fontweight="bold", fontsize=S_VALUE, ha="right", va="bottom")
+    ax.plot([0, 0], [-0.55, len(DATA) - 0.5], color=INK, lw=1.6, zorder=4)
+    ax.set_yticks(y); ax.set_yticklabels([d[0].replace("$", r"\$") for d in DATA], fontsize=S_LABEL)
+    ax.set_xlim(-2.45, 5.75); ax.set_ylim(-0.55, len(DATA) + 0.05)
+    ax.set_xticks([-2, -1, 0, 1, 2, 3, 4]); ax.set_xticklabels(["−2", "−1", "0", "1", "2", "3", "4"])
+    ax.spines["bottom"].set_bounds(-2.45, 4.6)
 
-compose(plot, "What it takes to make change happen",
-        "The capabilities and conditions of governance for the future",
-        "Source: UNDP (2024), Making Our Future: New Directions for Human Development in Asia and the Pacific.\n"
+compose(plot, "Slow and steady wins the race",
+        "Contributions to annual growth by income level, percentage points",
+        "Source: Broadberry and Wallis (2017).\n"
+        "Note: 1950 to 2011; income level is GDP per capita. Each bar is the share of years in which economies grew "
+        "(or shrank) times their average rate of change in those years. The net is the sum of the two.\n"
         "Read more: movingfrontiers.substack.com",
         os.path.join(HERE, NAME + ".png"))
-write_csv(os.path.join(HERE, NAME + ".csv"), ["layer", "element", "description"],
-          [[DO[0], h, b.replace("\n", " ")] for h, b in DO[2]] + [[WILL[0], h, ""] for h in WILL[2]] + [["Core", CORE, ""]])
+write_csv(os.path.join(HERE, NAME + ".csv"),
+          ["GDP per capita", "contribution of growing years (pp)", "contribution of shrinking years (pp)", "net (pp)"],
+          [[n, g, s, net] for (n, g, s), net in zip(DATA, NET)])
